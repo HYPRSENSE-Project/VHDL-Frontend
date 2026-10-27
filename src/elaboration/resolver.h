@@ -102,8 +102,14 @@ bool looks_like_literal(const std::string& text) {
 }
 
 std::string name_text(const ast::name_node* node) {
-    // TODO: implement full name to string conversion
-    return node ? node->value : std::string();
+    if(!node)
+        return {};
+    if(!node->prefix)
+        return node->value;
+    auto prefix = name_text(node->prefix);
+    if(node->kind == ast::name_kind_e::SELECTED)
+        return prefix + "." + node->value;
+    return prefix;
 }
 
 std::string type_mark_text(const ast::type_mark* node) {
@@ -208,7 +214,9 @@ struct reference_resolver {
         const auto key = canonicalize(name);
         if(key.empty() || empty_ref(ref))
             return;
-        sc.symbols[key].push_back(ref);
+        auto& refs = sc.symbols[key];
+        if(std::find(std::begin(refs), std::end(refs), ref) == std::end(refs))
+            refs.push_back(ref);
     }
 
     ast::declaration_ref lookup(scope& sc, const std::string& name) {
@@ -342,17 +350,22 @@ struct reference_resolver {
         use_std->clauses.back()->suffixes.emplace_back("standard");
         use_std->clauses.back()->suffixes.emplace_back("all");
         sc.use_clauses.push_back(use_std);
-        for(auto* use : sc.use_clauses)
+        for(auto* use : sc.use_clauses) {
+            if(!use)
+                continue;
             resolve_use_clause(use, sc.lib);
-        // auto package_ref = elab.find_package("std", "std.standard");
-        // if(package_ref)
-        //     insert_declarations(sc, package_ref->declarations);
-        // for(auto* use : sc.use_clauses) {
-        //     resolve_use_clause(use, sc.lib);
-        //     for(auto* clause : use->clauses) {
-        //         // TODO: insert all declarations from clause->selected_ref or clause->package_ref into scope
-        //     }
-        // }
+            for(auto* clause : use->clauses) {
+                if(!clause)
+                    continue;
+                if(!empty_ref(clause->selected_ref)) {
+                    const auto& name = clause->suffixes.empty() ? clause->identifier : clause->suffixes.back();
+                    insert(sc, name, clause->selected_ref);
+                } else if(clause->package_ref && !clause->suffixes.empty() && is_all_name(clause->suffixes.back())) {
+                    insert_interfaces(sc, clause->package_ref->generic_list);
+                    insert_declarations(sc, clause->package_ref->declarations);
+                }
+            }
+        }
     }
 
     void resolve_entity(ast::entity_declaration* entity) {
@@ -498,24 +511,25 @@ struct reference_resolver {
                         if(res.size() == 1) {
                             if(std::holds_alternative<ast::subprogram_declaration_overload*>(res[0])) {
                                 std::get<ast::subprogram_declaration_overload*>(res[0])->overloads.push_back(node);
-                                return;
                             } else if(std::holds_alternative<ast::subprogram_declaration*>(res[0])) {
-                                auto decl = std::get<ast::subprogram_declaration*>(res[0]);
                                 auto overload = elab.parser.anf.create<ast::subprogram_declaration_overload>();
                                 overload->designator = node->designator;
-                                overload->overloads.push_back(decl);
+                                overload->overloads.push_back(std::get<ast::subprogram_declaration*>(res[0]));
+                                overload->overloads.push_back(node);
                                 res.clear();
                                 res.push_back(overload);
-                                return;
                             }
+                            return;
                         }
                     }
                     insert(sc, node->designator, node);
                 } else if constexpr(std::is_same_v<T, ast::subprogram_instantiation_declaration>) {
                     insert(sc, node->designator, node);
                 } else if constexpr(std::is_same_v<T, ast::subprogram_body>) {
-                    if(node->specification)
-                        insert(sc, node->specification->designator, node->specification);
+                    if(node->specification) {
+                        auto specification = std::variant<ast::subprogram_declaration*>{node->specification};
+                        insert_declaration(sc, specification);
+                    }
                 } else if constexpr(std::is_same_v<T, ast::package_declaration> ||
                                     std::is_same_v<T, ast::package_instantiation_declaration> || std::is_same_v<T, ast::type_declaration> ||
                                     std::is_same_v<T, ast::subtype_declaration> || std::is_same_v<T, ast::attribute_declaration> ||
@@ -548,6 +562,7 @@ struct reference_resolver {
                              std::is_same_v<T, ast::interface_signal_declaration> ||
                              std::is_same_v<T, ast::interface_variable_declaration> || std::is_same_v<T, ast::interface_file_declaration>) {
                     resolve_subtype_indication(sc, node->subtype_indic);
+                    sc.symbols[node->identifier].push_back(node);
                     if constexpr(!std::is_same_v<T, ast::interface_file_declaration>)
                         resolve_expression(sc, node->expression);
                 } else if constexpr(std::is_same_v<T, ast::interface_subprogram_declaration>) {
@@ -645,9 +660,9 @@ struct reference_resolver {
                 } else if constexpr(std::is_same_v<T, ast::subprogram_instantiation_declaration>) {
                     node->target_ref = ref_as<ast::subprogram_declaration>(lookup(sc, name_text(node->target_name)));
                 } else if constexpr(std::is_same_v<T, ast::subprogram_body>) {
-                    if(node->specification)
-                        resolve_subprogram_declaration(sc, node->specification);
                     scope child{&sc};
+                    if(node->specification)
+                        resolve_subprogram_declaration(child, node->specification);
                     insert_declarations(child, node->declarative_items);
                     resolve_declarations(child, node->declarative_items);
                     for(auto* stmt : node->sequential_statements)
@@ -785,13 +800,190 @@ struct reference_resolver {
         resolve_expression(sc, range->right);
     }
 
-    void resolve_expression(scope& sc, ast::expression_item& expression) {
+    std::string expected_expression_type;
+
+    std::string base_type(scope& sc, const ast::type_mark* type) {
+        auto name = canonicalize(type_mark_text(type));
+        auto ref = lookup(sc, name);
+        while(auto* subtype = ref_as<ast::subtype_declaration>(ref)) {
+            if(!subtype->indication || !subtype->indication->type)
+                break;
+            auto next = canonicalize(type_mark_text(subtype->indication->type));
+            if(next == name)
+                break;
+            name = std::move(next);
+            ref = lookup(sc, name);
+        }
+        return name;
+    }
+
+    std::string declaration_type(scope& sc, const ast::declaration_ref& ref) {
+        return std::visit([&](auto value) -> std::string {
+            using T = std::decay_t<decltype(value)>;
+            if constexpr(std::is_same_v<T, ast::subprogram_declaration*>) {
+                return value ? base_type(sc, value->return_type) : std::string();
+            } else if constexpr(std::is_same_v<T, ast::variable_declaration*> ||
+                                std::is_same_v<T, ast::constant_declaration*> ||
+                                std::is_same_v<T, ast::file_declaration*>) {
+                return value && value->indication ? base_type(sc, value->indication->type) : std::string();
+            } else if constexpr(std::is_same_v<T, ast::signal_declaration*>) {
+                return value ? base_type(sc, value->type) : std::string();
+            } else if constexpr(std::is_same_v<T, ast::interface_constant_declaration*> ||
+                                std::is_same_v<T, ast::interface_variable_declaration*> ||
+                                std::is_same_v<T, ast::interface_signal_declaration*> ||
+                                std::is_same_v<T, ast::interface_file_declaration*>) {
+                return value && value->subtype_indic ? base_type(sc, value->subtype_indic->type) : std::string();
+            }
+            return {};
+        }, ref);
+    }
+
+    ast::declaration_ref parameter_ref(ast::subprogram_declaration* function, std::size_t index) {
+        return std::visit([](auto* parameter) -> ast::declaration_ref { return parameter; }, function->parameter_list[index]);
+    }
+
+    bool bind_arguments(ast::name_node* call, ast::subprogram_declaration* function,
+                        std::vector<std::size_t>& indices) {
+        const auto count = function->parameter_list.size();
+        std::vector<bool> used(count, false);
+        if(call->arguments) {
+            for(auto* argument : call->arguments->associations) {
+                if(!argument)
+                    return false;
+                auto index = indices.size();
+                if(!argument->formal_name.empty()) {
+                    index = count;
+                    for(std::size_t i = 0; i < count; ++i) {
+                        auto name = std::visit([](auto* parameter) -> std::string {
+                            using T = std::decay_t<decltype(*parameter)>;
+                            if constexpr(!std::is_same_v<T, ast::interface_subprogram_declaration>)
+                                return parameter ? parameter->identifier : std::string();
+                            return {};
+                        }, function->parameter_list[i]);
+                        if(canonicalize(name) == canonicalize(argument->formal_name)) {
+                            index = i;
+                            break;
+                        }
+                    }
+                }
+                if(index >= count || used[index])
+                    return false;
+                used[index] = true;
+                indices.push_back(index);
+            }
+        }
+        for(std::size_t i = 0; i < count; ++i) {
+            if(used[i])
+                continue;
+            bool has_default = std::visit([](auto* parameter) {
+                using T = std::decay_t<decltype(*parameter)>;
+                if constexpr(std::is_same_v<T, ast::interface_constant_declaration> ||
+                             std::is_same_v<T, ast::interface_variable_declaration> ||
+                             std::is_same_v<T, ast::interface_signal_declaration>)
+                    return std::visit([](auto* value) { return value != nullptr; }, parameter->expression);
+                return false;
+            }, function->parameter_list[i]);
+            if(!has_default)
+                return false;
+        }
+        return true;
+    }
+
+    template <typename Variant> bool matches_type(scope& sc, const Variant& expression, const std::string& expected) {
+        return std::visit([&](auto* node) -> bool {
+            if(!node)
+                return true;
+            using T = std::decay_t<decltype(*node)>;
+            if constexpr(std::is_same_v<T, ast::simple_expression>) {
+                if(node->operand)
+                    return matches_type(sc, ast::expression_item{node->operand}, expected);
+                if(node->lhs || node->rhs)
+                    return matches_type(sc, ast::expression_item{node->lhs}, expected) &&
+                           matches_type(sc, ast::expression_item{node->rhs}, expected);
+                return matches_type(sc, node->first_primary, expected);
+            } else if constexpr(std::is_same_v<T, ast::qualified_expression>) {
+                return expected.empty() || base_type(sc, node->type) == expected;
+            } else if constexpr(std::is_same_v<T, ast::name_node> || std::is_same_v<T, ast::literal_node>) {
+                const auto text = [&]() -> std::string {
+                    if constexpr(std::is_same_v<T, ast::name_node>)
+                        return name_text(node);
+                    else
+                        return node->text;
+                }();
+                auto ref = lookup(sc, text);
+                if constexpr(std::is_same_v<T, ast::name_node>) {
+                    if(ref_as<ast::subprogram_declaration_overload>(ref) || ref_as<ast::subprogram_declaration>(ref))
+                        return select_function(sc, node, ref, expected) != nullptr;
+                }
+                if(expected.empty())
+                    return true;
+                auto type = declaration_type(sc, ref);
+                if(!type.empty())
+                    return type == expected;
+                auto literal = canonicalize(text);
+                if(literal == "true" || literal == "false")
+                    return expected == "boolean";
+                if(!literal.empty() && std::isdigit(static_cast<unsigned char>(literal.front())))
+                    return literal.find('.') == std::string::npos ? expected == "integer" : expected == "real";
+                // Character and string literals are interpreted in the expected type.
+                return true;
+            }
+            return true;
+        }, expression);
+    }
+
+    ast::subprogram_declaration* select_function(scope& sc, ast::name_node* call, const ast::declaration_ref& ref,
+                                                const std::string& expected) {
+        ast::subprogram_declaration* selected = nullptr;
+        bool ambiguous = false;
+        auto consider = [&](ast::subprogram_declaration* function) {
+            if(!function || !function->is_function || (!expected.empty() && base_type(sc, function->return_type) != expected))
+                return;
+            std::vector<std::size_t> indices;
+            if(!bind_arguments(call, function, indices))
+                return;
+            for(std::size_t i = 0; i < indices.size(); ++i) {
+                auto* actual = call->arguments->associations[i]->act_designator;
+                if(!actual || !matches_type(sc, actual->expr, declaration_type(sc, parameter_ref(function, indices[i]))))
+                    return;
+            }
+            if(selected && selected != function)
+                ambiguous = true;
+            selected = function;
+        };
+        if(auto* overload = ref_as<ast::subprogram_declaration_overload>(ref)) {
+            for(auto* function : overload->overloads)
+                consider(function);
+        } else {
+            consider(ref_as<ast::subprogram_declaration>(ref));
+        }
+        return ambiguous ? nullptr : selected;
+    }
+
+    void resolve_expression(scope& sc, ast::expression_item& expression, std::string expected = {}) {
+        auto previous = std::move(expected_expression_type);
+        expected_expression_type = std::move(expected);
         std::visit(
             [this, &sc](auto* node) {
                 if(node)
                     resolve_expression_node(sc, node);
             },
             expression);
+        expected_expression_type = std::move(previous);
+    }
+
+    void resolve_enum(scope& sc, std::string const& enum_name, ast::expression_item& expression) {
+        if(!std::visit([](auto* node) { return node != nullptr; }, expression))
+            return;
+        scope severity_scope{&sc};
+        auto* severity_type = ref_as<ast::type_declaration>(lookup(sc, enum_name));
+        if(severity_type) {
+            auto* enumeration = std::get_if<ast::enumeration_type_definition*>(&severity_type->type);
+            if(enumeration && *enumeration)
+                for(const auto& literal : (*enumeration)->enumeration_literals)
+                    insert(severity_scope, literal->literal, literal);
+        }
+        resolve_expression(severity_scope, expression);
     }
 
     void resolve_primary(scope& sc, ast::primary_item& primary) {
@@ -809,11 +1001,24 @@ struct reference_resolver {
         node->resolved_ref = lookup(sc, node->text);
     }
     void resolve_expression_node(scope& sc, ast::name_node* node) {
-        if(!node || !node->value.size())
+        auto name = name_text(node);
+        if(!node || name.empty())
             return;
-        if(node->value.at(0) == '"' || node->value.at(0) == '\'') // name is a character or a string
+        if(!node->arguments && (name.at(0) == '"' || name.at(0) == '\'')) // name is a character or a string
             return;
-        node->resolved_ref = lookup(sc, node->value);
+        node->resolved_ref = lookup(sc, name);
+        if(auto* function = select_function(sc, node, node->resolved_ref, expected_expression_type)) {
+            node->resolved_ref = function;
+            std::vector<std::size_t> indices;
+            bind_arguments(node, function, indices);
+            for(std::size_t i = 0; i < indices.size(); ++i) {
+                auto* argument = node->arguments->associations[i];
+                argument->formal_ref = parameter_ref(function, indices[i]);
+                if(argument->act_designator)
+                    resolve_expression(sc, argument->act_designator->expr, declaration_type(sc, argument->formal_ref));
+            }
+            return;
+        }
         if(node->slice)
             resolve_range(sc, node->slice->range);
         if(node->arguments)
@@ -840,7 +1045,13 @@ struct reference_resolver {
         if(!node)
             return;
         node->type_ref = lookup(sc, node->type->name->value);
-        resolve_expression_node(sc, node->aggr);
+        if(node->aggr)
+            for(auto* association : node->aggr->elem_assoc)
+                if(association) {
+                    for(auto* choice : association->choices)
+                        resolve_expression_node(sc, choice);
+                    resolve_expression(sc, association->expr, base_type(sc, node->type));
+                }
     }
     void resolve_expression_node(scope& sc, ast::simple_expression* node) {
         if(!node)
@@ -1185,10 +1396,10 @@ struct reference_resolver {
                 } else if constexpr(std::is_same_v<T, ast::assertion_statement>) {
                     resolve_expression(sc, node->condition);
                     resolve_expression(sc, node->report);
-                    resolve_expression(sc, node->severity);
+                    resolve_enum(sc, "severity_level", node->severity);
                 } else if constexpr(std::is_same_v<T, ast::report_statement>) {
                     resolve_expression(sc, node->report);
-                    resolve_expression(sc, node->severity);
+                    resolve_enum(sc, "severity_level", node->severity);
                 } else if constexpr(std::is_same_v<T, ast::simple_waveform_assignment>) {
                     resolve_target(sc, node->target);
                     resolve_expression(sc, node->delay_mechanism_reject);
@@ -1222,7 +1433,13 @@ struct reference_resolver {
                         resolve_selected_expression(sc, selected);
                 } else if constexpr(std::is_same_v<T, ast::simple_variable_assignment>) {
                     resolve_target(sc, node->target);
-                    resolve_expression(sc, node->value);
+                    auto type = std::visit([&](auto* target) -> std::string {
+                        using Target = std::decay_t<decltype(*target)>;
+                        if constexpr(std::is_same_v<Target, ast::name_node>)
+                            return target ? declaration_type(sc, target->resolved_ref) : std::string();
+                        return {};
+                    }, node->target);
+                    resolve_expression(sc, node->value, std::move(type));
                 } else if constexpr(std::is_same_v<T, ast::conditional_variable_assignment>) {
                     resolve_target(sc, node->target);
                     for(auto* conditional : node->conditional_expressions)

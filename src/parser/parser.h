@@ -95,7 +95,6 @@ struct parser {
                 "BOOLEAN",
                 "BIT",
                 "CHARACTER",
-                "SEVERITY_LEVEL",
                 "INTEGER",
                 "REAL",
                 "TIME",
@@ -114,6 +113,17 @@ struct parser {
             type_decl->identifier = i;
             pd_standard->declarations.push_back(type_decl);
         }
+        auto type_decl = anf.create<ast::type_declaration>();
+        type_decl->identifier = "SEVERITY_LEVEL";
+        auto enum_type_decl = anf.create<ast::enumeration_type_definition>();
+        enum_type_decl->type_decl = type_decl;
+        for(auto& l : {"NOTE", "WARNING", "ERROR", "FAILURE"}) {
+            enum_type_decl->enumeration_literals.push_back(anf.create<ast::enumeration_literal>());
+            enum_type_decl->enumeration_literals.back()->literal = l;
+            enum_type_decl->enumeration_literals.back()->type = enum_type_decl;
+        }
+        type_decl->type = enum_type_decl;
+        pd_standard->declarations.push_back(type_decl);
         for(auto i : {"DELAY_LENGTH", "NATURAL", "POSITIVE"}) {
             auto type_decl = anf.create<ast::subtype_declaration>();
             type_decl->identifier = i;

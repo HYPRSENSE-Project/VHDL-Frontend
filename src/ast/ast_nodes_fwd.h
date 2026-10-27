@@ -52,6 +52,7 @@ struct entity_designator;
 struct entity_designator_list;
 struct entity_statement;
 struct enumeration_type_definition;
+struct enumeration_literal;
 struct exit_statement;
 struct explicit_range;
 struct file_declaration;

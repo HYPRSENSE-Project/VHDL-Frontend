@@ -42,27 +42,26 @@ void syntax_error_logger::syntaxError(antlr4::Recognizer* recognizer, antlr4::To
     err.message = msg;
 
     _errors.push_back(err);
-    // cerr << line << ":" << charPositionInLine << ":SyntaxError:" << msg <<
-    // "\n";
+    // cerr << line << ":" << charPositionInLine << ":SyntaxError:" << msg << "\n";
 }
 
 void syntax_error_logger::reportAmbiguity(antlr4::Parser* UNUSED(recognizer), const antlr4::dfa::DFA& UNUSED(dfa),
                                           size_t UNUSED(startIndex), size_t UNUSED(stopIndex), bool UNUSED(exact),
                                           const antlrcpp::BitSet& UNUSED(ambigAlts), antlr4::atn::ATNConfigSet* UNUSED(configs)) {
-    // cerr << ":Ambiguity:" << std::endl;
+    // cerr << ":Ambiguity:" << "\n";
 }
 
 void syntax_error_logger::reportContextSensitivity(antlr4::Parser* UNUSED(recognizer), const antlr4::dfa::DFA& UNUSED(dfa),
                                                    size_t UNUSED(startIndex), size_t UNUSED(stopIndex), size_t UNUSED(prediction),
                                                    antlr4::atn::ATNConfigSet* UNUSED(configs)) {
-    // cerr << ":ContextSensitivity:" << std::endl;
+    // cerr << ":ContextSensitivity:" << "\n";
 }
 
 void syntax_error_logger::reportAttemptingFullContext(antlr4::Parser* UNUSED(recognizer), const antlr4::dfa::DFA& UNUSED(dfa),
                                                       size_t UNUSED(startIndex), size_t UNUSED(stopIndex),
                                                       const antlrcpp::BitSet& UNUSED(conflictingAlts),
                                                       antlr4::atn::ATNConfigSet* UNUSED(configs)) {
-    // cerr << ":AttemptingFullContext:" << std::endl;
+    // cerr << ":AttemptingFullContext:" << "\n";
 }
 
 } // namespace parser

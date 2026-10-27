@@ -131,7 +131,8 @@ using declaration_ref = std::variant<
     interface_file_declaration*,
     interface_type_declaration*,
     interface_subprogram_declaration*,
-    interface_package_declaration*>;
+    interface_package_declaration*,
+    enumeration_literal*>;
 
 using primary_item = std::variant<
     literal_node*,
@@ -612,8 +613,15 @@ struct subprogram_instantiation_declaration : public source_loc {
     subprogram_declaration* target_ref{nullptr};
 };
 
+struct enumeration_type_definition;
+struct enumeration_literal : public source_loc {
+    std::string literal;
+    enumeration_type_definition* type;
+};
+
 struct enumeration_type_definition : public source_loc {
-    std::vector<std::string> enumeration_literals;
+    ast::type_declaration* type_decl;
+    std::vector<enumeration_literal*> enumeration_literals;
 };
 
 struct secondary_unit : public source_loc {

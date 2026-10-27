@@ -314,10 +314,17 @@ ast::type_definition_item parse(vhdlParser::Type_definitionContext* ctx, ast::as
             const auto& literals = enumeration->enumeration_literal();
             node->enumeration_literals.reserve(literals.size());
             for(auto literal : literals) {
-                if(auto identifier = literal->identifier())
-                    node->enumeration_literals.emplace_back(get_identifier(identifier));
-                else if(auto character = literal->CHARACTER_LITERAL())
-                    node->enumeration_literals.emplace_back(character->getText());
+                if(auto identifier = literal->identifier()) {
+                    auto lit = anf.create<ast::enumeration_literal>(scalar);
+                    lit->literal = get_identifier(identifier);
+                    lit->type = node;
+                    node->enumeration_literals.emplace_back(lit);
+                } else if(auto character = literal->CHARACTER_LITERAL()) {
+                    auto lit = anf.create<ast::enumeration_literal>(scalar);
+                    lit->literal = character->getText();
+                    lit->type = node;
+                    node->enumeration_literals.emplace_back(lit);
+                }
             }
             return node;
         }
@@ -597,6 +604,21 @@ std::vector<ast::association_element*> parse(vhdlParser::Association_listContext
             if(auto i = act_ctx->subtype_indication())
                 assoc->act_designator->indication = parse(i, anf);
             assoc->act_designator->is_open = act_ctx->KW_OPEN();
+            if(auto* name = actual_part->name()) {
+                // A single-argument function can be parsed as an actual-part conversion.
+                auto* argument = anf.create<ast::association_element>(actual_part);
+                argument->act_designator = assoc->act_designator;
+                auto* call = anf.create<ast::name_node>(actual_part);
+                call->kind = ast::name_kind_e::CALL;
+                call->prefix = parse(name, anf);
+                call->arguments = anf.create<ast::name_arguments>(actual_part);
+                call->arguments->associations.push_back(argument);
+                auto* expression = anf.create<ast::simple_expression>(actual_part);
+                expression->kind = ast::simple_expression_kind_e::PRIMARY;
+                expression->first_primary = call;
+                assoc->act_designator = anf.create<ast::actual_designator>(actual_part);
+                assoc->act_designator->expr = expression;
+            }
         }
         associations.push_back(assoc);
     }
@@ -1332,6 +1354,26 @@ ast::component_declaration* parse(vhdlParser::Component_declarationContext* ctx,
     return node;
 }
 
+static std::vector<ast::interface_declaration_item> parse_function_parameter(vhdlParser::Interface_elementContext* ctx,
+                                                                           ast::ast_node_factory& anf) {
+    auto items = parse(ctx, anf);
+    auto* object = ctx->interface_declaration()->interface_object_declaration();
+    auto* signal = object ? object->interface_signal_declaration() : nullptr;
+    // The grammar accepts an omitted object class as a signal; function inputs default to constants.
+    if(signal && !signal->KW_SIGNAL() && (!signal->signal_mode() || signal->signal_mode()->KW_IN())) {
+        for(auto& item : items) {
+            auto* input = std::get<ast::interface_signal_declaration*>(item);
+            auto* constant = anf.create<ast::interface_constant_declaration>(ctx);
+            constant->identifier = input->identifier;
+            constant->is_in = true;
+            constant->subtype_indic = input->subtype_indic;
+            constant->expression = input->expression;
+            item = constant;
+        }
+    }
+    return items;
+}
+
 ast::subprogram_declaration* parse(vhdlParser::Subprogram_specificationContext* ctx, ast::ast_node_factory& anf) {
     // subprogram_specification:
     //     procedure_specification
@@ -1369,7 +1411,7 @@ ast::subprogram_declaration* parse(vhdlParser::Subprogram_specificationContext* 
         }
         if(auto params = function->formal_parameter_list()) {
             for(auto elem : params->interface_list()->interface_element()) {
-                auto items = parse(elem, anf);
+                auto items = parse_function_parameter(elem, anf);
                 node->parameter_list.insert(node->parameter_list.end(), items.begin(), items.end());
             }
         }
@@ -1415,7 +1457,7 @@ ast::subprogram_declaration* parse(vhdlParser::Subprogram_declarationContext* ct
         }
         if(auto params = function->formal_parameter_list()) {
             for(auto elem : params->interface_list()->interface_element()) {
-                auto items = parse(elem, anf);
+                auto items = parse_function_parameter(elem, anf);
                 node->parameter_list.insert(node->parameter_list.end(), items.begin(), items.end());
             }
         }
