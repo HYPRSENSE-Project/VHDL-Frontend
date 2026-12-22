@@ -27,7 +27,7 @@ bool is_others_name(std::string_view value) {
 bool looks_like_literal(std::string_view text) {
     if(text.empty())
         return true;
-    if(text == "null" || text == "NULL")
+    if(text == "null" || text == "NULL" || is_others_name(text))
         return true;
     if(std::isdigit(static_cast<unsigned char>(text.front())))
         return true;
@@ -478,8 +478,8 @@ private:
         for(auto* assoc : node->elem_assoc) {
             if(!assoc)
                 continue;
-            for(auto* choice : assoc->choices)
-                validate_expression_node(choice);
+            for(const auto& choice : assoc->choices)
+                validate_choice(choice);
             validate_expression(assoc->expr);
         }
     }

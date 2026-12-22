@@ -42,15 +42,15 @@ are needed at runtime, and packages are parsed only when requested by the caller
 The embedded sources retain their copyright notices; see `contrib/LICENSE` for
 their license.
 
-The grammar is missing the following keywords which are reserved in VHDL2008:
+## Parser test plan
 
- * assume
- * assume_guarantee
- * cover
- * default (wrong syntax)
- * fairness
- * restrict
- * restrict_guarantee
- * strong
- * vmode
- * vprop
+The [IEEE 1076-2008 parser test plan](docs/vhdl-2008-parser-test-plan.md)
+defines clause coverage, prioritized test families, AST and diagnostic checks,
+and conformance criteria. It also records current test coverage and implementation
+risks.
+
+M0 and M1 are implemented in a phase-aware Catch2 suite. See
+[running and extending the parser tests](docs/vhdl-2008-parser-testing.md) for
+commands, fixture metadata, coverage accounting, and remaining milestones.
+The lexer recognizes all 115 VHDL-2008 reserved words; full embedded PSL syntax
+and tool directives remain later-milestone work.

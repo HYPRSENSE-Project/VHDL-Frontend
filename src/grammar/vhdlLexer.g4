@@ -74,6 +74,16 @@ fragment LETTER_OR_DIGIT: LETTER | DIGIT;
 fragment LETTER: 'A'..'Z' | 'a'..'z' | 'Å';
 
 
+KW_ASSUME: A S S U M E;
+KW_ASSUME_GUARANTEE: A S S U M E '_' G U A R A N T E E;
+KW_COVER: C O V E R;
+KW_FAIRNESS: F A I R N E S S;
+KW_RESTRICT: R E S T R I C T;
+KW_RESTRICT_GUARANTEE: R E S T R I C T '_' G U A R A N T E E;
+KW_STRONG: S T R O N G;
+KW_VMODE: V M O D E;
+KW_VPROP: V P R O P;
+
 KW_PROCESS: P R O C E S S;
 KW_CONTEXT: C O N T E X T;
 KW_POSTPONED: P O S T P O N E D;
@@ -211,7 +221,7 @@ BIT_STRING_LITERAL: ( INTEGER )? BASE_SPECIFIER DBLQUOTE (
    )? DBLQUOTE;
 // [TODO] tool_directive removed
 
-COMMENT: '--' ( ~'\n' )* -> channel(HIDDEN);
+COMMENT: '--' ( ~[\r\n] )* -> channel(HIDDEN);
 BLOCK_COMMENT: '/*' .*? '*/' -> channel(HIDDEN);
 TAB: ( '\t' )+ -> skip;
 SPACE: ( SPACE_CHARACTER )+ -> skip;

@@ -98,7 +98,7 @@ enum class physical_unit_lieral_e { NONE, DECIMAL, BASED };
 
 enum class generic_map_aspect_e { MAP, BOX, DEFAULT };
 
-enum class force_mode_e { IN, OUT };
+enum class force_mode_e { IN, OUT, DEFAULT };
 enum class name_kind_e { SIMPLE, SELECTED, SLICE, ATTRIBUTE, CALL, EXTERNAL };
 // clang-format off
 using declaration_ref = std::variant<
@@ -132,7 +132,8 @@ using declaration_ref = std::variant<
     interface_type_declaration*,
     interface_subprogram_declaration*,
     interface_package_declaration*,
-    enumeration_literal*>;
+    enumeration_literal*,
+    element_declaration*>;
 
 using primary_item = std::variant<
     literal_node*,
@@ -916,7 +917,7 @@ struct aggregate : public source_loc {
 };
 
 struct element_association : public source_loc {
-    std::vector<simple_expression*> choices;
+    std::vector<choice_item> choices;
     expression_item expr;
 };
 
@@ -1057,7 +1058,7 @@ struct concurrent_signal_assignment_any : public source_loc {
     concurrent_signal_assignment_kind_e kind{concurrent_signal_assignment_kind_e::SIMPLE};
     target_item target;
     bool guarded{false};
-    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::TRANSPORT};
+    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::INERTIAL};
     expression_item delay_mechanism_reject;
     std::vector<waveform_element*> waveform;
     std::vector<conditional_waveform_element*> conditional_waveforms;
@@ -1069,11 +1070,12 @@ struct selected_waveform_element : public source_loc {
 };
 
 struct concurrent_selected_signal_assignment : public source_loc {
+    bool is_questionable{false};
     bool postponed{false};
     expression_item with_expression;
     target_item target;
     bool guarded{false};
-    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::TRANSPORT};
+    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::INERTIAL};
     expression_item delay_mechanism_reject;
     std::vector<selected_waveform_element*> selected_waveforms;
 };
@@ -1139,25 +1141,25 @@ struct report_statement : public source_loc {
 
 struct simple_waveform_assignment : public source_loc {
     target_item target;
-    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::TRANSPORT};
+    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::INERTIAL};
     expression_item delay_mechanism_reject;
     std::vector<waveform_element> waveform;
 };
 
 struct simple_force_assignment : public source_loc {
     target_item target;
-    force_mode_e force_mode;
+    force_mode_e force_mode{force_mode_e::DEFAULT};
     std::vector<waveform_element> waveform;
 };
 
 struct simple_release_assignment : public source_loc {
     target_item target;
-    force_mode_e force_mode;
+    force_mode_e force_mode{force_mode_e::DEFAULT};
 };
 
 struct conditional_waveform_assignment : public source_loc {
     target_item target;
-    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::TRANSPORT};
+    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::INERTIAL};
     expression_item delay_mechanism_reject;
     std::vector<conditional_waveform_element> conditional_waveforms;
 };
@@ -1169,7 +1171,7 @@ struct conditional_expression_element : public source_loc {
 
 struct conditional_force_assignment : public source_loc {
     target_item target;
-    force_mode_e force_mode;
+    force_mode_e force_mode{force_mode_e::DEFAULT};
     std::vector<conditional_expression_element*> conditional_expressions;
 };
 
@@ -1177,7 +1179,7 @@ struct selected_waveform_assignment : public source_loc {
     expression_item with_expression;
     bool is_questionable{false};
     target_item target;
-    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::TRANSPORT};
+    delay_mechanism_e delay_mechanism_type{delay_mechanism_e::INERTIAL};
     expression_item delay_mechanism_reject;
     std::vector<selected_waveform_element*> selected_waveforms;
 };
@@ -1191,7 +1193,7 @@ struct selected_force_assignment : public source_loc {
     expression_item with_expression;
     bool is_questionable{false};
     target_item target;
-    force_mode_e force_mode;
+    force_mode_e force_mode{force_mode_e::DEFAULT};
     std::vector<selected_expression_element*> selected_expressions;
 };
 
@@ -1227,6 +1229,7 @@ struct case_statement_alternative : public source_loc {
 };
 
 struct case_statement : public source_loc {
+    bool is_matching{false};
     expression_item expression;
     std::vector<case_statement_alternative> alternatives;
 };

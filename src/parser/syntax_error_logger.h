@@ -37,6 +37,11 @@ public:
 
     syntax_error_logger();
 
+    void clear() {
+        _errors.clear();
+        error_prefix.clear();
+    }
+    const std::vector<ast::error_data>& errors() const { return _errors; }
     void check_errors();
     void syntaxError(antlr4::Recognizer* recognizer, antlr4::Token* offendingSymbol, size_t line, size_t charPositionInLine,
                      const std::string& msg, std::exception_ptr e) override;

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <ast_node_factory.h>
 #include <ast_nodes.h>
+#include <cctype>
 #include <sstream>
 #include <stdexcept>
 
@@ -629,6 +630,13 @@ ast::aggregate* parse(vhdl_antlr::vhdlParser::AggregateContext* ctx, ast::ast_no
     //       LPAREN element_association ( COMMA element_association )* RPAREN
     // ;
     auto n = anf.create<ast::aggregate>(ctx);
+    for(auto* element : ctx->element_association()) {
+        auto association = anf.create<ast::element_association>(element);
+        if(element->choices())
+            association->choices = parse(element->choices(), anf);
+        association->expr = parse(element->expression(), anf);
+        n->elem_assoc.push_back(association);
+    }
     return n;
 }
 
@@ -700,6 +708,139 @@ ast::primary_item parse(vhdl_antlr::vhdlParser::PrimaryContext* ctx, ast::ast_no
     return ast::primary_item();
 }
 
+namespace {
+ast::operation_kind_e expression_operator(std::string text) {
+    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char ch) { return std::tolower(ch); });
+    if(text == "+")
+        return ast::operation_kind_e::PLUS;
+    if(text == "-")
+        return ast::operation_kind_e::MINUS;
+    if(text == "&")
+        return ast::operation_kind_e::AMPERSAND;
+    if(text == "*")
+        return ast::operation_kind_e::MUL;
+    if(text == "/")
+        return ast::operation_kind_e::DIV;
+    if(text == "mod")
+        return ast::operation_kind_e::MOD;
+    if(text == "rem")
+        return ast::operation_kind_e::REM;
+    if(text == "**")
+        return ast::operation_kind_e::DOUBLESTAR;
+    if(text == "abs")
+        return ast::operation_kind_e::ABS;
+    if(text == "not")
+        return ast::operation_kind_e::NOT;
+    if(text == "and")
+        return ast::operation_kind_e::AND;
+    if(text == "or")
+        return ast::operation_kind_e::OR;
+    if(text == "nand")
+        return ast::operation_kind_e::NAND;
+    if(text == "nor")
+        return ast::operation_kind_e::NOR;
+    if(text == "xor")
+        return ast::operation_kind_e::XOR;
+    if(text == "xnor")
+        return ast::operation_kind_e::XNOR;
+    if(text == "sll")
+        return ast::operation_kind_e::SLL;
+    if(text == "srl")
+        return ast::operation_kind_e::SRL;
+    if(text == "sla")
+        return ast::operation_kind_e::SLA;
+    if(text == "sra")
+        return ast::operation_kind_e::SRA;
+    if(text == "rol")
+        return ast::operation_kind_e::ROL;
+    if(text == "ror")
+        return ast::operation_kind_e::ROR;
+    if(text == "=")
+        return ast::operation_kind_e::EQ;
+    if(text == "/=")
+        return ast::operation_kind_e::NE;
+    if(text == "<")
+        return ast::operation_kind_e::LT;
+    if(text == "<=")
+        return ast::operation_kind_e::CONASGN;
+    if(text == ">")
+        return ast::operation_kind_e::GT;
+    if(text == ">=")
+        return ast::operation_kind_e::GE;
+    if(text == "?=")
+        return ast::operation_kind_e::EQ_MATCH;
+    if(text == "?/=")
+        return ast::operation_kind_e::NE_MATCH;
+    if(text == "?<")
+        return ast::operation_kind_e::LT_MATCH;
+    if(text == "?<=")
+        return ast::operation_kind_e::LE_MATCH;
+    if(text == "?>")
+        return ast::operation_kind_e::GT_MATCH;
+    if(text == "?>=")
+        return ast::operation_kind_e::GE_MATCH;
+    throw std::logic_error("Unknown expression operator: " + text);
+}
+
+ast::simple_expression* primary_expression(vhdlParser::PrimaryContext* ctx, ast::ast_node_factory& anf) {
+    auto node = anf.create<ast::simple_expression>(ctx);
+    node->kind = ast::simple_expression_kind_e::PRIMARY;
+    node->first_primary = parse(ctx, anf);
+    return node;
+}
+
+ast::simple_expression* parse_factor(vhdlParser::FactorContext* ctx, ast::ast_node_factory& anf) {
+    auto node = primary_expression(ctx->primary(0), anf);
+    if(ctx->DOUBLESTAR()) {
+        node->kind = ast::simple_expression_kind_e::POWER;
+        node->op = ast::operation_kind_e::DOUBLESTAR;
+        node->secondary_primary = parse(ctx->primary(1), anf);
+    } else if(ctx->KW_ABS() || ctx->KW_NOT()) {
+        auto prefix = anf.create<ast::simple_expression>(ctx);
+        prefix->kind = ast::simple_expression_kind_e::PREFIX;
+        prefix->op = expression_operator(ctx->children.front()->getText());
+        prefix->operand = node;
+        return prefix;
+    }
+    return node;
+}
+
+ast::simple_expression* parse_term(vhdlParser::TermContext* ctx, ast::ast_node_factory& anf) {
+    auto node = parse_factor(ctx->factor(0), anf);
+    for(size_t i = 1; i < ctx->factor().size(); ++i) {
+        auto binary = anf.create<ast::simple_expression>(ctx);
+        binary->kind = ast::simple_expression_kind_e::MUL_DIV;
+        binary->op = expression_operator(ctx->multiplying_operator(i - 1)->getText());
+        binary->lhs = node;
+        binary->rhs = parse_factor(ctx->factor(i), anf);
+        node = binary;
+    }
+    return node;
+}
+
+ast::expression_item parse_shift(vhdlParser::Shift_expressionContext* ctx, ast::ast_node_factory& anf) {
+    ast::expression_item lhs = parse(ctx->simple_expression(0), anf);
+    if(!ctx->shift_operator())
+        return lhs;
+    auto node = anf.create<ast::binary_expression>(ctx);
+    node->op = expression_operator(ctx->shift_operator()->getText());
+    node->lhs = lhs;
+    node->rhs = parse(ctx->simple_expression(1), anf);
+    return node;
+}
+
+ast::expression_item parse_relation(vhdlParser::RelationContext* ctx, ast::ast_node_factory& anf) {
+    auto lhs = parse_shift(ctx->shift_expression(0), anf);
+    if(!ctx->relational_operator())
+        return lhs;
+    auto node = anf.create<ast::binary_expression>(ctx);
+    node->op = expression_operator(ctx->relational_operator()->getText());
+    node->lhs = lhs;
+    node->rhs = parse_shift(ctx->shift_expression(1), anf);
+    return node;
+}
+} // namespace
+
 ast::simple_expression* parse(vhdlParser::Simple_expressionContext* ctx, ast::ast_node_factory& anf) {
     // simple_expression:
     //       primary ( DOUBLESTAR primary )?
@@ -708,70 +849,21 @@ ast::simple_expression* parse(vhdlParser::Simple_expressionContext* ctx, ast::as
     //       | sign simple_expression
     //       | simple_expression adding_operator simple_expression
     // ;
-    auto node = anf.create<ast::simple_expression>(ctx);
-    const auto primaries = ctx->primary();
-    if(!primaries.empty()) {
-        node->first_primary = parse(primaries.front(), anf);
-        if(ctx->DOUBLESTAR() && primaries.size() > 1) {
-            node->kind = ast::simple_expression_kind_e::POWER;
-            node->op = ast::operation_kind_e::DOUBLESTAR;
-            node->secondary_primary = parse(primaries[1], anf);
-        } else {
-            node->kind = ast::simple_expression_kind_e::PRIMARY;
-        }
+    auto node = parse_term(ctx->term(0), anf);
+    if(ctx->sign()) {
+        auto prefix = anf.create<ast::simple_expression>(ctx);
+        prefix->kind = ast::simple_expression_kind_e::PREFIX;
+        prefix->op = ctx->sign()->PLUS() ? ast::operation_kind_e::SIGN_PLUS : ast::operation_kind_e::SIGN_MINUS;
+        prefix->operand = node;
+        node = prefix;
     }
-    if(ctx->KW_ABS() || ctx->KW_NOT() || ctx->logical_operator() || ctx->sign()) {
-        node->kind = ast::simple_expression_kind_e::PREFIX;
-        if(ctx->KW_ABS())
-            node->op = ast::operation_kind_e::ABS;
-        else if(ctx->KW_NOT())
-            node->op = ast::operation_kind_e::NOT;
-        else if(ctx->logical_operator()) {
-            auto log_op = ctx->logical_operator();
-            if(log_op->KW_AND())
-                node->op = ast::operation_kind_e::AND;
-            else if(log_op->KW_OR())
-                node->op = ast::operation_kind_e::OR;
-            else if(log_op->KW_NAND())
-                node->op = ast::operation_kind_e::NAND;
-            else if(log_op->KW_NOR())
-                node->op = ast::operation_kind_e::NOR;
-            else if(log_op->KW_XOR())
-                node->op = ast::operation_kind_e::XOR;
-            else if(log_op->KW_XNOR())
-                node->op = ast::operation_kind_e::XNOR;
-        } else {
-            auto sign = ctx->sign();
-            if(sign->PLUS())
-                node->op = ast::operation_kind_e::SIGN_PLUS;
-            else if(sign->MINUS())
-                node->op = ast::operation_kind_e::SIGN_MINUS;
-        }
-        node->operand = parse(ctx->simple_expression(0), anf);
-    } else if(ctx->multiplying_operator()) {
-        node->kind = ast::simple_expression_kind_e::MUL_DIV;
-        auto oper = ctx->multiplying_operator();
-        if(oper->MUL())
-            node->op = ast::operation_kind_e::MUL;
-        if(oper->DIV())
-            node->op = ast::operation_kind_e::DIV;
-        if(oper->KW_MOD())
-            node->op = ast::operation_kind_e::MOD;
-        if(oper->KW_REM())
-            node->op = ast::operation_kind_e::REM;
-        node->lhs = parse(ctx->simple_expression(0), anf);
-        node->rhs = parse(ctx->simple_expression(1), anf);
-    } else if(ctx->adding_operator()) {
-        node->kind = ast::simple_expression_kind_e::ADD_SUB;
-        auto oper = ctx->adding_operator();
-        if(oper->PLUS())
-            node->op = ast::operation_kind_e::PLUS;
-        else if(oper->MINUS())
-            node->op = ast::operation_kind_e::MINUS;
-        else if(oper->AMPERSAND())
-            node->op = ast::operation_kind_e::AMPERSAND;
-        node->lhs = parse(ctx->simple_expression(0), anf);
-        node->rhs = parse(ctx->simple_expression(1), anf);
+    for(size_t i = 1; i < ctx->term().size(); ++i) {
+        auto binary = anf.create<ast::simple_expression>(ctx);
+        binary->kind = ast::simple_expression_kind_e::ADD_SUB;
+        binary->op = expression_operator(ctx->adding_operator(i - 1)->getText());
+        binary->lhs = node;
+        binary->rhs = parse_term(ctx->term(i), anf);
+        node = binary;
     }
     return node;
 }
@@ -789,72 +881,22 @@ ast::expression_item parse(vhdlParser::ExpressionContext* ctx, ast::ast_node_fac
         node->prim = parse(ctx->primary(), anf);
         return node;
     }
-
-    if(auto simple = ctx->simple_expression()) {
-        return parse(simple, anf);
+    if(ctx->logical_operator()) {
+        auto node = anf.create<ast::simple_expression>(ctx);
+        node->kind = ast::simple_expression_kind_e::PREFIX;
+        node->op = expression_operator(ctx->logical_operator()->getText());
+        node->operand = primary_expression(ctx->primary(), anf);
+        return node;
     }
-
-    auto node = anf.create<ast::binary_expression>(ctx);
-    if(ctx->shift_operator()) {
-        auto oper = ctx->shift_operator();
-        if(oper->KW_SLL())
-            node->op = ast::operation_kind_e::SLL;
-        else if(oper->KW_SRL())
-            node->op = ast::operation_kind_e::SRL;
-        else if(oper->KW_SLA())
-            node->op = ast::operation_kind_e::SLA;
-        else if(oper->KW_SRA())
-            node->op = ast::operation_kind_e::SRA;
-        else if(oper->KW_ROL())
-            node->op = ast::operation_kind_e::ROL;
-        else if(oper->KW_ROR())
-            node->op = ast::operation_kind_e::ROR;
-    } else if(ctx->relational_operator()) {
-        auto oper = ctx->relational_operator();
-        if(oper->EQ())
-            node->op = ast::operation_kind_e::EQ;
-        if(oper->NE())
-            node->op = ast::operation_kind_e::NE;
-        if(oper->LT())
-            node->op = ast::operation_kind_e::LT;
-        if(oper->CONASGN())
-            node->op = ast::operation_kind_e::CONASGN;
-        if(oper->GT())
-            node->op = ast::operation_kind_e::GT;
-        if(oper->GE())
-            node->op = ast::operation_kind_e::GE;
-        if(oper->EQ_MATCH())
-            node->op = ast::operation_kind_e::EQ_MATCH;
-        if(oper->NE_MATCH())
-            node->op = ast::operation_kind_e::NE_MATCH;
-        if(oper->LT_MATCH())
-            node->op = ast::operation_kind_e::LT_MATCH;
-        if(oper->LE_MATCH())
-            node->op = ast::operation_kind_e::LE_MATCH;
-        if(oper->GT_MATCH())
-            node->op = ast::operation_kind_e::GT_MATCH;
-        if(oper->GE_MATCH())
-            node->op = ast::operation_kind_e::GE_MATCH;
-    } else if(ctx->logical_operator()) {
-        auto oper = ctx->logical_operator();
-        if(oper->KW_AND())
-            node->op = ast::operation_kind_e::AND;
-        if(oper->KW_OR())
-            node->op = ast::operation_kind_e::OR;
-        if(oper->KW_NAND())
-            node->op = ast::operation_kind_e::NAND;
-        if(oper->KW_NOR())
-            node->op = ast::operation_kind_e::NOR;
-        if(oper->KW_XOR())
-            node->op = ast::operation_kind_e::XOR;
-        if(oper->KW_XNOR())
-            node->op = ast::operation_kind_e::XNOR;
+    auto lhs = parse_relation(ctx->relation(0), anf);
+    for(size_t i = 1; i < ctx->relation().size(); ++i) {
+        auto node = anf.create<ast::binary_expression>(ctx);
+        node->op = expression_operator(ctx->children[2 * i - 1]->getText());
+        node->lhs = lhs;
+        node->rhs = parse_relation(ctx->relation(i), anf);
+        lhs = node;
     }
-    if(ctx->expression().size() > 0)
-        node->lhs = parse(ctx->expression(0), anf);
-    if(ctx->expression().size() > 1)
-        node->rhs = parse(ctx->expression(1), anf);
-    return node;
+    return lhs;
 }
 
 ast::expression_item parse(vhdlParser::ConditionContext* ctx, ast::ast_node_factory& anf) {
@@ -1355,7 +1397,7 @@ ast::component_declaration* parse(vhdlParser::Component_declarationContext* ctx,
 }
 
 static std::vector<ast::interface_declaration_item> parse_function_parameter(vhdlParser::Interface_elementContext* ctx,
-                                                                           ast::ast_node_factory& anf) {
+                                                                             ast::ast_node_factory& anf) {
     auto items = parse(ctx, anf);
     auto* object = ctx->interface_declaration()->interface_object_declaration();
     auto* signal = object ? object->interface_signal_declaration() : nullptr;
@@ -2195,7 +2237,7 @@ ast::component_instantiation_statement* parse(vhdlParser::Component_instantiatio
     } else {
         n->unit_kind = ast::instantiated_unit_kind_e::COMPONENT;
     }
-    n->unit_name = get_optional_name(unit->name());
+    n->unit_name = unit->selected_name() ? unit->selected_name()->getText() : get_optional_name(unit->name());
     if(auto generic_map = ctx->generic_map_aspect()) {
         n->generic_map = parse(generic_map->association_list(), anf);
     }
@@ -2307,7 +2349,9 @@ ast::target_item parse(vhdlParser::TargetContext* ctx, ast::ast_node_factory& an
 
 ast::force_mode_e parse(vhdlParser::Force_modeContext* ctx) {
     // force_mode: KW_IN | KW_OUT;
-    return ctx && ctx->KW_OUT() ? ast::force_mode_e::OUT : ast::force_mode_e::IN;
+    if(!ctx)
+        return ast::force_mode_e::DEFAULT;
+    return ctx->KW_OUT() ? ast::force_mode_e::OUT : ast::force_mode_e::IN;
 }
 
 template <typename T> void parse_delay_mechanism(vhdlParser::Delay_mechanismContext* ctx, T* node, ast::ast_node_factory& anf) {
@@ -2625,6 +2669,7 @@ ast::sequential_statement_item parse(vhdlParser::Case_statementContext* ctx, ast
     //           KW_END KW_CASE ( QUESTIONMARK )? ( label )? SEMI
     // ;
     auto node = anf.create<ast::case_statement>(ctx);
+    node->is_matching = !ctx->QUESTIONMARK().empty();
     node->expression = parse(ctx->expression(), anf);
     const auto& alternatives = ctx->case_statement_alternative();
     node->alternatives.reserve(alternatives.size());
@@ -2936,6 +2981,7 @@ ast::concurrent_selected_signal_assignment* parse(vhdlParser::Concurrent_selecte
     //           target CONASGN ( KW_GUARDED )? ( delay_mechanism )? selected_waveforms SEMI
     // ;
     auto n = anf.create<ast::concurrent_selected_signal_assignment>(ctx);
+    n->is_questionable = ctx->QUESTIONMARK() != nullptr;
     // n->postponed = ctx->KW_POSTPONED();
     n->with_expression = parse(ctx->expression(), anf);
     n->target = parse(ctx->target(), anf);

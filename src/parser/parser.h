@@ -196,6 +196,7 @@ struct parser {
 
 private:
     ast::design_file* _parse(antlr4::ANTLRInputStream& input_stream, std::string lib_name) {
+        syntaxErrLogger.clear();
         // create a lexer that feeds off of input CharStream
         vhdlLexer lexer(&input_stream);
         // create a buffer of tokens pulled from the lexer

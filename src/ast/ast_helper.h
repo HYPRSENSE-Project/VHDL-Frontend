@@ -213,7 +213,19 @@ inline std::string to_string(const ast::aggregate* aggr) {
             for(std::size_t j = 0; j < assoc->choices.size(); ++j) {
                 if(j)
                     ret += " | ";
-                ret += to_string(ast::expression_item{assoc->choices[j]});
+                ret += std::visit(
+                    [](auto* choice) -> std::string {
+                        using T = std::decay_t<decltype(*choice)>;
+                        if constexpr(std::is_same_v<T, ast::attribute_range>)
+                            return choice ? choice->name + "'" + choice->attribute_designator : std::string{};
+                        else if constexpr(std::is_same_v<T, ast::literal_node>)
+                            return choice ? choice->text : std::string{};
+                        else if constexpr(std::is_same_v<T, ast::simple_expression>)
+                            return ast::detail::to_string(ast::expression_item{choice});
+                        else
+                            return ast::detail::to_string(choice);
+                    },
+                    assoc->choices[j]);
             }
             ret += " => ";
         }
