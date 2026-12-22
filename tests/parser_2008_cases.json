@@ -1,0 +1,5449 @@
+[
+  {
+    "id": "D01-minimal",
+    "families": [
+      "D01"
+    ],
+    "clauses": [
+      "3.2\u20133.3, 13.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d01/d01-minimal.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=entity",
+    "obligation": {
+      "rule": "D01:minimal",
+      "kind": "positive",
+      "ast_assertion": "units=entity"
+    }
+  },
+  {
+    "id": "D01-end-forms",
+    "families": [
+      "D01"
+    ],
+    "clauses": [
+      "3.2\u20133.3, 13.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d01/d01-end-forms.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=entity,entity,entity",
+    "obligation": {
+      "rule": "D01:end-forms",
+      "kind": "positive",
+      "ast_assertion": "units=entity,entity,entity"
+    }
+  },
+  {
+    "id": "D01-missing-is",
+    "families": [
+      "D01"
+    ],
+    "clauses": [
+      "3.2\u20133.3, 13.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d01/d01-missing-is.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 9,
+      "token": "end"
+    },
+    "obligation": {
+      "rule": "D01:missing-is",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D01-missing-end",
+    "families": [
+      "D01"
+    ],
+    "clauses": [
+      "3.2\u20133.3, 13.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d01/d01-missing-end.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 11,
+      "token": "<EOF>"
+    },
+    "obligation": {
+      "rule": "D01:missing-end",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D02-context",
+    "families": [
+      "D02"
+    ],
+    "clauses": [
+      "13.3\u201313.4, 12.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d02/d02-context.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=library,use,entity,entity",
+    "obligation": {
+      "rule": "D02:context",
+      "kind": "positive",
+      "ast_assertion": "units=library,use,entity,entity"
+    }
+  },
+  {
+    "id": "D02-declaration",
+    "families": [
+      "D02"
+    ],
+    "clauses": [
+      "13.3\u201313.4, 12.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d02/d02-declaration.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=context,context_ref,entity",
+    "obligation": {
+      "rule": "D02:declaration",
+      "kind": "positive",
+      "ast_assertion": "units=context,context_ref,entity"
+    }
+  },
+  {
+    "id": "D02-dangling",
+    "families": [
+      "D02"
+    ],
+    "clauses": [
+      "13.3\u201313.4, 12.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d02/d02-dangling.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 13,
+      "token": "<EOF>"
+    },
+    "obligation": {
+      "rule": "D02:dangling",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D04-package",
+    "families": [
+      "D04"
+    ],
+    "clauses": [
+      "4.7\u20134.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d04/d04-package.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=package,package_body",
+    "obligation": {
+      "rule": "D04:package",
+      "kind": "positive",
+      "ast_assertion": "units=package,package_body"
+    }
+  },
+  {
+    "id": "D04-empty",
+    "families": [
+      "D04"
+    ],
+    "clauses": [
+      "4.7\u20134.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d04/d04-empty.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=package",
+    "obligation": {
+      "rule": "D04:empty",
+      "kind": "positive",
+      "ast_assertion": "units=package"
+    }
+  },
+  {
+    "id": "D04-broken",
+    "families": [
+      "D04"
+    ],
+    "clauses": [
+      "4.7\u20134.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d04/d04-broken.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 10,
+      "token": "constant"
+    },
+    "obligation": {
+      "rule": "D04:broken",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D07-composites",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d07/d07-composites.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=type,type,type,subtype",
+    "obligation": {
+      "rule": "D07:composites",
+      "kind": "positive",
+      "ast_assertion": "declarations=type,type,type,subtype"
+    }
+  },
+  {
+    "id": "D07-unconstrained-element",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d07/d07-unconstrained-element.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=type,subtype",
+    "obligation": {
+      "rule": "D07:unconstrained-element",
+      "kind": "positive",
+      "ast_assertion": "declarations=type,subtype"
+    }
+  },
+  {
+    "id": "D07-missing-element",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d07/d07-missing-element.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 5,
+      "column": 27,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "D07:missing-element",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D09-objects",
+    "families": [
+      "D09"
+    ],
+    "clauses": [
+      "6.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d09/d09-objects.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=signal,signal,constant,variable,file",
+    "obligation": {
+      "rule": "D09:objects",
+      "kind": "positive",
+      "ast_assertion": "declarations=signal,signal,constant,variable,file"
+    }
+  },
+  {
+    "id": "D09-missing-colon",
+    "families": [
+      "D09"
+    ],
+    "clauses": [
+      "6.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d09/d09-missing-colon.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 5,
+      "column": 9,
+      "token": "bit"
+    },
+    "obligation": {
+      "rule": "D09:missing-colon",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D10-interfaces",
+    "families": [
+      "D10"
+    ],
+    "clauses": [
+      "6.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d10/d10-interfaces.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "interfaces=1,5",
+    "obligation": {
+      "rule": "D10:interfaces",
+      "kind": "positive",
+      "ast_assertion": "interfaces=1,5"
+    }
+  },
+  {
+    "id": "D10-default-mode",
+    "families": [
+      "D10"
+    ],
+    "clauses": [
+      "6.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d10/d10-default-mode.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "interfaces=0,3",
+    "obligation": {
+      "rule": "D10:default-mode",
+      "kind": "positive",
+      "ast_assertion": "interfaces=0,3"
+    }
+  },
+  {
+    "id": "D10-empty-list",
+    "families": [
+      "D10"
+    ],
+    "clauses": [
+      "6.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d10/d10-empty-list.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 5,
+      "token": ")"
+    },
+    "obligation": {
+      "rule": "D10:empty-list",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D10-trailing-separator",
+    "families": [
+      "D10"
+    ],
+    "clauses": [
+      "6.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d10/d10-trailing-separator.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 14,
+      "token": ")"
+    },
+    "obligation": {
+      "rule": "D10:trailing-separator",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "D12-associations",
+    "families": [
+      "D12",
+      "C03"
+    ],
+    "clauses": [
+      "6.5.7",
+      "11.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d12/d12-associations.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "instance=entity,1,3",
+    "obligation": {
+      "rule": "D12:associations",
+      "kind": "positive",
+      "ast_assertion": "instance=entity,1,3"
+    }
+  },
+  {
+    "id": "D12-missing-actual",
+    "families": [
+      "D12"
+    ],
+    "clauses": [
+      "6.5.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d12/d12-missing-actual.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 7,
+      "column": 35,
+      "token": ")"
+    },
+    "obligation": {
+      "rule": "D12:missing-actual",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "C03-component",
+    "families": [
+      "C03"
+    ],
+    "clauses": [
+      "11.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c03/c03-component.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "instance=component,0,2",
+    "obligation": {
+      "rule": "C03:component",
+      "kind": "positive",
+      "ast_assertion": "instance=component,0,2"
+    }
+  },
+  {
+    "id": "C03-implicit-component",
+    "families": [
+      "C03"
+    ],
+    "clauses": [
+      "11.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c03/c03-implicit-component.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "instance=component,0,0",
+    "obligation": {
+      "rule": "C03:implicit-component",
+      "kind": "positive",
+      "ast_assertion": "instance=component,0,0"
+    }
+  },
+  {
+    "id": "C03-configuration",
+    "families": [
+      "C03"
+    ],
+    "clauses": [
+      "11.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c03/c03-configuration.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "instance=configuration,0,0",
+    "obligation": {
+      "rule": "C03:configuration",
+      "kind": "positive",
+      "ast_assertion": "instance=configuration,0,0"
+    }
+  },
+  {
+    "id": "C03-unlabeled",
+    "families": [
+      "C03"
+    ],
+    "clauses": [
+      "11.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c03/c03-unlabeled.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 7,
+      "column": 0,
+      "token": "entity"
+    },
+    "obligation": {
+      "rule": "C03:unlabeled",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L01-basic",
+    "families": [
+      "L01"
+    ],
+    "clauses": [
+      "15.2\u201315.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l01/l01-basic.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "entity-declarations=3",
+    "obligation": {
+      "rule": "L01:basic",
+      "kind": "positive",
+      "ast_assertion": "entity-declarations=3"
+    }
+  },
+  {
+    "id": "L01-leading",
+    "families": [
+      "L01"
+    ],
+    "clauses": [
+      "15.2\u201315.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l01/l01-leading.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 7,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "L01:leading",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L01-trailing",
+    "families": [
+      "L01"
+    ],
+    "clauses": [
+      "15.2\u201315.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l01/l01-trailing.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 8,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "L01:trailing",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L01-double",
+    "families": [
+      "L01"
+    ],
+    "clauses": [
+      "15.2\u201315.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l01/l01-double.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 8,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "L01:double",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L01-digit",
+    "families": [
+      "L01"
+    ],
+    "clauses": [
+      "15.2\u201315.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l01/l01-digit.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 7,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "L01:digit",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L02-extended",
+    "families": [
+      "L02"
+    ],
+    "clauses": [
+      "15.4, 15.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l02/l02-extended.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "entity-declarations=5",
+    "obligation": {
+      "rule": "L02:extended",
+      "kind": "positive",
+      "ast_assertion": "entity-declarations=5"
+    }
+  },
+  {
+    "id": "L02-unterminated",
+    "families": [
+      "L02"
+    ],
+    "clauses": [
+      "15.4, 15.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l02/l02-unterminated.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 7,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "L02:unterminated",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L03-reserved",
+    "families": [
+      "L03"
+    ],
+    "clauses": [
+      "15.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l03/l03-reserved.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 7,
+      "token": "assume"
+    },
+    "tokens": [
+      "KW_ASSUME:assume"
+    ],
+    "obligation": {
+      "rule": "L03:reserved",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L03-escaped",
+    "families": [
+      "L03"
+    ],
+    "clauses": [
+      "15.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l03/l03-escaped.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "entity-declarations=1",
+    "obligation": {
+      "rule": "L03:escaped",
+      "kind": "positive",
+      "ast_assertion": "entity-declarations=1"
+    }
+  },
+  {
+    "id": "L04-delimiters",
+    "families": [
+      "L04"
+    ],
+    "clauses": [
+      "15.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l04/l04-delimiters.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=variable,variable,variable",
+    "tokens": [
+      "VARASGN::=",
+      "CONASGN:<=",
+      "NE_MATCH:?/=",
+      "DOUBLESTAR:**"
+    ],
+    "obligation": {
+      "rule": "L04:delimiters",
+      "kind": "positive",
+      "ast_assertion": "sequential=variable,variable,variable"
+    }
+  },
+  {
+    "id": "L04-split-arrow",
+    "families": [
+      "L04"
+    ],
+    "clauses": [
+      "15.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l04/l04-split-arrow.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 7,
+      "column": 30,
+      "token": ">"
+    },
+    "obligation": {
+      "rule": "L04:split-arrow",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L05-decimal",
+    "families": [
+      "L05"
+    ],
+    "clauses": [
+      "15.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l05/l05-decimal.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=1_000",
+    "tokens": [
+      "DECIMAL_LITERAL:1_000"
+    ],
+    "obligation": {
+      "rule": "L05:decimal",
+      "kind": "positive",
+      "ast_assertion": "rhs=1_000"
+    }
+  },
+  {
+    "id": "L05-real",
+    "families": [
+      "L05"
+    ],
+    "clauses": [
+      "15.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l05/l05-real.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=1.25E-2",
+    "tokens": [
+      "DECIMAL_LITERAL:1.25E-2"
+    ],
+    "obligation": {
+      "rule": "L05:real",
+      "kind": "positive",
+      "ast_assertion": "rhs=1.25E-2"
+    }
+  },
+  {
+    "id": "L05-based",
+    "families": [
+      "L05"
+    ],
+    "clauses": [
+      "15.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l05/l05-based.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=16#A_F#",
+    "tokens": [
+      "BASED_LITERAL:16#A_F#"
+    ],
+    "obligation": {
+      "rule": "L05:based",
+      "kind": "positive",
+      "ast_assertion": "rhs=16#A_F#"
+    }
+  },
+  {
+    "id": "L05-based-real",
+    "families": [
+      "L05"
+    ],
+    "clauses": [
+      "15.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l05/l05-based-real.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=2#1.1#E+2",
+    "tokens": [
+      "BASED_LITERAL:2#1.1#E+2"
+    ],
+    "obligation": {
+      "rule": "L05:based-real",
+      "kind": "positive",
+      "ast_assertion": "rhs=2#1.1#E+2"
+    }
+  },
+  {
+    "id": "L05-exponent",
+    "families": [
+      "L05"
+    ],
+    "clauses": [
+      "15.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l05/l05-exponent.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 8,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "L05:exponent",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L06-literals",
+    "families": [
+      "L06"
+    ],
+    "clauses": [
+      "15.6\u201315.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l06/l06-literals.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=variable,variable,variable",
+    "tokens": [
+      "STRING_LITERAL:\"a\"\"b--/*\"",
+      "CHARACTER_LITERAL:'x'",
+      "STRING_LITERAL:\"\""
+    ],
+    "obligation": {
+      "rule": "L06:literals",
+      "kind": "positive",
+      "ast_assertion": "sequential=variable,variable,variable"
+    }
+  },
+  {
+    "id": "L06-unterminated",
+    "families": [
+      "L06"
+    ],
+    "clauses": [
+      "15.6\u201315.7"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l06/l06-unterminated.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 5,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "L06:unterminated",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L07-hex",
+    "families": [
+      "L07"
+    ],
+    "clauses": [
+      "15.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l07/l07-hex.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=6X\"0F\"",
+    "tokens": [
+      "BIT_STRING_LITERAL:6X\"0F\""
+    ],
+    "obligation": {
+      "rule": "L07:hex",
+      "kind": "positive",
+      "ast_assertion": "rhs=6X\"0F\""
+    }
+  },
+  {
+    "id": "L07-signed",
+    "families": [
+      "L07"
+    ],
+    "clauses": [
+      "15.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l07/l07-signed.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=6sb\"11\"",
+    "tokens": [
+      "BIT_STRING_LITERAL:6sb\"11\""
+    ],
+    "obligation": {
+      "rule": "L07:signed",
+      "kind": "positive",
+      "ast_assertion": "rhs=6sb\"11\""
+    }
+  },
+  {
+    "id": "L07-decimal",
+    "families": [
+      "L07"
+    ],
+    "clauses": [
+      "15.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l07/l07-decimal.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=8D\"12\"",
+    "tokens": [
+      "BIT_STRING_LITERAL:8D\"12\""
+    ],
+    "obligation": {
+      "rule": "L07:decimal",
+      "kind": "positive",
+      "ast_assertion": "rhs=8D\"12\""
+    }
+  },
+  {
+    "id": "L07-empty",
+    "families": [
+      "L07"
+    ],
+    "clauses": [
+      "15.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l07/l07-empty.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=B\"\"",
+    "tokens": [
+      "BIT_STRING_LITERAL:B\"\""
+    ],
+    "obligation": {
+      "rule": "L07:empty",
+      "kind": "positive",
+      "ast_assertion": "rhs=B\"\""
+    }
+  },
+  {
+    "id": "L07-meta",
+    "families": [
+      "L07"
+    ],
+    "clauses": [
+      "15.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l07/l07-meta.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=X\"XX\"",
+    "tokens": [
+      "BIT_STRING_LITERAL:X\"XX\""
+    ],
+    "obligation": {
+      "rule": "L07:meta",
+      "kind": "positive",
+      "ast_assertion": "rhs=X\"XX\""
+    }
+  },
+  {
+    "id": "L07-broken",
+    "families": [
+      "L07"
+    ],
+    "clauses": [
+      "15.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l07/l07-broken.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 7,
+      "token": "\""
+    },
+    "obligation": {
+      "rule": "L07:broken",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "L08-comments",
+    "families": [
+      "L08"
+    ],
+    "clauses": [
+      "15.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l08/l08-comments.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=entity",
+    "obligation": {
+      "rule": "L08:comments",
+      "kind": "positive",
+      "ast_assertion": "units=entity"
+    }
+  },
+  {
+    "id": "L08-literal-openers",
+    "families": [
+      "L08"
+    ],
+    "clauses": [
+      "15.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l08/l08-literal-openers.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=\"--/*\"",
+    "obligation": {
+      "rule": "L08:literal-openers",
+      "kind": "positive",
+      "ast_assertion": "rhs=\"--/*\""
+    }
+  },
+  {
+    "id": "L08-unterminated",
+    "families": [
+      "L08"
+    ],
+    "clauses": [
+      "15.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "l08/l08-unterminated.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 17,
+      "token": "/"
+    },
+    "obligation": {
+      "rule": "L08:unterminated",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E01-add-multiply",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-add-multiply.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=+(a,*(b,c))",
+    "obligation": {
+      "rule": "E01:add-multiply",
+      "kind": "positive",
+      "ast_assertion": "rhs=+(a,*(b,c))"
+    }
+  },
+  {
+    "id": "E01-left-subtract",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-left-subtract.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=-(-(a,b),c)",
+    "obligation": {
+      "rule": "E01:left-subtract",
+      "kind": "positive",
+      "ast_assertion": "rhs=-(-(a,b),c)"
+    }
+  },
+  {
+    "id": "E01-parentheses",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-parentheses.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=*(group(+(a,b)),c)",
+    "obligation": {
+      "rule": "E01:parentheses",
+      "kind": "positive",
+      "ast_assertion": "rhs=*(group(+(a,b)),c)"
+    }
+  },
+  {
+    "id": "E01-power",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-power.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=**(a,b)",
+    "obligation": {
+      "rule": "E01:power",
+      "kind": "positive",
+      "ast_assertion": "rhs=**(a,b)"
+    }
+  },
+  {
+    "id": "E01-signed-term",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-signed-term.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=sign-(*(a,b))",
+    "obligation": {
+      "rule": "E01:signed-term",
+      "kind": "positive",
+      "ast_assertion": "rhs=sign-(*(a,b))"
+    }
+  },
+  {
+    "id": "E01-signed-primary",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-signed-primary.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=*(group(sign-(a)),b)",
+    "obligation": {
+      "rule": "E01:signed-primary",
+      "kind": "positive",
+      "ast_assertion": "rhs=*(group(sign-(a)),b)"
+    }
+  },
+  {
+    "id": "E01-shift",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-shift.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=sll(+(a,b),c)",
+    "obligation": {
+      "rule": "E01:shift",
+      "kind": "positive",
+      "ast_assertion": "rhs=sll(+(a,b),c)"
+    }
+  },
+  {
+    "id": "E01-relation",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-relation.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs==(+(a,b),*(c,d))",
+    "obligation": {
+      "rule": "E01:relation",
+      "kind": "positive",
+      "ast_assertion": "rhs==(+(a,b),*(c,d))"
+    }
+  },
+  {
+    "id": "E01-concat",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-concat.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=&(&(a,b),c)",
+    "obligation": {
+      "rule": "E01:concat",
+      "kind": "positive",
+      "ast_assertion": "rhs=&(&(a,b),c)"
+    }
+  },
+  {
+    "id": "E01-divide",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-divide.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=rem(mod(/(a,b),c),d)",
+    "obligation": {
+      "rule": "E01:divide",
+      "kind": "positive",
+      "ast_assertion": "rhs=rem(mod(/(a,b),c),d)"
+    }
+  },
+  {
+    "id": "E01-exponent-chain",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-exponent-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 9,
+      "token": "**"
+    },
+    "obligation": {
+      "rule": "E01:exponent-chain",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E01-relation-chain",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-relation-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 8,
+      "token": "="
+    },
+    "obligation": {
+      "rule": "E01:relation-chain",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E01-shift-chain",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-shift-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 13,
+      "token": "srl"
+    },
+    "obligation": {
+      "rule": "E01:shift-chain",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E02-and-chain",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-and-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=and(and(a,b),c)",
+    "obligation": {
+      "rule": "E02:and-chain",
+      "kind": "positive",
+      "ast_assertion": "rhs=and(and(a,b),c)"
+    }
+  },
+  {
+    "id": "E02-or-chain",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-or-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=or(or(a,b),c)",
+    "obligation": {
+      "rule": "E02:or-chain",
+      "kind": "positive",
+      "ast_assertion": "rhs=or(or(a,b),c)"
+    }
+  },
+  {
+    "id": "E02-xor-chain",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-xor-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=xor(xor(a,b),c)",
+    "obligation": {
+      "rule": "E02:xor-chain",
+      "kind": "positive",
+      "ast_assertion": "rhs=xor(xor(a,b),c)"
+    }
+  },
+  {
+    "id": "E02-xnor-chain",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-xnor-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=xnor(xnor(a,b),c)",
+    "obligation": {
+      "rule": "E02:xnor-chain",
+      "kind": "positive",
+      "ast_assertion": "rhs=xnor(xnor(a,b),c)"
+    }
+  },
+  {
+    "id": "E02-nand",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-nand.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=nand(a,b)",
+    "obligation": {
+      "rule": "E02:nand",
+      "kind": "positive",
+      "ast_assertion": "rhs=nand(a,b)"
+    }
+  },
+  {
+    "id": "E02-nand-chain",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-nand-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 14,
+      "token": "nand"
+    },
+    "obligation": {
+      "rule": "E02:nand-chain",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E02-nor",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-nor.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=nor(a,b)",
+    "obligation": {
+      "rule": "E02:nor",
+      "kind": "positive",
+      "ast_assertion": "rhs=nor(a,b)"
+    }
+  },
+  {
+    "id": "E02-nor-chain",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-nor-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 13,
+      "token": "nor"
+    },
+    "obligation": {
+      "rule": "E02:nor-chain",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E02-mixed-chain",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-mixed-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 13,
+      "token": "or"
+    },
+    "obligation": {
+      "rule": "E02:mixed-chain",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E02-parenthesized",
+    "families": [
+      "E02"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e02/e02-parenthesized.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=or(group(and(a,b)),c)",
+    "obligation": {
+      "rule": "E02:parenthesized",
+      "kind": "positive",
+      "ast_assertion": "rhs=or(group(and(a,b)),c)"
+    }
+  },
+  {
+    "id": "E03-and",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-and.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=and(a)",
+    "obligation": {
+      "rule": "E03:and",
+      "kind": "positive",
+      "ast_assertion": "rhs=and(a)"
+    }
+  },
+  {
+    "id": "E03-or",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-or.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=or(a)",
+    "obligation": {
+      "rule": "E03:or",
+      "kind": "positive",
+      "ast_assertion": "rhs=or(a)"
+    }
+  },
+  {
+    "id": "E03-nand",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-nand.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=nand(a)",
+    "obligation": {
+      "rule": "E03:nand",
+      "kind": "positive",
+      "ast_assertion": "rhs=nand(a)"
+    }
+  },
+  {
+    "id": "E03-nor",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-nor.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=nor(a)",
+    "obligation": {
+      "rule": "E03:nor",
+      "kind": "positive",
+      "ast_assertion": "rhs=nor(a)"
+    }
+  },
+  {
+    "id": "E03-xor",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-xor.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=xor(a)",
+    "obligation": {
+      "rule": "E03:xor",
+      "kind": "positive",
+      "ast_assertion": "rhs=xor(a)"
+    }
+  },
+  {
+    "id": "E03-xnor",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-xnor.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=xnor(a)",
+    "obligation": {
+      "rule": "E03:xnor",
+      "kind": "positive",
+      "ast_assertion": "rhs=xnor(a)"
+    }
+  },
+  {
+    "id": "E03-abs",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-abs.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=abs(a)",
+    "obligation": {
+      "rule": "E03:abs",
+      "kind": "positive",
+      "ast_assertion": "rhs=abs(a)"
+    }
+  },
+  {
+    "id": "E03-not",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-not.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=not(a)",
+    "obligation": {
+      "rule": "E03:not",
+      "kind": "positive",
+      "ast_assertion": "rhs=not(a)"
+    }
+  },
+  {
+    "id": "E03-condition",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-condition.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=??(a)",
+    "obligation": {
+      "rule": "E03:condition",
+      "kind": "positive",
+      "ast_assertion": "rhs=??(a)"
+    }
+  },
+  {
+    "id": "E03-missing",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-missing.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 9,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "E03:missing",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E03-double",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-double.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 9,
+      "token": "not"
+    },
+    "obligation": {
+      "rule": "E03:double",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E03-sign",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1\u20139.2"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-sign.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 7,
+      "token": "-"
+    },
+    "obligation": {
+      "rule": "E03:sign",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E04-match-0",
+    "families": [
+      "E04"
+    ],
+    "clauses": [
+      "9.2.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e04/e04-match-0.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=?=(a,b)",
+    "obligation": {
+      "rule": "E04:match-0",
+      "kind": "positive",
+      "ast_assertion": "rhs=?=(a,b)"
+    }
+  },
+  {
+    "id": "E04-match-1",
+    "families": [
+      "E04"
+    ],
+    "clauses": [
+      "9.2.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e04/e04-match-1.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=?/=(a,b)",
+    "obligation": {
+      "rule": "E04:match-1",
+      "kind": "positive",
+      "ast_assertion": "rhs=?/=(a,b)"
+    }
+  },
+  {
+    "id": "E04-match-2",
+    "families": [
+      "E04"
+    ],
+    "clauses": [
+      "9.2.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e04/e04-match-2.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=?<(a,b)",
+    "obligation": {
+      "rule": "E04:match-2",
+      "kind": "positive",
+      "ast_assertion": "rhs=?<(a,b)"
+    }
+  },
+  {
+    "id": "E04-match-3",
+    "families": [
+      "E04"
+    ],
+    "clauses": [
+      "9.2.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e04/e04-match-3.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=?<=(a,b)",
+    "obligation": {
+      "rule": "E04:match-3",
+      "kind": "positive",
+      "ast_assertion": "rhs=?<=(a,b)"
+    }
+  },
+  {
+    "id": "E04-match-4",
+    "families": [
+      "E04"
+    ],
+    "clauses": [
+      "9.2.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e04/e04-match-4.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=?>(a,b)",
+    "obligation": {
+      "rule": "E04:match-4",
+      "kind": "positive",
+      "ast_assertion": "rhs=?>(a,b)"
+    }
+  },
+  {
+    "id": "E04-match-5",
+    "families": [
+      "E04"
+    ],
+    "clauses": [
+      "9.2.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e04/e04-match-5.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=?>=(a,b)",
+    "obligation": {
+      "rule": "E04:match-5",
+      "kind": "positive",
+      "ast_assertion": "rhs=?>=(a,b)"
+    }
+  },
+  {
+    "id": "E04-broken",
+    "families": [
+      "E04"
+    ],
+    "clauses": [
+      "9.2.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e04/e04-broken.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 7,
+      "token": "?"
+    },
+    "obligation": {
+      "rule": "E04:broken",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "E05-positional",
+    "families": [
+      "E05"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e05/e05-positional.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=aggregate(a,b,c)",
+    "obligation": {
+      "rule": "E05:positional",
+      "kind": "positive",
+      "ast_assertion": "rhs=aggregate(a,b,c)"
+    }
+  },
+  {
+    "id": "E05-named",
+    "families": [
+      "E05"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e05/e05-named.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=aggregate(a,b,c)",
+    "obligation": {
+      "rule": "E05:named",
+      "kind": "positive",
+      "ast_assertion": "rhs=aggregate(a,b,c)"
+    }
+  },
+  {
+    "id": "E05-missing-value",
+    "families": [
+      "E05"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e05/e05-missing-value.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 16,
+      "token": ")"
+    },
+    "obligation": {
+      "rule": "E05:missing-value",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "N01-names",
+    "families": [
+      "N01"
+    ],
+    "clauses": [
+      "8.2\u20138.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "n01/n01-names.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "names=selected,selected,slice,attribute",
+    "obligation": {
+      "rule": "N01:names",
+      "kind": "positive",
+      "ast_assertion": "names=selected,selected,slice,attribute"
+    }
+  },
+  {
+    "id": "N01-missing-suffix",
+    "families": [
+      "N01"
+    ],
+    "clauses": [
+      "8.2\u20138.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "n01/n01-missing-suffix.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 7,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "N01:missing-suffix",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "N03-call-index",
+    "families": [
+      "N03"
+    ],
+    "clauses": [
+      "8, 9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "n03/n03-call-index.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=call(f,1)",
+    "obligation": {
+      "rule": "N03:call-index",
+      "kind": "positive",
+      "ast_assertion": "rhs=call(f,1)"
+    }
+  },
+  {
+    "id": "N03-qualified",
+    "families": [
+      "N03"
+    ],
+    "clauses": [
+      "8, 9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "n03/n03-qualified.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=qualified(integer,group(1))",
+    "obligation": {
+      "rule": "N03:qualified",
+      "kind": "positive",
+      "ast_assertion": "rhs=qualified(integer,group(1))"
+    }
+  },
+  {
+    "id": "N03-character-qualification",
+    "families": [
+      "N03"
+    ],
+    "clauses": [
+      "8, 9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "n03/n03-character-qualification.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=qualified(character,group('x'))",
+    "obligation": {
+      "rule": "N03:character-qualification",
+      "kind": "positive",
+      "ast_assertion": "rhs=qualified(character,group('x'))"
+    }
+  },
+  {
+    "id": "N03-broken-call",
+    "families": [
+      "N03"
+    ],
+    "clauses": [
+      "8, 9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "n03/n03-broken-call.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 7,
+      "token": ")"
+    },
+    "obligation": {
+      "rule": "N03:broken-call",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "S01-wait-0",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-0.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=0,false,false",
+    "obligation": {
+      "rule": "S01:wait-0",
+      "kind": "positive",
+      "ast_assertion": "wait=0,false,false"
+    }
+  },
+  {
+    "id": "S01-wait-1",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-1.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=2,false,false",
+    "obligation": {
+      "rule": "S01:wait-1",
+      "kind": "positive",
+      "ast_assertion": "wait=2,false,false"
+    }
+  },
+  {
+    "id": "S01-wait-2",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-2.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=0,true,false",
+    "obligation": {
+      "rule": "S01:wait-2",
+      "kind": "positive",
+      "ast_assertion": "wait=0,true,false"
+    }
+  },
+  {
+    "id": "S01-wait-3",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-3.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=2,true,false",
+    "obligation": {
+      "rule": "S01:wait-3",
+      "kind": "positive",
+      "ast_assertion": "wait=2,true,false"
+    }
+  },
+  {
+    "id": "S01-wait-4",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-4.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=0,false,true",
+    "obligation": {
+      "rule": "S01:wait-4",
+      "kind": "positive",
+      "ast_assertion": "wait=0,false,true"
+    }
+  },
+  {
+    "id": "S01-wait-5",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-5.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=2,false,true",
+    "obligation": {
+      "rule": "S01:wait-5",
+      "kind": "positive",
+      "ast_assertion": "wait=2,false,true"
+    }
+  },
+  {
+    "id": "S01-wait-6",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-6.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=0,true,true",
+    "obligation": {
+      "rule": "S01:wait-6",
+      "kind": "positive",
+      "ast_assertion": "wait=0,true,true"
+    }
+  },
+  {
+    "id": "S01-wait-7",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wait-7.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "wait=2,true,true",
+    "obligation": {
+      "rule": "S01:wait-7",
+      "kind": "positive",
+      "ast_assertion": "wait=2,true,true"
+    }
+  },
+  {
+    "id": "S01-report",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-report.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=assertion,report",
+    "obligation": {
+      "rule": "S01:report",
+      "kind": "positive",
+      "ast_assertion": "sequential=assertion,report"
+    }
+  },
+  {
+    "id": "S01-wrong-order",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-wrong-order.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 14,
+      "token": "until"
+    },
+    "obligation": {
+      "rule": "S01:wrong-order",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "S02-simple",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-simple.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=waveform",
+    "obligation": {
+      "rule": "S02:simple",
+      "kind": "positive",
+      "ast_assertion": "sequential=waveform"
+    }
+  },
+  {
+    "id": "S02-delayed",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-delayed.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=waveform",
+    "obligation": {
+      "rule": "S02:delayed",
+      "kind": "positive",
+      "ast_assertion": "sequential=waveform"
+    }
+  },
+  {
+    "id": "S02-transport",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-transport.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=waveform",
+    "obligation": {
+      "rule": "S02:transport",
+      "kind": "positive",
+      "ast_assertion": "sequential=waveform"
+    }
+  },
+  {
+    "id": "S02-reject",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-reject.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=waveform",
+    "obligation": {
+      "rule": "S02:reject",
+      "kind": "positive",
+      "ast_assertion": "sequential=waveform"
+    }
+  },
+  {
+    "id": "S02-null",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-null.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=waveform",
+    "obligation": {
+      "rule": "S02:null",
+      "kind": "positive",
+      "ast_assertion": "sequential=waveform"
+    }
+  },
+  {
+    "id": "S02-unaffected",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-unaffected.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=waveform",
+    "obligation": {
+      "rule": "S02:unaffected",
+      "kind": "positive",
+      "ast_assertion": "sequential=waveform"
+    }
+  },
+  {
+    "id": "S02-conditional",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-conditional.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=conditional_waveform",
+    "obligation": {
+      "rule": "S02:conditional",
+      "kind": "positive",
+      "ast_assertion": "sequential=conditional_waveform"
+    }
+  },
+  {
+    "id": "S02-selected",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-selected.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=selected_waveform",
+    "obligation": {
+      "rule": "S02:selected",
+      "kind": "positive",
+      "ast_assertion": "sequential=selected_waveform"
+    }
+  },
+  {
+    "id": "S02-missing-waveform",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-missing-waveform.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 5,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "S02:missing-waveform",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "S03-force",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-force.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=force",
+    "obligation": {
+      "rule": "S03:force",
+      "kind": "positive",
+      "ast_assertion": "sequential=force"
+    }
+  },
+  {
+    "id": "S03-force-in",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-force-in.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=force",
+    "obligation": {
+      "rule": "S03:force-in",
+      "kind": "positive",
+      "ast_assertion": "sequential=force"
+    }
+  },
+  {
+    "id": "S03-force-out",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-force-out.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=force",
+    "obligation": {
+      "rule": "S03:force-out",
+      "kind": "positive",
+      "ast_assertion": "sequential=force"
+    }
+  },
+  {
+    "id": "S03-release",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-release.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=release",
+    "obligation": {
+      "rule": "S03:release",
+      "kind": "positive",
+      "ast_assertion": "sequential=release"
+    }
+  },
+  {
+    "id": "S03-release-in",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-release-in.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=release",
+    "obligation": {
+      "rule": "S03:release-in",
+      "kind": "positive",
+      "ast_assertion": "sequential=release"
+    }
+  },
+  {
+    "id": "S03-release-out",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-release-out.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=release",
+    "obligation": {
+      "rule": "S03:release-out",
+      "kind": "positive",
+      "ast_assertion": "sequential=release"
+    }
+  },
+  {
+    "id": "S03-conditional",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-conditional.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=conditional_force",
+    "obligation": {
+      "rule": "S03:conditional",
+      "kind": "positive",
+      "ast_assertion": "sequential=conditional_force"
+    }
+  },
+  {
+    "id": "S03-selected",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-selected.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=selected_force",
+    "obligation": {
+      "rule": "S03:selected",
+      "kind": "positive",
+      "ast_assertion": "sequential=selected_force"
+    }
+  },
+  {
+    "id": "S03-missing-value",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-missing-value.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 11,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "S03:missing-value",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "S03-release-value",
+    "families": [
+      "S03"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s03/s03-release-value.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 13,
+      "token": "a"
+    },
+    "obligation": {
+      "rule": "S03:release-value",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "S04-simple",
+    "families": [
+      "S04"
+    ],
+    "clauses": [
+      "10.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s04/s04-simple.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=variable",
+    "obligation": {
+      "rule": "S04:simple",
+      "kind": "positive",
+      "ast_assertion": "sequential=variable"
+    }
+  },
+  {
+    "id": "S04-conditional",
+    "families": [
+      "S04"
+    ],
+    "clauses": [
+      "10.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s04/s04-conditional.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=conditional_variable",
+    "obligation": {
+      "rule": "S04:conditional",
+      "kind": "positive",
+      "ast_assertion": "sequential=conditional_variable"
+    }
+  },
+  {
+    "id": "S04-selected",
+    "families": [
+      "S04"
+    ],
+    "clauses": [
+      "10.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s04/s04-selected.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=selected_variable",
+    "obligation": {
+      "rule": "S04:selected",
+      "kind": "positive",
+      "ast_assertion": "sequential=selected_variable"
+    }
+  },
+  {
+    "id": "S04-matching",
+    "families": [
+      "S04"
+    ],
+    "clauses": [
+      "10.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s04/s04-matching.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=selected_variable",
+    "obligation": {
+      "rule": "S04:matching",
+      "kind": "positive",
+      "ast_assertion": "sequential=selected_variable"
+    }
+  },
+  {
+    "id": "S04-aggregate",
+    "families": [
+      "S04"
+    ],
+    "clauses": [
+      "10.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s04/s04-aggregate.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=variable",
+    "obligation": {
+      "rule": "S04:aggregate",
+      "kind": "positive",
+      "ast_assertion": "sequential=variable"
+    }
+  },
+  {
+    "id": "S04-missing-value",
+    "families": [
+      "S04"
+    ],
+    "clauses": [
+      "10.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s04/s04-missing-value.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 10,
+      "column": 5,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "S04:missing-value",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "S05-if",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.8\u201310.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-if.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=if",
+    "obligation": {
+      "rule": "S05:if",
+      "kind": "positive",
+      "ast_assertion": "sequential=if"
+    }
+  },
+  {
+    "id": "S05-case",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.8\u201310.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-case.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=case",
+    "obligation": {
+      "rule": "S05:case",
+      "kind": "positive",
+      "ast_assertion": "sequential=case"
+    }
+  },
+  {
+    "id": "S05-matching-case",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.8\u201310.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-matching-case.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=case",
+    "obligation": {
+      "rule": "S05:matching-case",
+      "kind": "positive",
+      "ast_assertion": "sequential=case"
+    }
+  },
+  {
+    "id": "S05-for",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.8\u201310.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-for.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=loop",
+    "obligation": {
+      "rule": "S05:for",
+      "kind": "positive",
+      "ast_assertion": "sequential=loop"
+    }
+  },
+  {
+    "id": "S05-while",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.8\u201310.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-while.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=loop",
+    "obligation": {
+      "rule": "S05:while",
+      "kind": "positive",
+      "ast_assertion": "sequential=loop"
+    }
+  },
+  {
+    "id": "S05-infinite",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.8\u201310.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-infinite.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=loop",
+    "obligation": {
+      "rule": "S05:infinite",
+      "kind": "positive",
+      "ast_assertion": "sequential=loop"
+    }
+  },
+  {
+    "id": "S05-missing-end",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.8\u201310.10"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-missing-end.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 4,
+      "token": "process"
+    },
+    "obligation": {
+      "rule": "S05:missing-end",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "C01-bare",
+    "families": [
+      "C01"
+    ],
+    "clauses": [
+      "11.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c01/c01-bare.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "process=0,0,0",
+    "obligation": {
+      "rule": "C01:bare",
+      "kind": "positive",
+      "ast_assertion": "process=0,0,0"
+    }
+  },
+  {
+    "id": "C01-all",
+    "families": [
+      "C01"
+    ],
+    "clauses": [
+      "11.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c01/c01-all.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "process=0,1,0",
+    "obligation": {
+      "rule": "C01:all",
+      "kind": "positive",
+      "ast_assertion": "process=0,1,0"
+    }
+  },
+  {
+    "id": "C01-list",
+    "families": [
+      "C01"
+    ],
+    "clauses": [
+      "11.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c01/c01-list.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "process=0,0,2",
+    "obligation": {
+      "rule": "C01:list",
+      "kind": "positive",
+      "ast_assertion": "process=0,0,2"
+    }
+  },
+  {
+    "id": "C01-postponed",
+    "families": [
+      "C01"
+    ],
+    "clauses": [
+      "11.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c01/c01-postponed.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "process=1,0,0",
+    "obligation": {
+      "rule": "C01:postponed",
+      "kind": "positive",
+      "ast_assertion": "process=1,0,0"
+    }
+  },
+  {
+    "id": "C01-empty-list",
+    "families": [
+      "C01"
+    ],
+    "clauses": [
+      "11.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c01/c01-empty-list.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 7,
+      "column": 8,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "C01:empty-list",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "C02-assert",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.4\u201311.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-assert.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=assertion",
+    "obligation": {
+      "rule": "C02:assert",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assertion"
+    }
+  },
+  {
+    "id": "C02-call",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.4\u201311.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-call.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=call",
+    "obligation": {
+      "rule": "C02:call",
+      "kind": "positive",
+      "ast_assertion": "concurrent=call"
+    }
+  },
+  {
+    "id": "C02-simple",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.4\u201311.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-simple.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=assignment",
+    "obligation": {
+      "rule": "C02:simple",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assignment"
+    }
+  },
+  {
+    "id": "C02-conditional",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.4\u201311.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-conditional.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=assignment",
+    "obligation": {
+      "rule": "C02:conditional",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assignment"
+    }
+  },
+  {
+    "id": "C02-selected",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.4\u201311.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-selected.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=selected_assignment",
+    "obligation": {
+      "rule": "C02:selected",
+      "kind": "positive",
+      "ast_assertion": "concurrent=selected_assignment"
+    }
+  },
+  {
+    "id": "C02-postponed",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.4\u201311.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-postponed.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=assertion",
+    "obligation": {
+      "rule": "C02:postponed",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assertion"
+    }
+  },
+  {
+    "id": "C02-sequential",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.4\u201311.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-sequential.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 7,
+      "column": 0,
+      "token": "wait"
+    },
+    "obligation": {
+      "rule": "C02:sequential",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "C05-for",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-for.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=for_generate",
+    "obligation": {
+      "rule": "C05:for",
+      "kind": "positive",
+      "ast_assertion": "concurrent=for_generate"
+    }
+  },
+  {
+    "id": "C05-if",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-if.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=1,0,0",
+    "obligation": {
+      "rule": "C05:if",
+      "kind": "positive",
+      "ast_assertion": "generate=1,0,0"
+    }
+  },
+  {
+    "id": "C05-branches",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-branches.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=2,1,0",
+    "obligation": {
+      "rule": "C05:branches",
+      "kind": "positive",
+      "ast_assertion": "generate=2,1,0"
+    }
+  },
+  {
+    "id": "C05-declaration",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-declaration.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=1,0,1",
+    "obligation": {
+      "rule": "C05:declaration",
+      "kind": "positive",
+      "ast_assertion": "generate=1,0,1"
+    }
+  },
+  {
+    "id": "C05-case",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-case.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "case-generate=2",
+    "obligation": {
+      "rule": "C05:case",
+      "kind": "positive",
+      "ast_assertion": "case-generate=2"
+    }
+  },
+  {
+    "id": "C05-labels",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-labels.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=1,1,0",
+    "obligation": {
+      "rule": "C05:labels",
+      "kind": "positive",
+      "ast_assertion": "generate=1,1,0"
+    }
+  },
+  {
+    "id": "C05-missing-label",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-missing-label.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 7,
+      "column": 0,
+      "token": "for"
+    },
+    "obligation": {
+      "rule": "C05:missing-label",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "R01-empty",
+    "families": [
+      "R01"
+    ],
+    "clauses": [
+      "Empty, whitespace-only and comment-only design file; trailing tokens; unexpected EOF"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r01/r01-empty.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 0,
+      "token": "<EOF>"
+    },
+    "obligation": {
+      "rule": "R01:empty",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "R01-whitespace",
+    "families": [
+      "R01"
+    ],
+    "clauses": [
+      "Empty, whitespace-only and comment-only design file; trailing tokens; unexpected EOF"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r01/r01-whitespace.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 1,
+      "token": "<EOF>"
+    },
+    "obligation": {
+      "rule": "R01:whitespace",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "R01-comments",
+    "families": [
+      "R01"
+    ],
+    "clauses": [
+      "Empty, whitespace-only and comment-only design file; trailing tokens; unexpected EOF"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r01/r01-comments.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 15,
+      "token": "<EOF>"
+    },
+    "obligation": {
+      "rule": "R01:comments",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "R01-trailing",
+    "families": [
+      "R01"
+    ],
+    "clauses": [
+      "Empty, whitespace-only and comment-only design file; trailing tokens; unexpected EOF"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r01/r01-trailing.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 4,
+      "column": 0,
+      "token": "@"
+    },
+    "obligation": {
+      "rule": "R01:trailing",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "R02-valid",
+    "families": [
+      "R02",
+      "R03"
+    ],
+    "clauses": [
+      "Valid\u2192valid, invalid\u2192valid, valid\u2192invalid, invalid\u2192invalid; same/different parser instances",
+      "Lexer, grammar and AST-conversion failures via file/string inputs and custom source names"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r02/r02-valid.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=entity",
+    "obligation": {
+      "rule": "R02:valid",
+      "kind": "positive",
+      "ast_assertion": "units=entity"
+    }
+  },
+  {
+    "id": "R02-invalid",
+    "families": [
+      "R02",
+      "R03"
+    ],
+    "clauses": [
+      "Valid\u2192valid, invalid\u2192valid, valid\u2192invalid, invalid\u2192invalid; same/different parser instances",
+      "Lexer, grammar and AST-conversion failures via file/string inputs and custom source names"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r02/r02-invalid.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 9,
+      "token": "end"
+    },
+    "obligation": {
+      "rule": "R02:invalid",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "R03-lexer",
+    "families": [
+      "R03"
+    ],
+    "clauses": [
+      "Lexer, grammar and AST-conversion failures via file/string inputs and custom source names"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r03/r03-lexer.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "reject",
+      "G": "not_run",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "L",
+      "line": 4,
+      "column": 0,
+      "token": ""
+    },
+    "obligation": {
+      "rule": "R03:lexer",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "R03-unknown",
+    "families": [
+      "R03"
+    ],
+    "clauses": [
+      "Lexer, grammar and AST-conversion failures via file/string inputs and custom source names"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "r03/r03-unknown.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "reject-unresolved"
+    },
+    "ast": "concurrent=assignment",
+    "obligation": {
+      "rule": "R03:unknown",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assignment"
+    }
+  },
+  {
+    "id": "S01-legacy-wait",
+    "families": [
+      "S01"
+    ],
+    "clauses": [
+      "10.2\u201310.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s01/s01-legacy-wait.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=wait",
+    "obligation": {
+      "rule": "S01:legacy-wait",
+      "kind": "positive",
+      "ast_assertion": "sequential=wait"
+    }
+  },
+  {
+    "id": "S02-legacy-after",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-legacy-after.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=assignment",
+    "obligation": {
+      "rule": "S02:legacy-after",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assignment"
+    }
+  },
+  {
+    "id": "D09-legacy-real",
+    "families": [
+      "D09"
+    ],
+    "clauses": [
+      "6.4"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "d09/d09-legacy-real.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=signal",
+    "obligation": {
+      "rule": "D09:legacy-real",
+      "kind": "positive",
+      "ast_assertion": "declarations=signal"
+    }
+  },
+  {
+    "id": "C05-inner-end",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-inner-end.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=1,1,0",
+    "obligation": {
+      "rule": "C05:inner-end",
+      "kind": "positive",
+      "ast_assertion": "generate=1,1,0"
+    }
+  },
+  {
+    "id": "C05-for-inner-end",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-for-inner-end.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=for_generate",
+    "obligation": {
+      "rule": "C05:for-inner-end",
+      "kind": "positive",
+      "ast_assertion": "concurrent=for_generate"
+    }
+  },
+  {
+    "id": "C05-case-declaration",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-case-declaration.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "case-generate=2",
+    "obligation": {
+      "rule": "C05:case-declaration",
+      "kind": "positive",
+      "ast_assertion": "case-generate=2"
+    }
+  },
+  {
+    "id": "C05-nested",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-nested.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=1,0,0",
+    "obligation": {
+      "rule": "C05:nested",
+      "kind": "positive",
+      "ast_assertion": "generate=1,0,0"
+    }
+  },
+  {
+    "id": "C05-empty-branch",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c05/c05-empty-branch.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=1,1,0",
+    "obligation": {
+      "rule": "C05:empty-branch",
+      "kind": "positive",
+      "ast_assertion": "generate=1,1,0"
+    }
+  },
+  {
+    "id": "E05-range-choice",
+    "families": [
+      "E05"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e05/e05-range-choice.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=aggregate(a,b)",
+    "obligation": {
+      "rule": "E05:range-choice",
+      "kind": "positive",
+      "ast_assertion": "rhs=aggregate(a,b)"
+    }
+  },
+  {
+    "id": "E05-nested",
+    "families": [
+      "E05"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e05/e05-nested.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=aggregate(aggregate(a,b),aggregate(c,d))",
+    "obligation": {
+      "rule": "E05:nested",
+      "kind": "positive",
+      "ast_assertion": "rhs=aggregate(aggregate(a,b),aggregate(c,d))"
+    }
+  },
+  {
+    "id": "C02-matching",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-matching.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=selected_assignment",
+    "obligation": {
+      "rule": "C02:matching",
+      "kind": "positive",
+      "ast_assertion": "concurrent=selected_assignment"
+    }
+  },
+  {
+    "id": "C02-guarded",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-guarded.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=assignment",
+    "obligation": {
+      "rule": "C02:guarded",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assignment"
+    }
+  },
+  {
+    "id": "C02-postponed-assignment",
+    "families": [
+      "C02"
+    ],
+    "clauses": [
+      "11.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-postponed-assignment.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=assignment",
+    "obligation": {
+      "rule": "C02:postponed-assignment",
+      "kind": "positive",
+      "ast_assertion": "concurrent=assignment"
+    }
+  },
+  {
+    "id": "E01-power-left",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-power-left.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=**(group(**(a,b)),c)",
+    "obligation": {
+      "rule": "expression:power-left",
+      "kind": "positive",
+      "ast_assertion": "rhs=**(group(**(a,b)),c)"
+    }
+  },
+  {
+    "id": "E01-power-right",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e01/e01-power-right.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=**(a,group(**(b,c)))",
+    "obligation": {
+      "rule": "expression:power-right",
+      "kind": "positive",
+      "ast_assertion": "rhs=**(a,group(**(b,c)))"
+    }
+  },
+  {
+    "id": "E03-reduction-left",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-reduction-left.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "expression:reduction-left",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 5,
+      "column": 11,
+      "token": "and"
+    }
+  },
+  {
+    "id": "E03-reduction-right",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-reduction-right.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "expression:reduction-right",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 5,
+      "column": 11,
+      "token": "and"
+    }
+  },
+  {
+    "id": "E03-reduction-nested",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-reduction-nested.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "expression:reduction-nested",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 5,
+      "column": 9,
+      "token": "and"
+    }
+  },
+  {
+    "id": "E03-condition-chain",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-condition-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "expression:condition-chain",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 5,
+      "column": 10,
+      "token": "and"
+    }
+  },
+  {
+    "id": "E03-reduction-parenthesized",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-reduction-parenthesized.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=and(group(and(a)),b)",
+    "obligation": {
+      "rule": "expression:reduction-parenthesized",
+      "kind": "positive",
+      "ast_assertion": "rhs=and(group(and(a)),b)"
+    }
+  },
+  {
+    "id": "E03-reduction-nested-parentheses",
+    "families": [
+      "E03"
+    ],
+    "clauses": [
+      "9.1"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "e03/e03-reduction-nested-parentheses.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=and(group(and(a)))",
+    "obligation": {
+      "rule": "expression:reduction-nested-parentheses",
+      "kind": "positive",
+      "ast_assertion": "rhs=and(group(and(a)))"
+    }
+  },
+  {
+    "id": "S05-missing-matching-end",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-missing-matching-end.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 4,
+      "column": 44,
+      "token": ";"
+    },
+    "obligation": {
+      "rule": "case_statement:paired_matching_markers",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  },
+  {
+    "id": "S05-unexpected-matching-end",
+    "families": [
+      "S05"
+    ],
+    "clauses": [
+      "10.9"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s05/s05-unexpected-matching-end.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "diagnostic": {
+      "phase": "G",
+      "line": 4,
+      "column": 42,
+      "token": "?"
+    },
+    "obligation": {
+      "rule": "case_statement:paired_matching_markers",
+      "kind": "negative",
+      "ast_assertion": null
+    }
+  }
+]

@@ -1,0 +1,1 @@
+package p constant x : integer := 1; end;

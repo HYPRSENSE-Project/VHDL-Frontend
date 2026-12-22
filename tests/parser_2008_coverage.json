@@ -1,0 +1,940 @@
+{
+  "standard": "IEEE 1076-2008",
+  "families": [
+    {
+      "id": "L01",
+      "priority": "P0",
+      "clauses": [
+        "15.2\u201315.4"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L01-basic",
+        "L01-leading",
+        "L01-trailing",
+        "L01-double",
+        "L01-digit"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L02",
+      "priority": "P0",
+      "clauses": [
+        "15.4, 15.10"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L02-extended",
+        "L02-unterminated"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L03",
+      "priority": "P0",
+      "clauses": [
+        "15.10"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L03-reserved",
+        "L03-escaped"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L04",
+      "priority": "P0",
+      "clauses": [
+        "15.3"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L04-delimiters",
+        "L04-split-arrow"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L05",
+      "priority": "P0",
+      "clauses": [
+        "15.5"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L05-decimal",
+        "L05-real",
+        "L05-based",
+        "L05-based-real",
+        "L05-exponent"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L06",
+      "priority": "P0",
+      "clauses": [
+        "15.6\u201315.7"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L06-literals",
+        "L06-unterminated"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L07",
+      "priority": "P0",
+      "clauses": [
+        "15.8"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L07-hex",
+        "L07-signed",
+        "L07-decimal",
+        "L07-empty",
+        "L07-meta",
+        "L07-broken"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L08",
+      "priority": "P0",
+      "clauses": [
+        "15.9"
+      ],
+      "status": "implemented",
+      "cases": [
+        "L08-comments",
+        "L08-literal-openers",
+        "L08-unterminated"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "L09",
+      "priority": "P1",
+      "clauses": [
+        "15.2\u201315.3"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: L09 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "L10",
+      "priority": "P1",
+      "clauses": [
+        "API contract; 15.2"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: L10 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "clauses": [
+        "3.2\u20133.3, 13.1"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D01-minimal",
+        "D01-end-forms",
+        "D01-missing-is",
+        "D01-missing-end"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "D02",
+      "priority": "P0",
+      "clauses": [
+        "13.3\u201313.4, 12.4"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D02-context",
+        "D02-declaration",
+        "D02-dangling"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "D03",
+      "priority": "P1",
+      "clauses": [
+        "3.4, 7.3"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: D03 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "D04",
+      "priority": "P0",
+      "clauses": [
+        "4.7\u20134.9"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D04-package",
+        "D04-empty",
+        "D04-broken"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "D05",
+      "priority": "P1",
+      "clauses": [
+        "4.2\u20134.4, 6.5"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: D05 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "D06",
+      "priority": "P1",
+      "clauses": [
+        "5.2, 6.2\u20136.3"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: D06 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "D07",
+      "priority": "P0",
+      "clauses": [
+        "5.3, 6.3"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D07-composites",
+        "D07-unconstrained-element",
+        "D07-missing-element"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "D08",
+      "priority": "P1",
+      "clauses": [
+        "5.4\u20135.6"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: D08 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "D09",
+      "priority": "P0",
+      "clauses": [
+        "6.4"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D09-objects",
+        "D09-missing-colon",
+        "D09-legacy-real"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "D10",
+      "priority": "P0",
+      "clauses": [
+        "6.5"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D10-interfaces",
+        "D10-default-mode",
+        "D10-empty-list",
+        "D10-trailing-separator"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "D11",
+      "priority": "P1",
+      "clauses": [
+        "4.4, 4.9, 6.5"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: D11 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "D12",
+      "priority": "P0",
+      "clauses": [
+        "6.5.7"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D12-associations",
+        "D12-missing-actual"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "D13",
+      "priority": "P1",
+      "clauses": [
+        "6.6\u20136.10"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: D13 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "D14",
+      "priority": "P1",
+      "clauses": [
+        "7.2\u20137.4"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: D14 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "N01",
+      "priority": "P0",
+      "clauses": [
+        "8.2\u20138.6"
+      ],
+      "status": "implemented",
+      "cases": [
+        "N01-names",
+        "N01-missing-suffix"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "N02",
+      "priority": "P1",
+      "clauses": [
+        "8.7"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: N02 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "N03",
+      "priority": "P0",
+      "clauses": [
+        "8, 9.3"
+      ],
+      "status": "implemented",
+      "cases": [
+        "N03-call-index",
+        "N03-qualified",
+        "N03-character-qualification",
+        "N03-broken-call"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "clauses": [
+        "9.1\u20139.2"
+      ],
+      "status": "implemented",
+      "cases": [
+        "E01-add-multiply",
+        "E01-left-subtract",
+        "E01-parentheses",
+        "E01-power",
+        "E01-signed-term",
+        "E01-signed-primary",
+        "E01-shift",
+        "E01-relation",
+        "E01-concat",
+        "E01-divide",
+        "E01-exponent-chain",
+        "E01-relation-chain",
+        "E01-shift-chain",
+        "E01-power-left",
+        "E01-power-right"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "E02",
+      "priority": "P0",
+      "clauses": [
+        "9.1\u20139.2"
+      ],
+      "status": "implemented",
+      "cases": [
+        "E02-and-chain",
+        "E02-or-chain",
+        "E02-xor-chain",
+        "E02-xnor-chain",
+        "E02-nand",
+        "E02-nand-chain",
+        "E02-nor",
+        "E02-nor-chain",
+        "E02-mixed-chain",
+        "E02-parenthesized"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "E03",
+      "priority": "P0",
+      "clauses": [
+        "9.1\u20139.2"
+      ],
+      "status": "implemented",
+      "cases": [
+        "E03-and",
+        "E03-or",
+        "E03-nand",
+        "E03-nor",
+        "E03-xor",
+        "E03-xnor",
+        "E03-abs",
+        "E03-not",
+        "E03-condition",
+        "E03-missing",
+        "E03-double",
+        "E03-sign",
+        "E03-reduction-left",
+        "E03-reduction-right",
+        "E03-reduction-nested",
+        "E03-condition-chain",
+        "E03-reduction-parenthesized",
+        "E03-reduction-nested-parentheses"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "E04",
+      "priority": "P0",
+      "clauses": [
+        "9.2.3"
+      ],
+      "status": "implemented",
+      "cases": [
+        "E04-match-0",
+        "E04-match-1",
+        "E04-match-2",
+        "E04-match-3",
+        "E04-match-4",
+        "E04-match-5",
+        "E04-broken"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "E05",
+      "priority": "P0",
+      "clauses": [
+        "9.3"
+      ],
+      "status": "implemented",
+      "cases": [
+        "E05-positional",
+        "E05-named",
+        "E05-missing-value",
+        "E05-range-choice",
+        "E05-nested"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "E06",
+      "priority": "P1",
+      "clauses": [
+        "9.3"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: E06 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "E07",
+      "priority": "P1",
+      "clauses": [
+        "9.4\u20139.5"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: E07 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "S01",
+      "priority": "P0",
+      "clauses": [
+        "10.2\u201310.4"
+      ],
+      "status": "implemented",
+      "cases": [
+        "S01-wait-0",
+        "S01-wait-1",
+        "S01-wait-2",
+        "S01-wait-3",
+        "S01-wait-4",
+        "S01-wait-5",
+        "S01-wait-6",
+        "S01-wait-7",
+        "S01-report",
+        "S01-wrong-order",
+        "S01-legacy-wait"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "S02",
+      "priority": "P0",
+      "clauses": [
+        "10.5"
+      ],
+      "status": "implemented",
+      "cases": [
+        "S02-simple",
+        "S02-delayed",
+        "S02-transport",
+        "S02-reject",
+        "S02-null",
+        "S02-unaffected",
+        "S02-conditional",
+        "S02-selected",
+        "S02-missing-waveform",
+        "S02-legacy-after"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "S03",
+      "priority": "P0",
+      "clauses": [
+        "10.5"
+      ],
+      "status": "implemented",
+      "cases": [
+        "S03-force",
+        "S03-force-in",
+        "S03-force-out",
+        "S03-release",
+        "S03-release-in",
+        "S03-release-out",
+        "S03-conditional",
+        "S03-selected",
+        "S03-missing-value",
+        "S03-release-value"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "S04",
+      "priority": "P0",
+      "clauses": [
+        "10.6"
+      ],
+      "status": "implemented",
+      "cases": [
+        "S04-simple",
+        "S04-conditional",
+        "S04-selected",
+        "S04-matching",
+        "S04-aggregate",
+        "S04-missing-value"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "S05",
+      "priority": "P0",
+      "clauses": [
+        "10.8\u201310.10"
+      ],
+      "status": "implemented",
+      "cases": [
+        "S05-if",
+        "S05-case",
+        "S05-matching-case",
+        "S05-for",
+        "S05-while",
+        "S05-infinite",
+        "S05-missing-end",
+        "S05-missing-matching-end",
+        "S05-unexpected-matching-end"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "S06",
+      "priority": "P1",
+      "clauses": [
+        "10.7, 10.11\u201310.14"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: S06 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "C01",
+      "priority": "P0",
+      "clauses": [
+        "11.3"
+      ],
+      "status": "implemented",
+      "cases": [
+        "C01-bare",
+        "C01-all",
+        "C01-list",
+        "C01-postponed",
+        "C01-empty-list"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "C02",
+      "priority": "P0",
+      "clauses": [
+        "11.4\u201311.6"
+      ],
+      "status": "implemented",
+      "cases": [
+        "C02-assert",
+        "C02-call",
+        "C02-simple",
+        "C02-conditional",
+        "C02-selected",
+        "C02-postponed",
+        "C02-sequential",
+        "C02-matching",
+        "C02-guarded",
+        "C02-postponed-assignment"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "C03",
+      "priority": "P0",
+      "clauses": [
+        "11.7"
+      ],
+      "status": "implemented",
+      "cases": [
+        "D12-associations",
+        "C03-component",
+        "C03-implicit-component",
+        "C03-configuration",
+        "C03-unlabeled"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "C04",
+      "priority": "P1",
+      "clauses": [
+        "11.2"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: C04 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "C05",
+      "priority": "P0",
+      "clauses": [
+        "11.8"
+      ],
+      "status": "implemented",
+      "cases": [
+        "C05-for",
+        "C05-if",
+        "C05-branches",
+        "C05-declaration",
+        "C05-case",
+        "C05-labels",
+        "C05-missing-label",
+        "C05-inner-end",
+        "C05-for-inner-end",
+        "C05-case-declaration",
+        "C05-nested",
+        "C05-empty-branch"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "P01",
+      "priority": "P1",
+      "clauses": [
+        "1.3.5, 6.11, 11, 13; IEEE 1850-2005"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: P01 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "P02",
+      "priority": "P1",
+      "clauses": [
+        "Same as P01"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: P02 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "P03",
+      "priority": "P1",
+      "clauses": [
+        "Implementation option"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: P03 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "T01",
+      "priority": "P1",
+      "clauses": [
+        "15.11, 24"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: T01 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "B01",
+      "priority": "P1",
+      "clauses": [
+        "16.2"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: B01 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "B02",
+      "priority": "P1",
+      "clauses": [
+        "16.3\u201316.11, Annex A"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: B02 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "B03",
+      "priority": "P1",
+      "clauses": [
+        "12\u201314, 16"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: B03 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "R01",
+      "priority": "P0",
+      "clauses": [
+        "Empty, whitespace-only and comment-only design file; trailing tokens; unexpected EOF"
+      ],
+      "status": "implemented",
+      "cases": [
+        "R01-empty",
+        "R01-whitespace",
+        "R01-comments",
+        "R01-trailing"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "R02",
+      "priority": "P0",
+      "clauses": [
+        "Valid\u2192valid, invalid\u2192valid, valid\u2192invalid, invalid\u2192invalid; same/different parser instances"
+      ],
+      "status": "implemented",
+      "cases": [
+        "R02-valid",
+        "R02-invalid"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "R03",
+      "priority": "P0",
+      "clauses": [
+        "Lexer, grammar and AST-conversion failures via file/string inputs and custom source names"
+      ],
+      "status": "implemented",
+      "cases": [
+        "R02-valid",
+        "R02-invalid",
+        "R03-lexer",
+        "R03-unknown"
+      ],
+      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+    },
+    {
+      "id": "R04",
+      "priority": "P1",
+      "clauses": [
+        "One error then later valid units; several independent errors"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: R04 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "R05",
+      "priority": "P1",
+      "clauses": [
+        "Tabs, CRLF, Latin-1/UTF-8 before an error, EOF error, missing file and unknown embedded resource"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: R05 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "R06",
+      "priority": "P1",
+      "clauses": [
+        "Repeated AST traversal after parsing additional files and after caught failure"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: R06 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "R07",
+      "priority": "P2",
+      "clauses": [
+        "Deep nesting, long selected names, many declarations/units, huge literals/comments"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: R07 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "R08",
+      "priority": "P2",
+      "clauses": [
+        "Grammar-generated legal inputs, token edits, truncation at each token boundary; fixed random seeds"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: R08 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "R09",
+      "priority": "P1",
+      "clauses": [
+        "Safe keyword/basic-identifier case changes, insertion of permitted separators/comments"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: R09 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    },
+    {
+      "id": "R10",
+      "priority": "P2",
+      "clauses": [
+        "Independent parser instances in parallel, if thread safety is a supported contract"
+      ],
+      "status": "deferred",
+      "cases": [],
+      "gap": "M2-M4: R10 requires additional fixtures and implementation review; no conformance pass claimed.",
+      "coverage_level": "unimplemented"
+    }
+  ],
+  "known_gaps": [
+    {
+      "id": "GAP-PSL",
+      "area": "PSL",
+      "milestone": "M3",
+      "evidence": "PSL declaration/directive alternatives are absent or commented in vhdlParser.g4."
+    },
+    {
+      "id": "GAP-DIRECTIVES",
+      "area": "tool directives",
+      "milestone": "M3",
+      "evidence": "Tool directives are removed in vhdlLexer.g4."
+    },
+    {
+      "id": "GAP-STATIC",
+      "area": "static legality",
+      "milestone": "M2",
+      "evidence": "The M1 catalog checks syntax and selected AST structures; end-name conformance, type rules and most prose restrictions require separate static-analysis coverage."
+    },
+    {
+      "id": "GAP-AST-BREADTH",
+      "area": "AST fidelity",
+      "milestone": "M2",
+      "evidence": "The initial ledger covers families with representative cases, not every production/flag interaction. Aggregate choices and matching markers now have focused AST assertions; full type/constraint/attribute fidelity remains to audit."
+    }
+  ],
+  "corpora": [
+    {
+      "path": "tests/inputs/parser_2008",
+      "edition": "2008",
+      "origin": "Original focused fixtures authored for this repository; syntax expectations use the cited LRM clauses."
+    },
+    {
+      "path": "tests/inputs/fragments/legal",
+      "edition": "unclassified fragments",
+      "origin": "Reclassified legacy snippets formerly under minimal/invalid/unsupported; complete positive wrappers are in the parser_2008 catalog."
+    },
+    {
+      "path": "contrib",
+      "edition": "mixed/unverified; includes 2019-era material",
+      "origin": "Bundled IEEE packages; exclude from strict-2008 oracle until per-file edition audit."
+    },
+    {
+      "path": "tests/run_ghdl_synth_testsuite.sh",
+      "edition": "unclassified external corpus",
+      "origin": "Unpinned external checkout; smoke coverage only, not a conformance oracle."
+    }
+  ],
+  "supplemental_checks": {
+    "L03": "Every one of 115 reserved words: three case forms, extended identifier, and basic prefix control.",
+    "L04": "All single/compound delimiters and whitespace separation in a lexer-only test.",
+    "R02": "One parser: valid, invalid twice, valid; independent parser; saved AST and library identity.",
+    "R03": "Source name, phase and exact first diagnostic location, public file/string API equivalence.",
+    "E05": "Aggregate values, named/range choices and pretty-print round trip; record fields and missing-field static diagnostics; overloading integration regression."
+  }
+}

@@ -1,0 +1,12 @@
+entity e is
+
+end entity e;
+architecture rtl of e is
+
+begin
+process
+
+begin
+v := 1E+;
+end process;
+end architecture rtl;

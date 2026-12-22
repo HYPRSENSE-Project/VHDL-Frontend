@@ -1,0 +1,8 @@
+library ieee;
+use ieee.std_logic_1164.all;
+entity e is
+
+end entity e;
+entity f is
+
+end entity f;
