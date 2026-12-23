@@ -14,6 +14,27 @@
 auto const my_path = std::filesystem::path(__FILE__).parent_path();
 auto const root_path = my_path.parent_path();
 
+namespace {
+void require_std_logic_vector(const ast::subtype_indication* subtype, std::string const& left, std::string const& right) {
+    REQUIRE(subtype != nullptr);
+    REQUIRE(subtype->type != nullptr);
+    REQUIRE(subtype->type->name != nullptr);
+    REQUIRE(subtype->type->name->kind == ast::name_kind_e::SIMPLE);
+    REQUIRE(to_string(subtype->type->name) == "std_logic_vector");
+    REQUIRE(std::get<ast::subtype_declaration*>(subtype->type->resolved_ref));
+
+    auto const* constraint = std::get<ast::array_constraint*>(subtype->constr);
+    REQUIRE(constraint != nullptr);
+    REQUIRE_FALSE(constraint->is_open);
+    REQUIRE(constraint->index_constraint.size() == 1);
+    auto const* bounds = std::get<ast::explicit_range*>(constraint->index_constraint[0]);
+    REQUIRE(bounds != nullptr);
+    REQUIRE(bounds->direction == ast::direction_e::DOWNTO);
+    REQUIRE(ast::detail::to_string(bounds->left) == left);
+    REQUIRE(ast::detail::to_string(bounds->right) == right);
+}
+} // namespace
+
 TEST_CASE("binding.direct_instantiation.implicit_architecture", "[multi-file][binding][directinstantiation]") {
     parser::parser parser;
     std::vector<ast::design_file*> files = parser.create_std_packages();
@@ -39,28 +60,19 @@ TEST_CASE("binding.direct_instantiation.implicit_architecture", "[multi-file][bi
     REQUIRE(input_port_a != nullptr);
     REQUIRE(input_port_a->identifier == "top_a_i");
     REQUIRE(input_port_a->signal_mode == ast::signal_mode_e::IN);
-    REQUIRE(input_port_a->subtype_indic != nullptr);
-    REQUIRE(input_port_a->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(input_port_a->subtype_indic->type->name) == "std_logic_vector(3 downto 0)");
-    REQUIRE(std::get<ast::subtype_declaration*>(input_port_a->subtype_indic->type->resolved_ref));
+    require_std_logic_vector(input_port_a->subtype_indic, "3", "0");
 
     auto const* input_port_b = std::get<ast::interface_signal_declaration*>(top_units[0]->port_list[1]);
     REQUIRE(input_port_b != nullptr);
     REQUIRE(input_port_b->identifier == "top_b_i");
     REQUIRE(input_port_b->signal_mode == ast::signal_mode_e::IN);
-    REQUIRE(input_port_b->subtype_indic != nullptr);
-    REQUIRE(input_port_b->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(input_port_b->subtype_indic->type->name) == "std_logic_vector(3 downto 0)");
-    REQUIRE(std::get<ast::subtype_declaration*>(input_port_b->subtype_indic->type->resolved_ref));
+    require_std_logic_vector(input_port_b->subtype_indic, "3", "0");
 
     auto const* output_port = std::get<ast::interface_signal_declaration*>(top_units[0]->port_list[2]);
     REQUIRE(output_port != nullptr);
     REQUIRE(output_port->identifier == "top_result_o");
     REQUIRE(output_port->signal_mode == ast::signal_mode_e::OUT);
-    REQUIRE(output_port->subtype_indic != nullptr);
-    REQUIRE(output_port->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(output_port->subtype_indic->type->name) == "std_logic_vector(3 downto 0)");
-    REQUIRE(std::get<ast::subtype_declaration*>(output_port->subtype_indic->type->resolved_ref));
+    require_std_logic_vector(output_port->subtype_indic, "3", "0");
 
     auto const* arch = top_units[0]->architectures[0];
     REQUIRE(arch != nullptr);
@@ -180,28 +192,19 @@ TEST_CASE("binding.direct_instantiation.explicit_architecture", "[multi-file][bi
     REQUIRE(input_port_a != nullptr);
     REQUIRE(input_port_a->identifier == "top_a_i");
     REQUIRE(input_port_a->signal_mode == ast::signal_mode_e::IN);
-    REQUIRE(input_port_a->subtype_indic != nullptr);
-    REQUIRE(input_port_a->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(input_port_a->subtype_indic->type->name) == "std_logic_vector(3 downto 0)");
-    REQUIRE(std::get<ast::subtype_declaration*>(input_port_a->subtype_indic->type->resolved_ref));
+    require_std_logic_vector(input_port_a->subtype_indic, "3", "0");
 
     auto const* input_port_b = std::get<ast::interface_signal_declaration*>(top_units[0]->port_list[1]);
     REQUIRE(input_port_b != nullptr);
     REQUIRE(input_port_b->identifier == "top_b_i");
     REQUIRE(input_port_b->signal_mode == ast::signal_mode_e::IN);
-    REQUIRE(input_port_b->subtype_indic != nullptr);
-    REQUIRE(input_port_b->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(input_port_b->subtype_indic->type->name) == "std_logic_vector(3 downto 0)");
-    REQUIRE(std::get<ast::subtype_declaration*>(input_port_b->subtype_indic->type->resolved_ref));
+    require_std_logic_vector(input_port_b->subtype_indic, "3", "0");
 
     auto const* output_port = std::get<ast::interface_signal_declaration*>(top_units[0]->port_list[2]);
     REQUIRE(output_port != nullptr);
     REQUIRE(output_port->identifier == "top_result_o");
     REQUIRE(output_port->signal_mode == ast::signal_mode_e::OUT);
-    REQUIRE(output_port->subtype_indic != nullptr);
-    REQUIRE(output_port->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(output_port->subtype_indic->type->name) == "std_logic_vector(3 downto 0)");
-    REQUIRE(std::get<ast::subtype_declaration*>(output_port->subtype_indic->type->resolved_ref));
+    require_std_logic_vector(output_port->subtype_indic, "3", "0");
 
     auto const* arch = top_units[0]->architectures[0];
     REQUIRE(arch != nullptr);
