@@ -1,6 +1,6 @@
-# Running and extending the M0/M1 parser suite
+# Running and extending the VHDL-2008 parser suite
 
-The initial M0/M1 suite implements representative tests for all 34 P0 families
+M0/M1 implement representative tests for all 34 P0 families
 in the [test plan](vhdl-2008-parser-test-plan.md). It is not a full language
 conformance claim. The [coverage ledger](../tests/parser_2008_coverage.json)
 accounts for all 62 families, records deferred work, and inventories corpus
@@ -25,16 +25,16 @@ python3 scripts/parser_2008_manifest.py
 
 The existing GitHub Actions build runs the new tests through CTest automatically.
 Catch2 dynamic sections identify individual catalog IDs in failures and JUnit
-output. Eight Catch2 test groups exercise the catalog, supplemental token/keyword
+output. Nine Catch2 test groups exercise the catalog, supplemental token/keyword
 inventories, AST details, parser reuse, and the static-analysis boundary; CTest
-also runs the manifest validator. A test group is not an individual language case.
+also runs the manifest validator and grammar-alternative coverage validator. A test group is not an individual language case.
 
 ## Catalog contract
 
 [parser_2008_cases.json](../tests/parser_2008_cases.json) contains complete design
 files, LRM references, family membership, a rule/obligation anchor, priority,
 edition, encoding, and separate L/G/A/S expectations. Sources live under
-[inputs/parser_2008](../tests/inputs/parser_2008). Most fixtures intentionally do
+[inputs/parser_2008](../tests/inputs/parser_2008). Some syntax/AST fixtures intentionally do
 not declare expression operands: their S phase is explicitly `not_run`.
 
 - **L:** a separate lexer collector checks errors and selected token kinds/spelling.
@@ -119,6 +119,102 @@ restriction rather than copying that implementation's acceptance. See
 
 Reference analysis is supplementary and not a mandatory CI dependency. In
 particular, analysis of fixtures with undeclared operands cannot determine their
-grammar validity. M2–M4 still own full production/prose-rule expansion, broader
-static legality and AST fidelity, encoding, PSL, directives, audited library
-corpora, fuzzing, and performance work.
+grammar validity. Full production/prose-rule auditing, broader static legality, encoding, PSL,
+directives, audited library corpora, fuzzing, and performance work remain in the
+open gap register and M3/M4. M2 evidence is described below.
+
+
+## M2 language breadth
+
+M2 added 154 catalog fixtures to the 195-case M0/M1 baseline. Two subsequent
+delayed-null waveform regressions bring the catalog to **351 fixtures**.
+The 13 additional P1 families are D03/D05/D06/D08/D11/D13/D14, N02,
+E06/E07, S06, C04, and B01. Existing P0 families also gain nested constraint,
+generate-body, entity-statement, declaration-context, association, and operator
+checks. The catalog contains 268 AST-positive and 83 rejection cases. These are
+phase-specific results, not a claim that every fixture is a fully analyzable design.
+
+The new structural assertions cover:
+
+- Configuration binding aspects, actual operands/maps and nested architecture blocks.
+- Generic formal object/type/subprogram/package categories, box/default/explicit
+  package maps, function purity, generic instantiation signatures and actuals.
+- Unconstrained array element subtypes, open/recursive array constraints, record
+  constraints, element resolution syntax, and physical unit identifiers/magnitudes.
+- Protected declarations, private state and method bodies; access/file/incomplete types.
+- External name class, package/absolute/relative paths, upward traversal, indexed
+  generate path elements and explicit subtype constraints.
+- Attribute designators and arguments, qualified allocators, and all generate
+  branch declaration regions, optional `begin`/inner `end`, and end labels.
+- Entity statement bodies and explicit disconnection signal lists, which earlier
+  AST construction discarded.
+
+Parser type marks now preserve a type name separately from its subtype constraint.
+For example, `bit_vector(3 downto 0)` has a simple `bit_vector` type mark and an
+`array_constraint`; it no longer appears as a slice inside the type mark. Discrete
+subtype syntax has a separate grammar rule, which prevents record constraints
+from being swallowed as array index subtypes. Existing port tests were updated
+to assert the complete range structure and resolved type reference.
+
+These are source-visible AST changes. New fields include recursive element
+constraints, unconstrained array element subtypes, subprogram purity/signatures/maps,
+physical unit metadata, signal initializers/kinds, external name details, attribute
+arguments, and generate-body delimiters. Existing text for external names and
+other previously textual nodes is retained. The resolver/validator traverse the
+new array constraints and element subtypes, signal initializers and attribute
+arguments; parser acceptance still does not establish full generic contract,
+staticness, protected-method or hierarchy legality.
+
+## Grammar-alternative ledger
+
+[parser_2008_grammar_coverage.json](../tests/parser_2008_grammar_coverage.json)
+accounts for all **444 outer alternatives in 260 current parser rules**, with
+normative clause anchors, exact normalized source syntax and stable case witnesses.
+The successful catalog parses exercise **434 alternatives**. Of the 10 remaining
+rows, six are deferred PSL binding/entity-class paths and four are overlapping
+syntax paths, with individual reasons and issue IDs. The two unused helper rules
+were removed from the grammar inventory when they were commented out.
+For example, integer and real type ranges share syntax, a generate label also
+matches a discrete subtype identifier, and `null` waveforms take the expression
+path. No unexecuted row counts as covered.
+
+```sh
+python3 scripts/parser_2008_grammar_coverage.py
+ctest --test-dir build/Debug -R '^parser_2008_grammar_coverage$' --output-on-failure
+```
+
+CTest runs a hidden Catch2 driver through the Python validator and writes actual
+`alternative<TAB>case` evidence to
+`build/Debug/tests/parser_2008_grammar_coverage.tsv`. The driver only records
+successful, EOF-consuming parses. ANTLR contexts retain outer-alternative numbers;
+the collector normalizes its rewritten left-recursive name rule and optimized
+single-token sets against the source grammar. The functional AST, keyword and
+token tests remain separate oracles.
+
+A changed grammar, stale witness, unknown alternative, or newly exercised gap
+fails validation. After reviewing a grammar/fixture change, an author can explicitly
+propose an updated ledger with:
+
+```sh
+python3 scripts/parser_2008_grammar_coverage.py \
+  --runner build/Debug/tests/parser_2008_tests \
+  --report build/Debug/tests/parser_2008_grammar_coverage.tsv --write-ledger
+```
+
+Review the resulting diff and gap reasons. The command records observations;
+it does not certify LRM conformance. Outer-alternative evidence does not measure
+every nested EBNF choice/repetition boundary, all omitted or merged LRM productions,
+or prose legality. `M2-COV-NESTED` and `M2-COV-LRM` explicitly retain those audit gaps.
+The family ledger also identifies open generic compatibility, staticness/label
+checks, external binding, encoding and remaining AST/analysis obligations.
+
+## M2 reference validation
+
+On 2026-12-22, the same independent GHDL build accepted 13 additional complete
+checks with `-a --std=08` and separate temporary work directories: the empty
+configuration (with its entity/architecture prelude), enumeration/integer/real
+ranges, physical units (including based magnitudes), nested/open/multidimensional
+array constraints, record and array-of-record constraints, incomplete/access/file
+types, explicit file-open information, and a generic package declaration.
+Parser-only fixtures with unresolved identifiers were excluded from this analysis
+comparison. This reference check is supplemental; the LRM remains the authority.

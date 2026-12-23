@@ -1,0 +1,1 @@
+package instance is new work.template generic map(t => integer,n => 4);

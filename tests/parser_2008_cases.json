@@ -5445,5 +5445,4398 @@
       "kind": "negative",
       "ast_assertion": null
     }
+  },
+  {
+    "id": "D03-empty-config",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-empty-config.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:0",
+    "obligation": {
+      "rule": "D03:empty-config",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:0"
+    }
+  },
+  {
+    "id": "D03-nested-config",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-nested-config.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:nested-config",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-entity-binding",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-entity-binding.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:entity-binding",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-configuration-binding",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-configuration-binding.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:configuration-binding",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-open-binding",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-open-binding.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:open-binding",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-map-only-binding",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-map-only-binding.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:map-only-binding",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-generate-range",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-generate-range.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:generate-range",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-generate-expression",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-generate-expression.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:generate-expression",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-generate-label",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-generate-label.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:1",
+    "obligation": {
+      "rule": "D03:generate-label",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:1"
+    }
+  },
+  {
+    "id": "D03-missing-for",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-missing-for.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D03:missing-for",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 38,
+      "token": ""
+    }
+  },
+  {
+    "id": "D03-missing-map-value",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4, 7.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-missing-map-value.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D03:missing-map-value",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 1,
+      "column": 85,
+      "token": ""
+    }
+  },
+  {
+    "id": "D05-function-flags",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-function-flags.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=function f[0,1,0](constant x:integer)->integer;function g[0,0,1]()->integer",
+    "obligation": {
+      "rule": "D05:function-flags",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=function f[0,1,0](constant x:integer)->integer;function g[0,0,1]()->integer"
+    }
+  },
+  {
+    "id": "D05-procedure-parameters",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-procedure-parameters.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=procedure p[1,0,0](constant a:integer,variable b:integer,signal c:bit,file f:text)",
+    "obligation": {
+      "rule": "D05:procedure-parameters",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=procedure p[1,0,0](constant a:integer,variable b:integer,signal c:bit,file f:text)"
+    }
+  },
+  {
+    "id": "D05-subprogram-bodies",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-subprogram-bodies.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=subprogram_body,subprogram_body",
+    "obligation": {
+      "rule": "D05:subprogram-bodies",
+      "kind": "positive",
+      "ast_assertion": "declarations=subprogram_body,subprogram_body"
+    }
+  },
+  {
+    "id": "D05-generic-subprogram",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-generic-subprogram.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=function f[1,0,0]<type t,constant n:integer>(constant x:t)->t",
+    "obligation": {
+      "rule": "D05:generic-subprogram",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=function f[1,0,0]<type t,constant n:integer>(constant x:t)->t"
+    }
+  },
+  {
+    "id": "D05-mapped-header",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-mapped-header.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=procedure p[0,0,0]<constant n:integer>() map=1",
+    "obligation": {
+      "rule": "D05:mapped-header",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=procedure p[0,0,0]<constant n:integer>() map=1"
+    }
+  },
+  {
+    "id": "D05-operator-overloads",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-operator-overloads.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=subprogram,subprogram",
+    "obligation": {
+      "rule": "D05:operator-overloads",
+      "kind": "positive",
+      "ast_assertion": "declarations=subprogram,subprogram"
+    }
+  },
+  {
+    "id": "D05-missing-return",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-missing-return.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D05:missing-return",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 24,
+      "token": ""
+    }
+  },
+  {
+    "id": "D05-missing-body-begin",
+    "families": [
+      "D05"
+    ],
+    "clauses": [
+      "4.2\u20134.4, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d05/d05-missing-body-begin.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D05:missing-body-begin",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 15,
+      "token": ""
+    }
+  },
+  {
+    "id": "D06-enumeration",
+    "families": [
+      "D06"
+    ],
+    "clauses": [
+      "5.2, 6.2\u20136.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d06/d06-enumeration.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type state=enum(idle,busy,'x')",
+    "obligation": {
+      "rule": "D06:enumeration",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type state=enum(idle,busy,'x')"
+    }
+  },
+  {
+    "id": "D06-ranges",
+    "families": [
+      "D06"
+    ],
+    "clauses": [
+      "5.2, 6.2\u20136.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d06/d06-ranges.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type i=range(-7 to 7);type r=range(-1.0 to 1.0);subtype empty=integer range(1 to 0)",
+    "obligation": {
+      "rule": "D06:ranges",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type i=range(-7 to 7);type r=range(-1.0 to 1.0);subtype empty=integer range(1 to 0)"
+    }
+  },
+  {
+    "id": "D06-physical-units",
+    "families": [
+      "D06"
+    ],
+    "clauses": [
+      "5.2, 6.2\u20136.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d06/d06-physical-units.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type distance=physical(0 to 100000;mm;cm=10 mm,metre=1_000 mm)",
+    "obligation": {
+      "rule": "D06:physical-units",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type distance=physical(0 to 100000;mm;cm=10 mm,metre=1_000 mm)"
+    }
+  },
+  {
+    "id": "D06-based-unit",
+    "families": [
+      "D06"
+    ],
+    "clauses": [
+      "5.2, 6.2\u20136.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d06/d06-based-unit.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type ticks=physical(0 to 65535;tick;kilo=16#400# tick,one=tick)",
+    "obligation": {
+      "rule": "D06:based-unit",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type ticks=physical(0 to 65535;tick;kilo=16#400# tick,one=tick)"
+    }
+  },
+  {
+    "id": "D06-empty-enumeration",
+    "families": [
+      "D06"
+    ],
+    "clauses": [
+      "5.2, 6.2\u20136.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d06/d06-empty-enumeration.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D06:empty-enumeration",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 16,
+      "token": ""
+    }
+  },
+  {
+    "id": "D06-broken-units",
+    "families": [
+      "D06"
+    ],
+    "clauses": [
+      "5.2, 6.2\u20136.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d06/d06-broken-units.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D06:broken-units",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 39,
+      "token": ""
+    }
+  },
+  {
+    "id": "D07-nested-array-constraints",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-nested-array-constraints.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type a=array(natural<>;bit_vector);subtype m=a(0 to 1)(3 downto 0)",
+    "obligation": {
+      "rule": "D07:nested-array-constraints",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type a=array(natural<>;bit_vector);subtype m=a(0 to 1)(3 downto 0)"
+    }
+  },
+  {
+    "id": "D07-open-element-constraint",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-open-element-constraint.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type a=array(natural<>;bit_vector);subtype m=a(open)(7 downto 0)",
+    "obligation": {
+      "rule": "D07:open-element-constraint",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type a=array(natural<>;bit_vector);subtype m=a(open)(7 downto 0)"
+    }
+  },
+  {
+    "id": "D07-record-constraints",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-record-constraints.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type packet=record(data:bit_vector,tag:bit_vector);subtype p=packet(data(7 downto 0),tag(1 downto 0))",
+    "obligation": {
+      "rule": "D07:record-constraints",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type packet=record(data:bit_vector,tag:bit_vector);subtype p=packet(data(7 downto 0),tag(1 downto 0))"
+    }
+  },
+  {
+    "id": "D07-array-of-record-constraint",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-array-of-record-constraint.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type r=record(d:bit_vector);type a=array(natural<>;r);subtype p=a(0 to 2)(d(3 downto 0))",
+    "obligation": {
+      "rule": "D07:array-of-record-constraint",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type r=record(d:bit_vector);type a=array(natural<>;r);subtype p=a(0 to 2)(d(3 downto 0))"
+    }
+  },
+  {
+    "id": "D07-array-resolution",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-array-resolution.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=subtype r=(resolve) bit_vector",
+    "obligation": {
+      "rule": "D07:array-resolution",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=subtype r=(resolve) bit_vector"
+    }
+  },
+  {
+    "id": "D07-record-resolution",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-record-resolution.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=subtype r=(a:resolve_a,b:resolve_b) record_t",
+    "obligation": {
+      "rule": "D07:record-resolution",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=subtype r=(a:resolve_a,b:resolve_b) record_t"
+    }
+  },
+  {
+    "id": "D07-multidimensional",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-multidimensional.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type a=array(natural<>,positive<>;bit);subtype p=a(0 to 1,1 to 3)",
+    "obligation": {
+      "rule": "D07:multidimensional",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type a=array(natural<>,positive<>;bit);subtype p=a(0 to 1,1 to 3)"
+    }
+  },
+  {
+    "id": "D07-broken-record-constraint",
+    "families": [
+      "D07"
+    ],
+    "clauses": [
+      "5.3, 6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d07/d07-broken-record-constraint.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D07:broken-record-constraint",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 34,
+      "token": ""
+    }
+  },
+  {
+    "id": "D08-incomplete-access-file",
+    "families": [
+      "D08"
+    ],
+    "clauses": [
+      "5.4\u20135.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d08/d08-incomplete-access-file.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type link=incomplete;type ptr=access(link);type link=record(value:integer,next_link:ptr);type ints=file(integer)",
+    "obligation": {
+      "rule": "D08:incomplete-access-file",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type link=incomplete;type ptr=access(link);type link=record(value:integer,next_link:ptr);type ints=file(integer)"
+    }
+  },
+  {
+    "id": "D08-protected-type",
+    "families": [
+      "D08"
+    ],
+    "clauses": [
+      "5.4\u20135.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d08/d08-protected-type.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type lock_t=protected(procedure take[0,0,0]();function held[0,0,1]()->boolean)",
+    "obligation": {
+      "rule": "D08:protected-type",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type lock_t=protected(procedure take[0,0,0]();function held[0,0,1]()->boolean)"
+    }
+  },
+  {
+    "id": "D08-protected-body",
+    "families": [
+      "D08"
+    ],
+    "clauses": [
+      "5.4\u20135.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d08/d08-protected-body.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type lock_t=protected_body(variable busy:boolean;body(procedure take[0,0,0]();0;1))",
+    "obligation": {
+      "rule": "D08:protected-body",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type lock_t=protected_body(variable busy:boolean;body(procedure take[0,0,0]();0;1))"
+    }
+  },
+  {
+    "id": "D08-empty-protected",
+    "families": [
+      "D08"
+    ],
+    "clauses": [
+      "5.4\u20135.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d08/d08-empty-protected.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type t=protected()",
+    "obligation": {
+      "rule": "D08:empty-protected",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type t=protected()"
+    }
+  },
+  {
+    "id": "D08-protected-end",
+    "families": [
+      "D08"
+    ],
+    "clauses": [
+      "5.4\u20135.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d08/d08-protected-end.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D08:protected-end",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 39,
+      "token": ""
+    }
+  },
+  {
+    "id": "D08-access-missing-type",
+    "families": [
+      "D08"
+    ],
+    "clauses": [
+      "5.4\u20135.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d08/d08-access-missing-type.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D08:access-missing-type",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 19,
+      "token": ""
+    }
+  },
+  {
+    "id": "D11-generic-kinds",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-generic-kinds.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:generics=type t,constant n:integer,function f(constant x:t)->t=<>,procedure p()=work.default_p,package q=work.template(box)",
+    "obligation": {
+      "rule": "D11:generic-kinds",
+      "kind": "positive",
+      "ast_assertion": "m2:generics=type t,constant n:integer,function f(constant x:t)->t=<>,procedure p()=work.default_p,package q=work.template(box)"
+    }
+  },
+  {
+    "id": "D11-interface-package-default",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-interface-package-default.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:generics=package q=work.template(default)",
+    "obligation": {
+      "rule": "D11:interface-package-default",
+      "kind": "positive",
+      "ast_assertion": "m2:generics=package q=work.template(default)"
+    }
+  },
+  {
+    "id": "D11-interface-package-map",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-interface-package-map.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:generics=package q=work.template(map=1)",
+    "obligation": {
+      "rule": "D11:interface-package-map",
+      "kind": "positive",
+      "ast_assertion": "m2:generics=package q=work.template(map=1)"
+    }
+  },
+  {
+    "id": "D11-package-generic",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-package-generic.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:package=template<type t,constant n:integer>{constant c:integer}",
+    "obligation": {
+      "rule": "D11:package-generic",
+      "kind": "positive",
+      "ast_assertion": "m2:package=template<type t,constant n:integer>{constant c:integer}"
+    }
+  },
+  {
+    "id": "D11-package-instantiation",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-package-instantiation.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:package-instance=instance:work.template:2",
+    "obligation": {
+      "rule": "D11:package-instantiation",
+      "kind": "positive",
+      "ast_assertion": "m2:package-instance=instance:work.template:2"
+    }
+  },
+  {
+    "id": "D11-function-instantiation",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-function-instantiation.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=instantiate function f=work.generic_f[integer return integer] map=1",
+    "obligation": {
+      "rule": "D11:function-instantiation",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=instantiate function f=work.generic_f[integer return integer] map=1"
+    }
+  },
+  {
+    "id": "D11-procedure-instantiation",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-procedure-instantiation.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=instantiate procedure p=work.generic_p map=1",
+    "obligation": {
+      "rule": "D11:procedure-instantiation",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=instantiate procedure p=work.generic_p map=1"
+    }
+  },
+  {
+    "id": "D11-interface-explicit-purity",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-interface-explicit-purity.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:generics=function f(constant x:integer)->integer=work.f,function g()->integer",
+    "obligation": {
+      "rule": "D11:interface-explicit-purity",
+      "kind": "positive",
+      "ast_assertion": "m2:generics=function f(constant x:integer)->integer=work.f,function g()->integer"
+    }
+  },
+  {
+    "id": "D11-missing-new",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-missing-new.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D11:missing-new",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 21,
+      "token": ""
+    }
+  },
+  {
+    "id": "D11-missing-map",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-missing-map.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D11:missing-map",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 39,
+      "token": ""
+    }
+  },
+  {
+    "id": "D11-bad-box",
+    "families": [
+      "D11"
+    ],
+    "clauses": [
+      "4.4, 4.9, 6.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d11/d11-bad-box.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D11:bad-box",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 2,
+      "column": 54,
+      "token": ""
+    }
+  },
+  {
+    "id": "D13-alias-signatures",
+    "families": [
+      "D13"
+    ],
+    "clauses": [
+      "6.6\u20136.10"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d13/d13-alias-signatures.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=alias,alias,alias",
+    "obligation": {
+      "rule": "D13:alias-signatures",
+      "kind": "positive",
+      "ast_assertion": "declarations=alias,alias,alias"
+    }
+  },
+  {
+    "id": "D13-object-alias",
+    "families": [
+      "D13"
+    ],
+    "clauses": [
+      "6.6\u20136.10"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d13/d13-object-alias.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=alias",
+    "obligation": {
+      "rule": "D13:object-alias",
+      "kind": "positive",
+      "ast_assertion": "declarations=alias"
+    }
+  },
+  {
+    "id": "D13-groups",
+    "families": [
+      "D13"
+    ],
+    "clauses": [
+      "6.6\u20136.10"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d13/d13-groups.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=group_template pins(signal<>);group g:pins(a,b)",
+    "obligation": {
+      "rule": "D13:groups",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=group_template pins(signal<>);group g:pins(a,b)"
+    }
+  },
+  {
+    "id": "D13-component",
+    "families": [
+      "D13"
+    ],
+    "clauses": [
+      "6.6\u20136.10"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d13/d13-component.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=component child<1>(2)",
+    "obligation": {
+      "rule": "D13:component",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=component child<1>(2)"
+    }
+  },
+  {
+    "id": "D13-signature-return-only",
+    "families": [
+      "D13"
+    ],
+    "clauses": [
+      "6.6\u20136.10"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d13/d13-signature-return-only.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=alias",
+    "obligation": {
+      "rule": "D13:signature-return-only",
+      "kind": "positive",
+      "ast_assertion": "declarations=alias"
+    }
+  },
+  {
+    "id": "D13-broken-signature",
+    "families": [
+      "D13"
+    ],
+    "clauses": [
+      "6.6\u20136.10"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d13/d13-broken-signature.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D13:broken-signature",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 27,
+      "token": ""
+    }
+  },
+  {
+    "id": "D13-empty-group",
+    "families": [
+      "D13"
+    ],
+    "clauses": [
+      "6.6\u20136.10"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d13/d13-empty-group.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D13:empty-group",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 15,
+      "token": ""
+    }
+  },
+  {
+    "id": "D14-attribute-specs",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2\u20137.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-attribute-specs.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute,attribute_specification,attribute_specification,attribute_specification",
+    "obligation": {
+      "rule": "D14:attribute-specs",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute,attribute_specification,attribute_specification,attribute_specification"
+    }
+  },
+  {
+    "id": "D14-disconnect-names",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2\u20137.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-disconnect-names.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=disconnect a:bit:5 ns;disconnect b:bit:5 ns",
+    "obligation": {
+      "rule": "D14:disconnect-names",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=disconnect a:bit:5 ns;disconnect b:bit:5 ns"
+    }
+  },
+  {
+    "id": "D14-disconnect-all",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2\u20137.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-disconnect-all.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=disconnect all:bit:1 ns;disconnect others:bit:2 ns",
+    "obligation": {
+      "rule": "D14:disconnect-all",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=disconnect all:bit:1 ns;disconnect others:bit:2 ns"
+    }
+  },
+  {
+    "id": "D14-configuration-spec",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2\u20137.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-configuration-spec.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=configuration_specification",
+    "obligation": {
+      "rule": "D14:configuration-spec",
+      "kind": "positive",
+      "ast_assertion": "declarations=configuration_specification"
+    }
+  },
+  {
+    "id": "D14-broken-spec",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2\u20137.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-broken-spec.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D14:broken-spec",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 20,
+      "token": ""
+    }
+  },
+  {
+    "id": "D14-broken-disconnect",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2\u20137.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-broken-disconnect.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "D14:broken-disconnect",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 6,
+      "column": 19,
+      "token": ""
+    }
+  },
+  {
+    "id": "D09-file-open",
+    "families": [
+      "D09"
+    ],
+    "clauses": [
+      "6.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d09/d09-file-open.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type text_t=file(character);file f:text_t open read_mode=\"input.txt\"",
+    "obligation": {
+      "rule": "D09:file-open",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type text_t=file(character);file f:text_t open read_mode=\"input.txt\""
+    }
+  },
+  {
+    "id": "D09-signal-initializers",
+    "families": [
+      "D09"
+    ],
+    "clauses": [
+      "6.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d09/d09-signal-initializers.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=signal a:bit bus='0';signal b:bit bus='0';signal q:bit register='1'",
+    "obligation": {
+      "rule": "D09:signal-initializers",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=signal a:bit bus='0';signal b:bit bus='0';signal q:bit register='1'"
+    }
+  },
+  {
+    "id": "N02-signal-absolute",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-signal-absolute.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=signal:absolute:tb.dut.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:signal-absolute",
+      "kind": "positive",
+      "ast_assertion": "m2:external=signal:absolute:tb.dut.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-signal-relative",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-signal-relative.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=signal:relative:q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:signal-relative",
+      "kind": "positive",
+      "ast_assertion": "m2:external=signal:relative:q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-signal-upward",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-signal-upward.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=signal:relative:^^dut.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:signal-upward",
+      "kind": "positive",
+      "ast_assertion": "m2:external=signal:relative:^^dut.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-signal-package",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-signal-package.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=signal:package:lib.pkg.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:signal-package",
+      "kind": "positive",
+      "ast_assertion": "m2:external=signal:package:lib.pkg.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-signal-indexed",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-signal-indexed.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=signal:absolute:tb.g(2).q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:signal-indexed",
+      "kind": "positive",
+      "ast_assertion": "m2:external=signal:absolute:tb.g(2).q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-constant-absolute",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-constant-absolute.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=constant:absolute:tb.dut.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:constant-absolute",
+      "kind": "positive",
+      "ast_assertion": "m2:external=constant:absolute:tb.dut.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-constant-relative",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-constant-relative.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=constant:relative:q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:constant-relative",
+      "kind": "positive",
+      "ast_assertion": "m2:external=constant:relative:q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-constant-upward",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-constant-upward.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=constant:relative:^^dut.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:constant-upward",
+      "kind": "positive",
+      "ast_assertion": "m2:external=constant:relative:^^dut.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-constant-package",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-constant-package.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=constant:package:lib.pkg.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:constant-package",
+      "kind": "positive",
+      "ast_assertion": "m2:external=constant:package:lib.pkg.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-constant-indexed",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-constant-indexed.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=constant:absolute:tb.g(2).q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:constant-indexed",
+      "kind": "positive",
+      "ast_assertion": "m2:external=constant:absolute:tb.g(2).q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-variable-absolute",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-variable-absolute.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=variable:absolute:tb.dut.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:variable-absolute",
+      "kind": "positive",
+      "ast_assertion": "m2:external=variable:absolute:tb.dut.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-variable-relative",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-variable-relative.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=variable:relative:q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:variable-relative",
+      "kind": "positive",
+      "ast_assertion": "m2:external=variable:relative:q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-variable-upward",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-variable-upward.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=variable:relative:^^dut.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:variable-upward",
+      "kind": "positive",
+      "ast_assertion": "m2:external=variable:relative:^^dut.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-variable-package",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-variable-package.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=variable:package:lib.pkg.q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:variable-package",
+      "kind": "positive",
+      "ast_assertion": "m2:external=variable:package:lib.pkg.q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-variable-indexed",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-variable-indexed.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:external=variable:absolute:tb.g(2).q:bit_vector(3 downto 0)",
+    "obligation": {
+      "rule": "N02:variable-indexed",
+      "kind": "positive",
+      "ast_assertion": "m2:external=variable:absolute:tb.g(2).q:bit_vector(3 downto 0)"
+    }
+  },
+  {
+    "id": "N02-no-class",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-no-class.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "N02:no-class",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 8,
+      "token": ""
+    }
+  },
+  {
+    "id": "N02-no-type",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-no-type.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "N02:no-type",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 23,
+      "token": ""
+    }
+  },
+  {
+    "id": "N02-no-close",
+    "families": [
+      "N02"
+    ],
+    "clauses": [
+      "8.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "n02/n02-no-close.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "N02:no-close",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 27,
+      "token": ""
+    }
+  },
+  {
+    "id": "E06-allocator-subtype",
+    "families": [
+      "E06"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e06/e06-allocator-subtype.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=new(bit_vector(3 downto 0))",
+    "obligation": {
+      "rule": "E06:allocator-subtype",
+      "kind": "positive",
+      "ast_assertion": "rhs=new(bit_vector(3 downto 0))"
+    }
+  },
+  {
+    "id": "E06-allocator-qualified",
+    "families": [
+      "E06"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e06/e06-allocator-qualified.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=new(qualified(integer,group(3)))",
+    "obligation": {
+      "rule": "E06:allocator-qualified",
+      "kind": "positive",
+      "ast_assertion": "rhs=new(qualified(integer,group(3)))"
+    }
+  },
+  {
+    "id": "E06-qualified-record",
+    "families": [
+      "E06"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e06/e06-qualified-record.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=qualified(packet,aggregate(a))",
+    "obligation": {
+      "rule": "E06:qualified-record",
+      "kind": "positive",
+      "ast_assertion": "rhs=qualified(packet,aggregate(a))"
+    }
+  },
+  {
+    "id": "E06-conversion",
+    "families": [
+      "E06"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e06/e06-conversion.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=call(integer,1)",
+    "obligation": {
+      "rule": "E06:conversion",
+      "kind": "positive",
+      "ast_assertion": "rhs=call(integer,1)"
+    }
+  },
+  {
+    "id": "E06-physical-no-magnitude",
+    "families": [
+      "E06"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e06/e06-physical-no-magnitude.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=type ticks=physical(0 to 10;tick;other=tick)",
+    "obligation": {
+      "rule": "E06:physical-no-magnitude",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=type ticks=physical(0 to 10;tick;other=tick)"
+    }
+  },
+  {
+    "id": "E06-missing-allocator",
+    "families": [
+      "E06"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e06/e06-missing-allocator.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "E06:missing-allocator",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 9,
+      "token": ""
+    }
+  },
+  {
+    "id": "E06-broken-qualified",
+    "families": [
+      "E06"
+    ],
+    "clauses": [
+      "9.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e06/e06-broken-qualified.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "E06:broken-qualified",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 14,
+      "token": ""
+    }
+  },
+  {
+    "id": "E07-static-bound",
+    "families": [
+      "E07"
+    ],
+    "clauses": [
+      "9.4\u20139.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e07/e07-static-bound.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=constant n:integer;subtype r=integer range(0 to n + 1)",
+    "obligation": {
+      "rule": "E07:static-bound",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=constant n:integer;subtype r=integer range(0 to n + 1)"
+    }
+  },
+  {
+    "id": "E07-generate-expression",
+    "families": [
+      "E07"
+    ],
+    "clauses": [
+      "9.4\u20139.5"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e07/e07-generate-expression.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "generate=1,0,0",
+    "obligation": {
+      "rule": "E07:generate-expression",
+      "kind": "positive",
+      "ast_assertion": "generate=1,0,0"
+    }
+  },
+  {
+    "id": "S06-control",
+    "families": [
+      "S06"
+    ],
+    "clauses": [
+      "10.7, 10.11\u201310.14"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "s06/s06-control.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=call,call,loop,null",
+    "obligation": {
+      "rule": "S06:control",
+      "kind": "positive",
+      "ast_assertion": "sequential=call,call,loop,null"
+    }
+  },
+  {
+    "id": "S06-procedure-return",
+    "families": [
+      "S06"
+    ],
+    "clauses": [
+      "10.7, 10.11\u201310.14"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "s06/s06-procedure-return.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=subprogram_body",
+    "obligation": {
+      "rule": "S06:procedure-return",
+      "kind": "positive",
+      "ast_assertion": "declarations=subprogram_body"
+    }
+  },
+  {
+    "id": "S06-function-return",
+    "families": [
+      "S06"
+    ],
+    "clauses": [
+      "10.7, 10.11\u201310.14"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "s06/s06-function-return.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=subprogram_body",
+    "obligation": {
+      "rule": "S06:function-return",
+      "kind": "positive",
+      "ast_assertion": "declarations=subprogram_body"
+    }
+  },
+  {
+    "id": "S06-next-exit",
+    "families": [
+      "S06"
+    ],
+    "clauses": [
+      "10.7, 10.11\u201310.14"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "s06/s06-next-exit.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=next,exit",
+    "obligation": {
+      "rule": "S06:next-exit",
+      "kind": "positive",
+      "ast_assertion": "sequential=next,exit"
+    }
+  },
+  {
+    "id": "S06-missing-condition",
+    "families": [
+      "S06"
+    ],
+    "clauses": [
+      "10.7, 10.11\u201310.14"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "s06/s06-missing-condition.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "S06:missing-condition",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 10,
+      "token": ""
+    }
+  },
+  {
+    "id": "S06-broken-call",
+    "families": [
+      "S06"
+    ],
+    "clauses": [
+      "10.7, 10.11\u201310.14"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "s06/s06-broken-call.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "S06:broken-call",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 5,
+      "token": ""
+    }
+  },
+  {
+    "id": "C04-guard",
+    "families": [
+      "C04"
+    ],
+    "clauses": [
+      "11.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "c04/c04-guard.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:block=guard:0:0:1:1",
+    "obligation": {
+      "rule": "C04:guard",
+      "kind": "positive",
+      "ast_assertion": "m2:block=guard:0:0:1:1"
+    }
+  },
+  {
+    "id": "C04-header",
+    "families": [
+      "C04"
+    ],
+    "clauses": [
+      "11.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "c04/c04-header.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:block=plain:1:1:0:0",
+    "obligation": {
+      "rule": "C04:header",
+      "kind": "positive",
+      "ast_assertion": "m2:block=plain:1:1:0:0"
+    }
+  },
+  {
+    "id": "C04-nested",
+    "families": [
+      "C04"
+    ],
+    "clauses": [
+      "11.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "c04/c04-nested.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:block=plain:0:0:0:1",
+    "obligation": {
+      "rule": "C04:nested",
+      "kind": "positive",
+      "ast_assertion": "m2:block=plain:0:0:0:1"
+    }
+  },
+  {
+    "id": "C04-missing-paren",
+    "families": [
+      "C04"
+    ],
+    "clauses": [
+      "11.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "c04/c04-missing-paren.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "C04:missing-paren",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 8,
+      "column": 14,
+      "token": ""
+    }
+  },
+  {
+    "id": "C04-missing-begin",
+    "families": [
+      "C04"
+    ],
+    "clauses": [
+      "11.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "c04/c04-missing-begin.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "C04:missing-begin",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 8,
+      "column": 9,
+      "token": ""
+    }
+  },
+  {
+    "id": "C05-complete-bodies",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "c05/c05-complete-bodies.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:generate=yes:1:1:1:yes;maybe:1:1:1:maybe;else:no:0:1:1:no",
+    "obligation": {
+      "rule": "C05:complete-bodies",
+      "kind": "positive",
+      "ast_assertion": "m2:generate=yes:1:1:1:yes;maybe:1:1:1:maybe;else:no:0:1:1:no"
+    }
+  },
+  {
+    "id": "C05-empty-terminated",
+    "families": [
+      "C05"
+    ],
+    "clauses": [
+      "11.8"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "c05/c05-empty-terminated.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:for-generate=1:1:0",
+    "obligation": {
+      "rule": "C05:empty-terminated",
+      "kind": "positive",
+      "ast_assertion": "m2:for-generate=1:1:0"
+    }
+  },
+  {
+    "id": "B01-length",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-length.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=a'length(1)",
+    "obligation": {
+      "rule": "B01:length",
+      "kind": "positive",
+      "ast_assertion": "rhs=a'length(1)"
+    }
+  },
+  {
+    "id": "B01-range",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-range.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=a'range(2)",
+    "obligation": {
+      "rule": "B01:range",
+      "kind": "positive",
+      "ast_assertion": "rhs=a'range(2)"
+    }
+  },
+  {
+    "id": "B01-subtype",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-subtype.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=a'subtype",
+    "obligation": {
+      "rule": "B01:subtype",
+      "kind": "positive",
+      "ast_assertion": "rhs=a'subtype"
+    }
+  },
+  {
+    "id": "B01-delay",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-delay.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=a'delayed(5 ns)",
+    "obligation": {
+      "rule": "B01:delay",
+      "kind": "positive",
+      "ast_assertion": "rhs=a'delayed(5 ns)"
+    }
+  },
+  {
+    "id": "B01-image",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-image.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=integer'image(2)",
+    "obligation": {
+      "rule": "B01:image",
+      "kind": "positive",
+      "ast_assertion": "rhs=integer'image(2)"
+    }
+  },
+  {
+    "id": "B01-chain",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-chain.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=integer'base'left",
+    "obligation": {
+      "rule": "B01:chain",
+      "kind": "positive",
+      "ast_assertion": "rhs=integer'base'left"
+    }
+  },
+  {
+    "id": "B01-signature",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-signature.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=f[integer return integer]'path_name",
+    "obligation": {
+      "rule": "B01:signature",
+      "kind": "positive",
+      "ast_assertion": "rhs=f[integer return integer]'path_name"
+    }
+  },
+  {
+    "id": "B01-subtype-prefix",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-subtype-prefix.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=subtype t=a(0)'subtype",
+    "obligation": {
+      "rule": "B01:subtype-prefix",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=subtype t=a(0)'subtype"
+    }
+  },
+  {
+    "id": "B01-bad-designator",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-bad-designator.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "B01:bad-designator",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 7,
+      "token": ""
+    }
+  },
+  {
+    "id": "B01-missing-argument",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-missing-argument.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "B01:missing-argument",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 14,
+      "token": ""
+    }
+  },
+  {
+    "id": "B01-bad-signature",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "16.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-bad-signature.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "reject",
+      "A": "not_run",
+      "S": "not_run"
+    },
+    "ast": "",
+    "obligation": {
+      "rule": "B01:bad-signature",
+      "kind": "negative",
+      "ast_assertion": null
+    },
+    "diagnostic": {
+      "phase": "G",
+      "line": 11,
+      "column": 25,
+      "token": ""
+    }
+  },
+  {
+    "id": "D01-entity-statements",
+    "families": [
+      "D01"
+    ],
+    "clauses": [
+      "3.2.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d01/d01-entity-statements.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:entity-statements=monitor:process,check_a:assert,observer:call",
+    "obligation": {
+      "rule": "D01-entity-statements",
+      "kind": "positive",
+      "ast_assertion": "m2:entity-statements=monitor:process,check_a:assert,observer:call"
+    }
+  },
+  {
+    "id": "D03-declarative-items",
+    "families": [
+      "D03"
+    ],
+    "clauses": [
+      "3.4"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d03/d03-declarative-items.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:configuration=cfg:e:rtl:0",
+    "obligation": {
+      "rule": "D03-declarative-items",
+      "kind": "positive",
+      "ast_assertion": "m2:configuration=cfg:e:rtl:0"
+    }
+  },
+  {
+    "id": "D04-package-declaration-kinds",
+    "families": [
+      "D04"
+    ],
+    "clauses": [
+      "4.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d04/d04-package-declaration-kinds.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=package",
+    "obligation": {
+      "rule": "D04-package-declaration-kinds",
+      "kind": "positive",
+      "ast_assertion": "units=package"
+    }
+  },
+  {
+    "id": "D04-nested-package-body",
+    "families": [
+      "D04"
+    ],
+    "clauses": [
+      "4.8"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d04/d04-nested-package-body.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "units=package_body",
+    "obligation": {
+      "rule": "D04-nested-package-body",
+      "kind": "positive",
+      "ast_assertion": "units=package_body"
+    }
+  },
+  {
+    "id": "D06-attribute-range",
+    "families": [
+      "D06"
+    ],
+    "clauses": [
+      "5.2",
+      "6.3"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d06/d06-attribute-range.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "m2:declarations=subtype r=integer range(t'range)",
+    "obligation": {
+      "rule": "D06-attribute-range",
+      "kind": "positive",
+      "ast_assertion": "m2:declarations=subtype r=integer range(t'range)"
+    }
+  },
+  {
+    "id": "D08-protected-declarative-kinds",
+    "families": [
+      "D08"
+    ],
+    "clauses": [
+      "5.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d08/d08-protected-declarative-kinds.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=type",
+    "obligation": {
+      "rule": "D08-protected-declarative-kinds",
+      "kind": "positive",
+      "ast_assertion": "declarations=type"
+    }
+  },
+  {
+    "id": "D12-subtype-actual",
+    "families": [
+      "D12"
+    ],
+    "clauses": [
+      "6.5.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d12/d12-subtype-actual.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "instance=entity,1,0",
+    "obligation": {
+      "rule": "D12-subtype-actual",
+      "kind": "positive",
+      "ast_assertion": "instance=entity,1,0"
+    }
+  },
+  {
+    "id": "D12-conversion-actual",
+    "families": [
+      "D12"
+    ],
+    "clauses": [
+      "6.5.7"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d12/d12-conversion-actual.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "instance=entity,0,1",
+    "obligation": {
+      "rule": "D12-conversion-actual",
+      "kind": "positive",
+      "ast_assertion": "instance=entity,0,1"
+    }
+  },
+  {
+    "id": "D14-class-entity",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-entity.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-entity",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-architecture",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-architecture.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-architecture",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-configuration",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-configuration.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-configuration",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-procedure",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-procedure.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-procedure",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-function",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-function.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-function",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-package",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-package.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-package",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-type",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-type.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-type",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-subtype",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-subtype.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-subtype",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-constant",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-constant.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-constant",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-signal",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-signal.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-signal",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-variable",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-variable.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-variable",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-component",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-component.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-component",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-label",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-label.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-label",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-literal",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-literal.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-literal",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-units",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-units.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-units",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-group",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-group.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-group",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-class-file",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-class-file.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-class-file",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-attribute-character-tag",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-attribute-character-tag.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-attribute-character-tag",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "D14-attribute-operator-tag",
+    "families": [
+      "D14"
+    ],
+    "clauses": [
+      "7.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "d14/d14-attribute-operator-tag.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=attribute_specification",
+    "obligation": {
+      "rule": "D14-attribute-operator-tag",
+      "kind": "positive",
+      "ast_assertion": "declarations=attribute_specification"
+    }
+  },
+  {
+    "id": "E01-m2-not-equal",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-not-equal.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=/=(a,b)",
+    "obligation": {
+      "rule": "operator:/=",
+      "kind": "positive",
+      "ast_assertion": "rhs=/=(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-less",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-less.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=<(a,b)",
+    "obligation": {
+      "rule": "operator:<",
+      "kind": "positive",
+      "ast_assertion": "rhs=<(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-greater",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-greater.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=>(a,b)",
+    "obligation": {
+      "rule": "operator:>",
+      "kind": "positive",
+      "ast_assertion": "rhs=>(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-greater-equal",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-greater-equal.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=>=(a,b)",
+    "obligation": {
+      "rule": "operator:>=",
+      "kind": "positive",
+      "ast_assertion": "rhs=>=(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-shift-right",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-shift-right.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=srl(a,b)",
+    "obligation": {
+      "rule": "operator:srl",
+      "kind": "positive",
+      "ast_assertion": "rhs=srl(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-arith-left",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-arith-left.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=sla(a,b)",
+    "obligation": {
+      "rule": "operator:sla",
+      "kind": "positive",
+      "ast_assertion": "rhs=sla(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-arith-right",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-arith-right.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=sra(a,b)",
+    "obligation": {
+      "rule": "operator:sra",
+      "kind": "positive",
+      "ast_assertion": "rhs=sra(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-rotate-left",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-rotate-left.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=rol(a,b)",
+    "obligation": {
+      "rule": "operator:rol",
+      "kind": "positive",
+      "ast_assertion": "rhs=rol(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-rotate-right",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-rotate-right.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=ror(a,b)",
+    "obligation": {
+      "rule": "operator:ror",
+      "kind": "positive",
+      "ast_assertion": "rhs=ror(a,b)"
+    }
+  },
+  {
+    "id": "E01-m2-positive-sign",
+    "families": [
+      "E01"
+    ],
+    "clauses": [
+      "9.1",
+      "9.2"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "e01/e01-m2-positive-sign.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "rhs=sign+(a)",
+    "obligation": {
+      "rule": "operator:+",
+      "kind": "positive",
+      "ast_assertion": "rhs=sign+(a)"
+    }
+  },
+  {
+    "id": "B01-range-constraint-argument",
+    "families": [
+      "B01"
+    ],
+    "clauses": [
+      "6.3",
+      "8.6"
+    ],
+    "standard": "2008",
+    "priority": "P1",
+    "milestone": "M2",
+    "source": "b01/b01-range-constraint-argument.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "declarations=subtype",
+    "obligation": {
+      "rule": "attribute_range:argument",
+      "kind": "positive",
+      "ast_assertion": "declarations=subtype"
+    }
+  },
+  {
+    "id": "S02-delayed-null",
+    "families": [
+      "S02"
+    ],
+    "clauses": [
+      "10.5.2.2",
+      "11.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "s02/s02-delayed-null.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "sequential=waveform,wait",
+    "obligation": {
+      "rule": "waveform_element:null_after_expression",
+      "kind": "positive",
+      "ast_assertion": "sequential=waveform,wait"
+    }
+  },
+  {
+    "id": "C02-delayed-null",
+    "families": [
+      "C02",
+      "S02"
+    ],
+    "clauses": [
+      "10.5.2.2",
+      "11.6"
+    ],
+    "standard": "2008",
+    "priority": "P0",
+    "source": "c02/c02-delayed-null.vhd",
+    "entry": "design_file",
+    "encoding": "UTF_8",
+    "expect": {
+      "L": "accept",
+      "G": "accept",
+      "A": "accept",
+      "S": "not_run"
+    },
+    "ast": "concurrent=block",
+    "obligation": {
+      "rule": "waveform_element:null_after_expression",
+      "kind": "positive",
+      "ast_assertion": "concurrent=block"
+    }
   }
 ]

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
-// IEEE 1076-2008 M0/M1: independent lexer, grammar, AST and selected S oracles.
+// IEEE 1076-2008 M0-M2: independent lexer, grammar, AST and selected S oracles.
 #include "parser_2008_cases.h"
+#include "parser_2008_m2.h"
 #include <algorithm>
 #include <ast_helper.h>
 #include <catch2/catch_test_macros.hpp>
@@ -41,6 +42,25 @@ template <class T> std::string node_kind(T* node) {
     if constexpr(std::is_same_v<T, ast::Type>)                                                                                             \
         return Name;                                                                                                                       \
     else
+    KIND(configuration_declaration, "configuration")
+    KIND(subprogram_declaration, "subprogram")
+    KIND(subprogram_body, "subprogram_body")
+    KIND(subprogram_instantiation_declaration, "subprogram_instantiation")
+    KIND(package_instantiation_declaration, "package_instantiation")
+    KIND(alias_declaration, "alias")
+    KIND(attribute_declaration, "attribute")
+    KIND(attribute_specification, "attribute_specification")
+    KIND(configuration_specification, "configuration_specification")
+    KIND(disconnection_specification, "disconnection_specification")
+    KIND(group_declaration, "group")
+    KIND(group_template_declaration, "group_template")
+    KIND(component_declaration, "component")
+    KIND(block_statement, "block")
+    KIND(procedure_call_statement, "call")
+    KIND(next_statement, "next")
+    KIND(exit_statement, "exit")
+    KIND(return_statement, "return")
+    KIND(null_statement, "null")
     KIND(library_clause, "library")
     KIND(use_clause, "use")
     KIND(context_reference, "context_ref")
@@ -140,16 +160,20 @@ std::string shape(ast::aggregate* n) {
         REQUIRE(e);
         return shape(e->expr);
     });
-    return (n->elem_assoc.size() == 1 ? "group(" : "aggregate(") + content + ")";
+    return (n->elem_assoc.size() == 1 && n->elem_assoc.front()->choices.empty() ? "group(" : "aggregate(") + content + ")";
 }
 std::string shape(ast::qualified_expression* n) {
     REQUIRE(n);
     REQUIRE(n->type);
     return "qualified(" + ast::detail::to_string(n->type) + "," + shape(n->aggr) + ")";
 }
-std::string shape(ast::allocator*) {
-    FAIL("Allocator shape is outside M1 expression fixtures");
-    return {};
+std::string shape(ast::allocator* n) {
+    REQUIRE(n);
+    if(n->qe)
+        return "new(" + shape(n->qe) + ")";
+    REQUIRE(n->si);
+    // Use the independently checked subtype snapshot for nested constraints.
+    return "new(" + ast::detail::to_string(n->si) + ")";
 }
 std::string shape(ast::simple_expression* n) {
     REQUIRE(n);
@@ -191,6 +215,8 @@ bool present(ast::expression_item e) {
 }
 
 std::string ast_observation(ast::design_file* df, const std::string& key) {
+    if(key.rfind("m2:", 0) == 0)
+        return parser_2008_m2_observation(df, key.substr(3));
     if(key == "units")
         return joined(df->units, [](const auto& u) { return kind(u); });
     if(key == "entity-declarations")
@@ -300,7 +326,7 @@ void check_diagnostic(const collector& errors, const parser_2008_case& c) {
 }
 } // namespace
 
-TEST_CASE("2008 catalog: lexer and grammar phases", "[parser2008][P0][lexer][grammar]") {
+TEST_CASE("2008 catalog: lexer and grammar phases", "[parser2008][catalog][lexer][grammar]") {
     for(const auto& c : parser_2008_cases) {
         DYNAMIC_SECTION(c.id << " / L,G") {
             auto source = read_source(fixture_root / c.source);
@@ -344,7 +370,7 @@ TEST_CASE("2008 catalog: lexer and grammar phases", "[parser2008][P0][lexer][gra
     }
 }
 
-TEST_CASE("2008 catalog: public AST and diagnostic phases", "[parser2008][P0][ast][diagnostics]") {
+TEST_CASE("2008 catalog: public AST and diagnostic phases", "[parser2008][catalog][ast][diagnostics]") {
     for(const auto& c : parser_2008_cases) {
         DYNAMIC_SECTION(c.id << " / A,file,string") {
             parser::parser from_string, from_file;
@@ -545,6 +571,47 @@ TEST_CASE("2008 AST retains choices, timing, assignment modes and matching flags
                 if(std::string(name) == "null")
                     CHECK(shape(w->waveform[0].value) == "null");
             }
+        }
+    }
+    SECTION("delayed null waveforms retain separate value and time expressions") {
+        auto check_element = [](const ast::waveform_element& element) {
+            REQUIRE(present(element.value));
+            REQUIRE(present(element.after_expression));
+            auto value = std::get<ast::simple_expression*>(element.value);
+            REQUIRE(value);
+            REQUIRE(value->kind == ast::simple_expression_kind_e::PRIMARY);
+            auto literal = std::get<ast::literal_node*>(value->first_primary);
+            REQUIRE(literal);
+            CHECK(literal->text == "null");
+            CHECK(shape(element.after_expression) == "5 ns");
+        };
+        DYNAMIC_SECTION("sequential") {
+            parser::parser parser;
+            auto df = load(parser, "S02-delayed-null");
+            auto p = process(df);
+            REQUIRE(p->sequential_statements.size() == 2);
+            auto assignment = std::get<ast::simple_waveform_assignment*>(p->sequential_statements[0]->stmt);
+            REQUIRE(assignment);
+            REQUIRE(assignment->waveform.size() == 1);
+            CHECK(assignment->delay_mechanism_type == ast::delay_mechanism_e::INERTIAL);
+            check_element(assignment->waveform[0]);
+        }
+        DYNAMIC_SECTION("concurrent") {
+            parser::parser parser;
+            auto df = load(parser, "C02-delayed-null");
+            auto a = architecture(df);
+            REQUIRE(a->concurrent_statements.size() == 1);
+            auto block = std::get<ast::block_statement*>(a->concurrent_statements[0]->statement);
+            REQUIRE(block);
+            REQUIRE(block->concurrent_statements.size() == 1);
+            auto assignment = std::get<ast::concurrent_signal_assignment_any*>(block->concurrent_statements[0]->statement);
+            REQUIRE(assignment);
+            CHECK(assignment->kind == ast::concurrent_signal_assignment_kind_e::SIMPLE);
+            CHECK(assignment->guarded);
+            CHECK(assignment->delay_mechanism_type == ast::delay_mechanism_e::INERTIAL);
+            REQUIRE(assignment->waveform.size() == 1);
+            REQUIRE(assignment->waveform[0]);
+            check_element(*assignment->waveform[0]);
         }
     }
     SECTION("force and release distinguish absent mode") {

@@ -9,6 +9,9 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
+sys.dont_write_bytecode = True
+from parser_2008_grammar_coverage import token_alternatives, validate_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -62,6 +65,12 @@ def read_catalog():
         elif row["status"] == "deferred":
             assert row.get("gap"), "deferred family requires a gap: " + key
     assert ledger["corpora"], "corpus edition/provenance inventory is required"
+    if "M2" in ledger.get("completed_milestones", []):
+        for family in "D03 D05 D06 D08 D11 D13 D14 N02 E06 E07 S06 C04 B01".split():
+            assert families[family]["status"] == "implemented", "missing M2 family: " + family
+            assert any(c.get("milestone") == "M2" and family in c["families"] and c["expect"]["A"] == "accept" for c in cases), family
+        assert ledger.get("grammar_alternative_ledger"), "M2 requires an alternative-level ledger"
+        validate_inventory()
     return cases, ledger
 
 
@@ -83,7 +92,12 @@ struct parser_2008_case {
     std::size_t error_line, error_column;
 };
 inline const parser_2008_case parser_2008_cases[] = {
-""" + "\n".join(rows) + "\n};\n"
+""" + "\n".join(rows) + "\n};\n" + """
+struct parser_2008_token_alternative { const char *rule, *token; std::size_t alternative; };
+inline const parser_2008_token_alternative parser_2008_token_alternatives[] = {
+""".replace("\n+", "\n") + "\n".join(
+        "    {" + quoted(rule) + ", " + quoted(token) + ", " + str(number) + "},"
+        for rule, token, number in token_alternatives()) + "\n};\n"
 
 
 def main():

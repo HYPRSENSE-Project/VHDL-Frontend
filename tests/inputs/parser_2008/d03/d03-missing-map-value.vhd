@@ -1,0 +1,1 @@
+configuration cfg of e is for rtl for u: child use entity work.impl generic map(n => ); end for; end for; end;

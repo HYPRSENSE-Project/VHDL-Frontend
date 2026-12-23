@@ -1,0 +1,1 @@
+entity e is begin monitor: process begin wait; end process; check_a: assert cond; observer: p(a); end;

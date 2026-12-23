@@ -1,0 +1,1 @@
+configuration cfg of e is for rtl for u,v: child generic map(n => 2); end for; end for; end;

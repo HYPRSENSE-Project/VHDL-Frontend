@@ -1,0 +1,1 @@
+configuration cfg of e is use work.p.all; attribute tag of e : entity is 1; group g : pins(a); for rtl use work.p.all; end for; end;

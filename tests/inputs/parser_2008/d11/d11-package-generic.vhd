@@ -1,0 +1,1 @@
+package template is generic(type t; n : integer := 2); constant c : integer := n; end;

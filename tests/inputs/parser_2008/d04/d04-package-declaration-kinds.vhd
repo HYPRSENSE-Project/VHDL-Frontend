@@ -1,0 +1,1 @@
+package p is signal s : bit; component child end component; disconnect all : bit after 1 ns; end;

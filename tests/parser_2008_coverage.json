@@ -149,7 +149,8 @@
         "D01-minimal",
         "D01-end-forms",
         "D01-missing-is",
-        "D01-missing-end"
+        "D01-missing-end",
+        "D01-entity-statements"
       ],
       "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
     },
@@ -173,10 +174,22 @@
       "clauses": [
         "3.4, 7.3"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: D03 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "D03-empty-config",
+        "D03-nested-config",
+        "D03-entity-binding",
+        "D03-configuration-binding",
+        "D03-open-binding",
+        "D03-map-only-binding",
+        "D03-generate-range",
+        "D03-generate-expression",
+        "D03-generate-label",
+        "D03-missing-for",
+        "D03-missing-map-value",
+        "D03-declarative-items"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D04",
@@ -188,7 +201,9 @@
       "cases": [
         "D04-package",
         "D04-empty",
-        "D04-broken"
+        "D04-broken",
+        "D04-package-declaration-kinds",
+        "D04-nested-package-body"
       ],
       "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
     },
@@ -198,10 +213,18 @@
       "clauses": [
         "4.2\u20134.4, 6.5"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: D05 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "D05-function-flags",
+        "D05-procedure-parameters",
+        "D05-subprogram-bodies",
+        "D05-generic-subprogram",
+        "D05-mapped-header",
+        "D05-operator-overloads",
+        "D05-missing-return",
+        "D05-missing-body-begin"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D06",
@@ -209,10 +232,17 @@
       "clauses": [
         "5.2, 6.2\u20136.3"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: D06 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "D06-enumeration",
+        "D06-ranges",
+        "D06-physical-units",
+        "D06-based-unit",
+        "D06-empty-enumeration",
+        "D06-broken-units",
+        "D06-attribute-range"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D07",
@@ -224,9 +254,17 @@
       "cases": [
         "D07-composites",
         "D07-unconstrained-element",
-        "D07-missing-element"
+        "D07-missing-element",
+        "D07-nested-array-constraints",
+        "D07-open-element-constraint",
+        "D07-record-constraints",
+        "D07-array-of-record-constraint",
+        "D07-array-resolution",
+        "D07-record-resolution",
+        "D07-multidimensional",
+        "D07-broken-record-constraint"
       ],
-      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D08",
@@ -234,10 +272,17 @@
       "clauses": [
         "5.4\u20135.6"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: D08 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "D08-incomplete-access-file",
+        "D08-protected-type",
+        "D08-protected-body",
+        "D08-empty-protected",
+        "D08-protected-end",
+        "D08-access-missing-type",
+        "D08-protected-declarative-kinds"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D09",
@@ -249,9 +294,11 @@
       "cases": [
         "D09-objects",
         "D09-missing-colon",
-        "D09-legacy-real"
+        "D09-legacy-real",
+        "D09-file-open",
+        "D09-signal-initializers"
       ],
-      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D10",
@@ -274,10 +321,21 @@
       "clauses": [
         "4.4, 4.9, 6.5"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: D11 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-package-default",
+        "D11-interface-package-map",
+        "D11-package-generic",
+        "D11-package-instantiation",
+        "D11-function-instantiation",
+        "D11-procedure-instantiation",
+        "D11-interface-explicit-purity",
+        "D11-missing-new",
+        "D11-missing-map",
+        "D11-bad-box"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D12",
@@ -288,7 +346,9 @@
       "status": "implemented",
       "cases": [
         "D12-associations",
-        "D12-missing-actual"
+        "D12-missing-actual",
+        "D12-subtype-actual",
+        "D12-conversion-actual"
       ],
       "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
     },
@@ -298,10 +358,17 @@
       "clauses": [
         "6.6\u20136.10"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: D13 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "D13-alias-signatures",
+        "D13-object-alias",
+        "D13-groups",
+        "D13-component",
+        "D13-signature-return-only",
+        "D13-broken-signature",
+        "D13-empty-group"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "D14",
@@ -309,10 +376,35 @@
       "clauses": [
         "7.2\u20137.4"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: D14 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "D14-attribute-specs",
+        "D14-disconnect-names",
+        "D14-disconnect-all",
+        "D14-configuration-spec",
+        "D14-broken-spec",
+        "D14-broken-disconnect",
+        "D14-class-entity",
+        "D14-class-architecture",
+        "D14-class-configuration",
+        "D14-class-procedure",
+        "D14-class-function",
+        "D14-class-package",
+        "D14-class-type",
+        "D14-class-subtype",
+        "D14-class-constant",
+        "D14-class-signal",
+        "D14-class-variable",
+        "D14-class-component",
+        "D14-class-label",
+        "D14-class-literal",
+        "D14-class-units",
+        "D14-class-group",
+        "D14-class-file",
+        "D14-attribute-character-tag",
+        "D14-attribute-operator-tag"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "N01",
@@ -333,10 +425,28 @@
       "clauses": [
         "8.7"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: N02 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "N02-signal-absolute",
+        "N02-signal-relative",
+        "N02-signal-upward",
+        "N02-signal-package",
+        "N02-signal-indexed",
+        "N02-constant-absolute",
+        "N02-constant-relative",
+        "N02-constant-upward",
+        "N02-constant-package",
+        "N02-constant-indexed",
+        "N02-variable-absolute",
+        "N02-variable-relative",
+        "N02-variable-upward",
+        "N02-variable-package",
+        "N02-variable-indexed",
+        "N02-no-class",
+        "N02-no-type",
+        "N02-no-close"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "N03",
@@ -375,7 +485,17 @@
         "E01-relation-chain",
         "E01-shift-chain",
         "E01-power-left",
-        "E01-power-right"
+        "E01-power-right",
+        "E01-m2-not-equal",
+        "E01-m2-less",
+        "E01-m2-greater",
+        "E01-m2-greater-equal",
+        "E01-m2-shift-right",
+        "E01-m2-arith-left",
+        "E01-m2-arith-right",
+        "E01-m2-rotate-left",
+        "E01-m2-rotate-right",
+        "E01-m2-positive-sign"
       ],
       "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
     },
@@ -469,10 +589,17 @@
       "clauses": [
         "9.3"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: E06 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "E06-allocator-subtype",
+        "E06-allocator-qualified",
+        "E06-qualified-record",
+        "E06-conversion",
+        "E06-physical-no-magnitude",
+        "E06-missing-allocator",
+        "E06-broken-qualified"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "E07",
@@ -480,10 +607,12 @@
       "clauses": [
         "9.4\u20139.5"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: E07 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "E07-static-bound",
+        "E07-generate-expression"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "S01",
@@ -524,7 +653,9 @@
         "S02-conditional",
         "S02-selected",
         "S02-missing-waveform",
-        "S02-legacy-after"
+        "S02-legacy-after",
+        "S02-delayed-null",
+        "C02-delayed-null"
       ],
       "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
     },
@@ -592,10 +723,16 @@
       "clauses": [
         "10.7, 10.11\u201310.14"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: S06 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "S06-control",
+        "S06-procedure-return",
+        "S06-function-return",
+        "S06-next-exit",
+        "S06-missing-condition",
+        "S06-broken-call"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "C01",
@@ -630,7 +767,8 @@
         "C02-sequential",
         "C02-matching",
         "C02-guarded",
-        "C02-postponed-assignment"
+        "C02-postponed-assignment",
+        "C02-delayed-null"
       ],
       "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
     },
@@ -656,10 +794,15 @@
       "clauses": [
         "11.2"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: C04 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "C04-guard",
+        "C04-header",
+        "C04-nested",
+        "C04-missing-paren",
+        "C04-missing-begin"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "C05",
@@ -680,9 +823,11 @@
         "C05-for-inner-end",
         "C05-case-declaration",
         "C05-nested",
-        "C05-empty-branch"
+        "C05-empty-branch",
+        "C05-complete-bodies",
+        "C05-empty-terminated"
       ],
-      "coverage_level": "representative fixtures; production and prose-rule expansion remains in later milestones"
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "P01",
@@ -734,10 +879,22 @@
       "clauses": [
         "16.2"
       ],
-      "status": "deferred",
-      "cases": [],
-      "gap": "M2-M4: B01 requires additional fixtures and implementation review; no conformance pass claimed.",
-      "coverage_level": "unimplemented"
+      "status": "implemented",
+      "cases": [
+        "B01-length",
+        "B01-range",
+        "B01-subtype",
+        "B01-delay",
+        "B01-image",
+        "B01-chain",
+        "B01-signature",
+        "B01-subtype-prefix",
+        "B01-bad-designator",
+        "B01-missing-argument",
+        "B01-bad-signature",
+        "B01-range-constraint-argument"
+      ],
+      "coverage_level": "M2 grammar/AST cases; static legality and untested alternatives remain separately accounted"
     },
     {
       "id": "B02",
@@ -887,25 +1044,64 @@
       "id": "GAP-PSL",
       "area": "PSL",
       "milestone": "M3",
-      "evidence": "PSL declaration/directive alternatives are absent or commented in vhdlParser.g4."
+      "owner": "parser",
+      "evidence": "Native declarations/directives and verification-unit binding still require PSL support; six outer grammar alternatives are deferred in the alternative ledger."
     },
     {
       "id": "GAP-DIRECTIVES",
       "area": "tool directives",
       "milestone": "M3",
-      "evidence": "Tool directives are removed in vhdlLexer.g4."
+      "owner": "parser",
+      "evidence": "Tool directives are removed in the lexer; directive parsing and support policy remain M3."
     },
     {
-      "id": "GAP-STATIC",
-      "area": "static legality",
-      "milestone": "M2",
-      "evidence": "The M1 catalog checks syntax and selected AST structures; end-name conformance, type rules and most prose restrictions require separate static-analysis coverage."
+      "id": "M2-SEM-GENERICS",
+      "area": "generic contract legality",
+      "milestone": "open",
+      "owner": "semantic-analysis",
+      "evidence": "Formal categories, defaults, signatures, all package map forms and actual operands are structurally tested. Generic actual/formal type/category compatibility and package contract matching are not certified by parser acceptance."
     },
     {
-      "id": "GAP-AST-BREADTH",
-      "area": "AST fidelity",
-      "milestone": "M2",
-      "evidence": "The initial ledger covers families with representative cases, not every production/flag interaction. Aggregate choices and matching markers now have focused AST assertions; full type/constraint/attribute fidelity remains to audit."
+      "id": "M2-SEM-STATIC",
+      "area": "static and prose legality",
+      "milestone": "open",
+      "owner": "semantic-analysis",
+      "evidence": "End-name/label matching, staticness, type/constraint compatibility, case coverage, alias/entity class and protected-method restrictions require additional analysis checks. For example D01-end-name and a nonstatic generate condition may still parse; E07 fixtures explicitly leave S unrun."
+    },
+    {
+      "id": "M2-SEM-EXTERNAL",
+      "area": "external name binding",
+      "milestone": "open",
+      "owner": "elaboration",
+      "evidence": "Object class, path kind, upward levels, indexed path elements and subtype are preserved. Hierarchy existence and target class/type compatibility require hierarchy-aware binding; N02 fixtures do not run S/E."
+    },
+    {
+      "id": "M2-COV-NESTED",
+      "area": "nested grammar decisions",
+      "milestone": "open",
+      "owner": "parser",
+      "evidence": "The alternative ledger measures outer alternatives with witnesses. Nested EBNF choice/optional/repetition combinations have family fixtures but no exhaustive automatic decision coverage claim."
+    },
+    {
+      "id": "M2-COV-LRM",
+      "area": "full LRM audit",
+      "milestone": "open",
+      "owner": "parser",
+      "evidence": "Every current grammar outer alternative is accounted for against normative clause anchors. Exhaustive comparison to omitted/merged LRM productions and prose restrictions is still open; grammar coverage alone is not full conformance."
+    },
+    {
+      "id": "M2-SEM-ENCODING",
+      "area": "source representation",
+      "milestone": "open",
+      "owner": "parser",
+      "evidence": "Encoding, extended identifier case semantics and Latin-1 repertoire audits remain L09/L10 work; they are outside the M2 language-breadth implementation."
+    },
+    {
+      "id": "M2-AST-FIDELITY",
+      "area": "remaining AST and analysis details",
+      "milestone": "open",
+      "owner": "parser",
+      "evidence": "Calls versus index/slice/conversion denotations can remain syntactically ambiguous; call statements keep textual argument spelling. Full implicit interface class/mode normalization, nested record expected-type propagation and all traversal/pretty-print combinations still need broader semantic coverage."
     }
   ],
   "corpora": [
@@ -935,6 +1131,14 @@
     "L04": "All single/compound delimiters and whitespace separation in a lexer-only test.",
     "R02": "One parser: valid, invalid twice, valid; independent parser; saved AST and library identity.",
     "R03": "Source name, phase and exact first diagnostic location, public file/string API equivalence.",
-    "E05": "Aggregate values, named/range choices and pretty-print round trip; record fields and missing-field static diagnostics; overloading integration regression."
-  }
+    "E05": "Aggregate values, named/range choices and pretty-print round trip; record fields and missing-field static diagnostics; overloading integration regression.",
+    "M2": "Configurations and binding maps, formal generics and default contract fields, subprogram signatures/maps, recursive composite constraints, protected bodies, attribute arguments, and generate branch/declaration/end labels.",
+    "S02": "Sequential and concurrent delayed-null waveforms: retain one null literal value, an independent 5 ns after expression, and default inertial delay."
+  },
+  "completed_milestones": [
+    "M0",
+    "M1",
+    "M2"
+  ],
+  "grammar_alternative_ledger": "tests/parser_2008_grammar_coverage.json"
 }

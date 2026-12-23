@@ -1,0 +1,1 @@
+package body p is package inner_p is end; package body inner_p is end; package inst is new work.template; use work.p.all; end;

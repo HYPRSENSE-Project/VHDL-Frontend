@@ -110,9 +110,16 @@ TEST_CASE("input:elaboration/add4/add4", "[multi-file][hierarchy]") {
     REQUIRE(input_a->identifier == "A");
     REQUIRE(input_a->signal_mode == ast::signal_mode_e::IN);
     REQUIRE(input_a->subtype_indic != nullptr);
-    REQUIRE(input_a->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(input_a->subtype_indic->type->name) == "bit_vector(3 downto 0)");
-    REQUIRE(input_a->subtype_indic->type->name->slice != nullptr);
+    REQUIRE(input_a->subtype_indic->type->name->kind == ast::name_kind_e::SIMPLE);
+    REQUIRE(ast::detail::to_string(input_a->subtype_indic) == "bit_vector(3 downto 0)");
+    auto input_constraint = std::get<ast::array_constraint*>(input_a->subtype_indic->constr);
+    REQUIRE(input_constraint != nullptr);
+    REQUIRE(input_constraint->index_constraint.size() == 1);
+    auto input_range = std::get<ast::explicit_range*>(input_constraint->index_constraint[0]);
+    REQUIRE(input_range != nullptr);
+    REQUIRE(input_range->direction == ast::direction_e::DOWNTO);
+    REQUIRE(to_string(input_range->left) == "3");
+    REQUIRE(to_string(input_range->right) == "0");
     REQUIRE_FALSE(std::holds_alternative<std::monostate>(input_a->subtype_indic->type->resolved_ref));
 
     auto const* input_b = std::get<ast::interface_signal_declaration*>(top_units[0]->port_list[1]);
@@ -120,8 +127,8 @@ TEST_CASE("input:elaboration/add4/add4", "[multi-file][hierarchy]") {
     REQUIRE(input_b->identifier == "B");
     REQUIRE(input_b->signal_mode == ast::signal_mode_e::IN);
     REQUIRE(input_b->subtype_indic != nullptr);
-    REQUIRE(input_b->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(input_b->subtype_indic->type->name) == "bit_vector(3 downto 0)");
+    REQUIRE(input_b->subtype_indic->type->name->kind == ast::name_kind_e::SIMPLE);
+    REQUIRE(ast::detail::to_string(input_b->subtype_indic) == "bit_vector(3 downto 0)");
     REQUIRE_FALSE(std::holds_alternative<std::monostate>(input_b->subtype_indic->type->resolved_ref));
 
     auto const* carry_in = std::get<ast::interface_signal_declaration*>(top_units[0]->port_list[2]);
@@ -137,8 +144,8 @@ TEST_CASE("input:elaboration/add4/add4", "[multi-file][hierarchy]") {
     REQUIRE(sum->identifier == "S");
     REQUIRE(sum->signal_mode == ast::signal_mode_e::OUT);
     REQUIRE(sum->subtype_indic != nullptr);
-    REQUIRE(sum->subtype_indic->type->name->kind == ast::name_kind_e::SLICE);
-    REQUIRE(to_string(sum->subtype_indic->type->name) == "bit_vector(3 downto 0)");
+    REQUIRE(sum->subtype_indic->type->name->kind == ast::name_kind_e::SIMPLE);
+    REQUIRE(ast::detail::to_string(sum->subtype_indic) == "bit_vector(3 downto 0)");
     REQUIRE(std::get<ast::type_declaration*>(sum->subtype_indic->type->resolved_ref));
 
     auto const* carry_out = std::get<ast::interface_signal_declaration*>(top_units[0]->port_list[4]);

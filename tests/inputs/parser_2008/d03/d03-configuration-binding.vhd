@@ -1,0 +1,1 @@
+configuration cfg of e is for rtl for all: child use configuration work.other; end for; end for; end;

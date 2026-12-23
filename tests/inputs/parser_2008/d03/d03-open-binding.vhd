@@ -1,0 +1,1 @@
+configuration cfg of e is for rtl for others: child use open; end for; end for; end;

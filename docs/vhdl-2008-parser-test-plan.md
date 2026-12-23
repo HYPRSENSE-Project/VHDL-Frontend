@@ -1,6 +1,6 @@
 # IEEE 1076-2008 parser test plan
 
-Status: M0/M1 have an initial implementation; M2–M4 remain planned. See
+Status: M0, M1, and M2 have implementations with explicit coverage gaps; M3–M4 remain planned. See
 [implementation and test instructions](vhdl-2008-parser-testing.md).
 Baseline: repository commit `720c166`, inspected 2026-12-22.
 Target: VHDL-2008 source acceptance, rejection, parse structure, and diagnostics.
@@ -396,7 +396,9 @@ Release gates for the declared parser scope:
    a core-language milestone must state its omissions. Parser conformance alone
    makes no claim about simulation, synthesis, numerical libraries or VHPI.
 
-M0 and M1 now have a phase-aware harness, focused fixtures, and an initial coverage
-ledger. The baseline observations above describe the repository before that work.
-The next milestone is M2; production and prose-rule expansion remains necessary
-before making a full-conformance claim.
+M0–M2 now have a phase-aware harness, focused fixtures, and family and grammar
+alternative ledgers. The baseline observations above describe the repository before
+that work. M2 language-breadth evidence and open gaps are documented in the
+[testing guide](vhdl-2008-parser-testing.md). The next milestone is M3; full
+production/prose-rule auditing and semantic validation are still required before
+making a full-conformance claim.

@@ -1,0 +1,1 @@
+configuration cfg of e is for rtl for g(2) end for; end for; end;

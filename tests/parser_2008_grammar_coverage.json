@@ -1,0 +1,5840 @@
+{
+  "scope": "Repository parser outer alternatives, reconciled with LRM-family cases. Nested EBNF branches and prose legality are separately recorded gaps, not covered by this metric.",
+  "alternatives": [
+    {
+      "id": "name_literal#1",
+      "syntax": "identifier",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "name_literal#2",
+      "syntax": "operator_symbol",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-assert",
+        "D09-file-open",
+        "L06-literals"
+      ]
+    },
+    {
+      "id": "name_literal#3",
+      "syntax": "CHARACTER_LITERAL",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D09-objects",
+        "D09-signal-initializers",
+        "D10-default-mode"
+      ]
+    },
+    {
+      "id": "name#1",
+      "syntax": "name_literal",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "name#2",
+      "syntax": "name ( name_slice_part | name_attribute_part | association_list | DOT suffix )",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "name#3",
+      "syntax": "external_name",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-absolute",
+        "N02-constant-indexed",
+        "N02-constant-package"
+      ]
+    },
+    {
+      "id": "name_slice_part#1",
+      "syntax": "LPAREN explicit_range RPAREN",
+      "clauses": [
+        "8.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-object-alias",
+        "N01-names"
+      ]
+    },
+    {
+      "id": "name_attribute_part#1",
+      "syntax": "( signature ) ? APOSTROPHE attribute_designator ( LPAREN expression RPAREN ) ?",
+      "clauses": [
+        "8.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "attribute_name#1",
+      "syntax": "name name_attribute_part",
+      "clauses": [
+        "8.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "D06-attribute-range"
+      ]
+    },
+    {
+      "id": "suffix#1",
+      "syntax": "name_literal",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C03-configuration",
+        "D02-context",
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "suffix#2",
+      "syntax": "KW_ALL",
+      "clauses": [
+        "8.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-context",
+        "D02-declaration",
+        "D03-declarative-items"
+      ]
+    },
+    {
+      "id": "explicit_range#1",
+      "syntax": "simple_expression direction simple_expression",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-empty-terminated",
+        "C05-for",
+        "C05-for-inner-end"
+      ]
+    },
+    {
+      "id": "selected_name#1",
+      "syntax": "identifier ( DOT suffix ) *",
+      "clauses": [
+        "8.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-signature",
+        "C04-guard",
+        "C04-header"
+      ]
+    },
+    {
+      "id": "entity_declaration#1",
+      "syntax": "KW_ENTITY identifier KW_IS ( generic_clause ) ? ( port_clause ) ? ( entity_declarative_item ) * ( KW_BEGIN ( entity_statement ) * ) ? KW_END ( KW_ENTITY ) ? ( identifier ) ? SEMI",
+      "clauses": [
+        "3.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "entity_declarative_item#1",
+      "syntax": "signal_declaration",
+      "clauses": [
+        "3.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-guard",
+        "C05-case-declaration",
+        "C05-complete-bodies"
+      ]
+    },
+    {
+      "id": "entity_declarative_item#2",
+      "syntax": "process_declarative_item",
+      "clauses": [
+        "3.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "D05-function-flags",
+        "D05-generic-subprogram"
+      ]
+    },
+    {
+      "id": "entity_declarative_item#3",
+      "syntax": "disconnection_specification",
+      "clauses": [
+        "3.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-disconnect-all",
+        "D14-disconnect-names"
+      ]
+    },
+    {
+      "id": "entity_statement#1",
+      "syntax": "( label COLON ) ? ( concurrent_assertion_statement | concurrent_procedure_call_statement | process_statement )",
+      "clauses": [
+        "3.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D01-entity-statements"
+      ]
+    },
+    {
+      "id": "architecture_body#1",
+      "syntax": "KW_ARCHITECTURE identifier KW_OF name KW_IS ( block_declarative_item ) * KW_BEGIN ( concurrent_statement ) * KW_END ( KW_ARCHITECTURE ) ? ( identifier ) ? SEMI",
+      "clauses": [
+        "3.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "block_declarative_item#1",
+      "syntax": "entity_declarative_item",
+      "clauses": [
+        "3.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "C04-guard",
+        "C05-case-declaration"
+      ]
+    },
+    {
+      "id": "block_declarative_item#2",
+      "syntax": "component_declaration",
+      "clauses": [
+        "3.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-component"
+      ]
+    },
+    {
+      "id": "block_declarative_item#3",
+      "syntax": "configuration_specification",
+      "clauses": [
+        "3.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-configuration-spec"
+      ]
+    },
+    {
+      "id": "configuration_declaration#1",
+      "syntax": "KW_CONFIGURATION identifier KW_OF name KW_IS ( configuration_declarative_item ) * ( verification_unit_binding_indication SEMI ) * block_configuration KW_END ( KW_CONFIGURATION ) ? ( identifier ) ? SEMI",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-declarative-items",
+        "D03-empty-config"
+      ]
+    },
+    {
+      "id": "configuration_declarative_item#1",
+      "syntax": "use_clause",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items"
+      ]
+    },
+    {
+      "id": "configuration_declarative_item#2",
+      "syntax": "attribute_specification",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items"
+      ]
+    },
+    {
+      "id": "configuration_declarative_item#3",
+      "syntax": "group_declaration",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items"
+      ]
+    },
+    {
+      "id": "block_configuration#1",
+      "syntax": "KW_FOR block_specification ( use_clause ) * ( configuration_item ) * KW_END KW_FOR SEMI",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-declarative-items",
+        "D03-empty-config"
+      ]
+    },
+    {
+      "id": "block_specification#1",
+      "syntax": "label ( LPAREN generate_specification RPAREN ) ?",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-declarative-items",
+        "D03-empty-config"
+      ]
+    },
+    {
+      "id": "generate_specification#1",
+      "syntax": "discrete_range",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-generate-label",
+        "D03-generate-range"
+      ]
+    },
+    {
+      "id": "generate_specification#2",
+      "syntax": "expression",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-generate-expression"
+      ]
+    },
+    {
+      "id": "generate_specification#3",
+      "syntax": "label",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "gap",
+      "cases": [],
+      "issue": "M2-COV-generate_specification-3",
+      "reason": "A bare identifier also matches the earlier discrete-subtype alternative; syntax retains the identifier but generate-label versus discrete-type interpretation requires semantic resolution."
+    },
+    {
+      "id": "configuration_item#1",
+      "syntax": "block_configuration",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-generate-expression",
+        "D03-generate-label",
+        "D03-generate-range"
+      ]
+    },
+    {
+      "id": "configuration_item#2",
+      "syntax": "component_configuration",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-entity-binding",
+        "D03-map-only-binding"
+      ]
+    },
+    {
+      "id": "component_configuration#1",
+      "syntax": "KW_FOR component_specification ( binding_indication SEMI ) ? ( verification_unit_binding_indication SEMI ) * ( block_configuration ) ? KW_END KW_FOR SEMI",
+      "clauses": [
+        "3.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-entity-binding",
+        "D03-map-only-binding"
+      ]
+    },
+    {
+      "id": "subprogram_declaration#1",
+      "syntax": "subprogram_specification SEMI",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-function-flags",
+        "D05-generic-subprogram",
+        "D05-mapped-header"
+      ]
+    },
+    {
+      "id": "subprogram_specification#1",
+      "syntax": "procedure_specification",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-mapped-header",
+        "D05-procedure-parameters",
+        "D05-subprogram-bodies"
+      ]
+    },
+    {
+      "id": "subprogram_specification#2",
+      "syntax": "function_specification",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-function-flags",
+        "D05-generic-subprogram",
+        "D05-operator-overloads"
+      ]
+    },
+    {
+      "id": "procedure_specification#1",
+      "syntax": "KW_PROCEDURE designator ( subprogram_header ) ? ( ( KW_PARAMETER ) ? LPAREN formal_parameter_list RPAREN ) ?",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-mapped-header",
+        "D05-procedure-parameters",
+        "D05-subprogram-bodies"
+      ]
+    },
+    {
+      "id": "function_specification#1",
+      "syntax": "( KW_PURE | KW_IMPURE ) ? KW_FUNCTION designator ( subprogram_header ) ? ( ( KW_PARAMETER ) ? LPAREN formal_parameter_list RPAREN ) ? KW_RETURN type_mark",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-function-flags",
+        "D05-generic-subprogram",
+        "D05-operator-overloads"
+      ]
+    },
+    {
+      "id": "subprogram_header#1",
+      "syntax": "KW_GENERIC LPAREN generic_list RPAREN ( generic_map_aspect ) ?",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-generic-subprogram",
+        "D05-mapped-header"
+      ]
+    },
+    {
+      "id": "designator#1",
+      "syntax": "identifier",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-function-flags",
+        "D05-generic-subprogram",
+        "D05-mapped-header"
+      ]
+    },
+    {
+      "id": "designator#2",
+      "syntax": "operator_symbol",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-operator-overloads"
+      ]
+    },
+    {
+      "id": "operator_symbol#1",
+      "syntax": "STRING_LITERAL",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-assert",
+        "D05-operator-overloads",
+        "D09-file-open"
+      ]
+    },
+    {
+      "id": "formal_parameter_list#1",
+      "syntax": "interface_list",
+      "clauses": [
+        "4.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-function-flags",
+        "D05-generic-subprogram",
+        "D05-operator-overloads"
+      ]
+    },
+    {
+      "id": "subprogram_body#1",
+      "syntax": "subprogram_specification KW_IS ( process_declarative_item ) * KW_BEGIN ( sequential_statement ) * KW_END ( subprogram_kind ) ? ( designator ) ? SEMI",
+      "clauses": [
+        "4.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-subprogram-bodies",
+        "D08-protected-body",
+        "S06-function-return"
+      ]
+    },
+    {
+      "id": "subprogram_kind#1",
+      "syntax": "KW_PROCEDURE",
+      "clauses": [
+        "4.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-subprogram-bodies",
+        "D08-protected-declarative-kinds",
+        "D11-procedure-instantiation"
+      ]
+    },
+    {
+      "id": "subprogram_kind#2",
+      "syntax": "KW_FUNCTION",
+      "clauses": [
+        "4.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-subprogram-bodies",
+        "D11-function-instantiation"
+      ]
+    },
+    {
+      "id": "subprogram_instantiation_declaration#1",
+      "syntax": "subprogram_kind designator KW_IS KW_NEW name ( signature ) ? ( generic_map_aspect ) ? SEMI",
+      "clauses": [
+        "4.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-declarative-kinds",
+        "D11-function-instantiation",
+        "D11-procedure-instantiation"
+      ]
+    },
+    {
+      "id": "signature#1",
+      "syntax": "LSQUARE_BR ( type_mark ( COMMA type_mark ) * ) ? ( KW_RETURN type_mark ) ? RSQUARE_BR",
+      "clauses": [
+        "4.5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-signature",
+        "D11-function-instantiation",
+        "D13-alias-signatures"
+      ]
+    },
+    {
+      "id": "package_declaration#1",
+      "syntax": "KW_PACKAGE identifier KW_IS ( generic_clause ( generic_map_aspect SEMI ) ? ) ? ( package_declarative_item ) * KW_END ( KW_PACKAGE ) ? ( identifier ) ? SEMI",
+      "clauses": [
+        "4.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-empty",
+        "D04-nested-package-body",
+        "D04-package"
+      ]
+    },
+    {
+      "id": "package_declarative_item#1",
+      "syntax": "process_or_package_declarative_item",
+      "clauses": [
+        "4.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package",
+        "D11-package-generic"
+      ]
+    },
+    {
+      "id": "package_declarative_item#2",
+      "syntax": "signal_declaration",
+      "clauses": [
+        "4.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package-declaration-kinds"
+      ]
+    },
+    {
+      "id": "package_declarative_item#3",
+      "syntax": "component_declaration",
+      "clauses": [
+        "4.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package-declaration-kinds"
+      ]
+    },
+    {
+      "id": "package_declarative_item#4",
+      "syntax": "disconnection_specification",
+      "clauses": [
+        "4.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package-declaration-kinds"
+      ]
+    },
+    {
+      "id": "package_body#1",
+      "syntax": "KW_PACKAGE KW_BODY identifier KW_IS ( process_declarative_item ) * KW_END ( KW_PACKAGE KW_BODY ) ? ( identifier ) ? SEMI",
+      "clauses": [
+        "4.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-nested-package-body",
+        "D04-package"
+      ]
+    },
+    {
+      "id": "package_instantiation_declaration#1",
+      "syntax": "KW_PACKAGE identifier KW_IS KW_NEW name ( generic_map_aspect ) ? SEMI",
+      "clauses": [
+        "4.9"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-nested-package-body",
+        "D11-package-instantiation"
+      ]
+    },
+    {
+      "id": "scalar_type_definition#1",
+      "syntax": "enumeration_type_definition",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-enumeration"
+      ]
+    },
+    {
+      "id": "scalar_type_definition#2",
+      "syntax": "integer_type_definition",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-ranges"
+      ]
+    },
+    {
+      "id": "scalar_type_definition#3",
+      "syntax": "floating_type_definition",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "gap",
+      "cases": [],
+      "issue": "M2-COV-scalar_type_definition-3",
+      "reason": "Integer and floating type productions share identical range syntax in this grammar. Numeric type semantics depend on bound types; real-bound cases exercise the shared numeric representation, not this unreachable alternative."
+    },
+    {
+      "id": "scalar_type_definition#4",
+      "syntax": "physical_type_definition",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-physical-units",
+        "E06-physical-no-magnitude"
+      ]
+    },
+    {
+      "id": "range_constraint#1",
+      "syntax": "KW_RANGE range",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-attribute-range",
+        "D06-based-unit",
+        "D06-physical-units"
+      ]
+    },
+    {
+      "id": "range#1",
+      "syntax": "attribute_name",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-attribute-range"
+      ]
+    },
+    {
+      "id": "range#2",
+      "syntax": "explicit_range",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-empty-terminated",
+        "C05-for",
+        "C05-for-inner-end"
+      ]
+    },
+    {
+      "id": "direction#1",
+      "syntax": "KW_TO",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-empty-terminated",
+        "C05-for",
+        "C05-for-inner-end"
+      ]
+    },
+    {
+      "id": "direction#2",
+      "syntax": "KW_DOWNTO",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-nested-array-constraints"
+      ]
+    },
+    {
+      "id": "enumeration_type_definition#1",
+      "syntax": "LPAREN enumeration_literal ( COMMA enumeration_literal ) * RPAREN",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-enumeration"
+      ]
+    },
+    {
+      "id": "enumeration_literal#1",
+      "syntax": "identifier",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-enumeration"
+      ]
+    },
+    {
+      "id": "enumeration_literal#2",
+      "syntax": "CHARACTER_LITERAL",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-enumeration"
+      ]
+    },
+    {
+      "id": "integer_type_definition#1",
+      "syntax": "range_constraint",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-ranges"
+      ]
+    },
+    {
+      "id": "physical_type_definition#1",
+      "syntax": "range_constraint KW_UNITS primary_unit_declaration ( secondary_unit_declaration ) * KW_END KW_UNITS ( identifier ) ?",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-physical-units",
+        "E06-physical-no-magnitude"
+      ]
+    },
+    {
+      "id": "primary_unit_declaration#1",
+      "syntax": "identifier SEMI",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-physical-units",
+        "E06-physical-no-magnitude"
+      ]
+    },
+    {
+      "id": "secondary_unit_declaration#1",
+      "syntax": "identifier EQ physical_literal SEMI",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-physical-units",
+        "E06-physical-no-magnitude"
+      ]
+    },
+    {
+      "id": "floating_type_definition#1",
+      "syntax": "range_constraint",
+      "clauses": [
+        "5.2"
+      ],
+      "owner": "parser",
+      "status": "gap",
+      "cases": [],
+      "issue": "M2-COV-floating_type_definition-1",
+      "reason": "Integer and floating type productions share identical range syntax in this grammar. Numeric type semantics depend on bound types; real-bound cases exercise the shared numeric representation, not this unreachable alternative."
+    },
+    {
+      "id": "composite_type_definition#1",
+      "syntax": "array_type_definition",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "composite_type_definition#2",
+      "syntax": "record_type_definition",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-record-constraints"
+      ]
+    },
+    {
+      "id": "array_type_definition#1",
+      "syntax": "unbounded_array_definition",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "array_type_definition#2",
+      "syntax": "constrained_array_definition",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-composites"
+      ]
+    },
+    {
+      "id": "unbounded_array_definition#1",
+      "syntax": "KW_ARRAY LPAREN index_subtype_definition ( COMMA index_subtype_definition ) * RPAREN KW_OF subtype_indication",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "constrained_array_definition#1",
+      "syntax": "KW_ARRAY index_constraint KW_OF subtype_indication",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-composites"
+      ]
+    },
+    {
+      "id": "index_subtype_definition#1",
+      "syntax": "type_mark KW_RANGE BOX",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "array_constraint#1",
+      "syntax": "index_constraint ( array_element_constraint ) ?",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "array_constraint#2",
+      "syntax": "LPAREN KW_OPEN RPAREN ( array_element_constraint ) ?",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-open-element-constraint"
+      ]
+    },
+    {
+      "id": "array_element_constraint#1",
+      "syntax": "element_constraint",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-nested-array-constraints",
+        "D07-open-element-constraint"
+      ]
+    },
+    {
+      "id": "index_constraint#1",
+      "syntax": "LPAREN discrete_range ( COMMA discrete_range ) * RPAREN",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "discrete_range#1",
+      "syntax": "discrete_subtype_indication",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-generate-label",
+        "E06-qualified-record"
+      ]
+    },
+    {
+      "id": "discrete_range#2",
+      "syntax": "range",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-empty-terminated",
+        "C05-for",
+        "C05-for-inner-end"
+      ]
+    },
+    {
+      "id": "discrete_subtype_indication#1",
+      "syntax": "type_mark ( KW_RANGE range ) ?",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-generate-label",
+        "E06-qualified-record"
+      ]
+    },
+    {
+      "id": "record_type_definition#1",
+      "syntax": "KW_RECORD ( element_declaration ) + KW_END KW_RECORD ( identifier ) ?",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-record-constraints"
+      ]
+    },
+    {
+      "id": "element_declaration#1",
+      "syntax": "identifier_list COLON element_subtype_definition SEMI",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-record-constraints"
+      ]
+    },
+    {
+      "id": "identifier_list#1",
+      "syntax": "identifier ( COMMA identifier ) *",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-guard",
+        "C04-header",
+        "C05-case-declaration"
+      ]
+    },
+    {
+      "id": "element_subtype_definition#1",
+      "syntax": "subtype_indication",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-record-constraints"
+      ]
+    },
+    {
+      "id": "record_constraint#1",
+      "syntax": "LPAREN record_element_constraint ( COMMA record_element_constraint ) * RPAREN",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-record-constraints"
+      ]
+    },
+    {
+      "id": "record_element_constraint#1",
+      "syntax": "identifier element_constraint",
+      "clauses": [
+        "5.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-record-constraints"
+      ]
+    },
+    {
+      "id": "access_type_definition#1",
+      "syntax": "KW_ACCESS subtype_indication",
+      "clauses": [
+        "5.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-incomplete-access-file"
+      ]
+    },
+    {
+      "id": "incomplete_type_declaration#1",
+      "syntax": "KW_TYPE identifier SEMI",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-incomplete-access-file"
+      ]
+    },
+    {
+      "id": "file_type_definition#1",
+      "syntax": "KW_FILE KW_OF type_mark",
+      "clauses": [
+        "5.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-incomplete-access-file",
+        "D09-file-open"
+      ]
+    },
+    {
+      "id": "protected_type_definition#1",
+      "syntax": "protected_type_declaration",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-empty-protected",
+        "D08-protected-declarative-kinds",
+        "D08-protected-type"
+      ]
+    },
+    {
+      "id": "protected_type_definition#2",
+      "syntax": "protected_type_body",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-body"
+      ]
+    },
+    {
+      "id": "protected_type_declaration#1",
+      "syntax": "KW_PROTECTED ( protected_type_declarative_item ) * KW_END KW_PROTECTED ( identifier ) ?",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-empty-protected",
+        "D08-protected-declarative-kinds",
+        "D08-protected-type"
+      ]
+    },
+    {
+      "id": "protected_type_declarative_item#1",
+      "syntax": "subprogram_declaration",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-type"
+      ]
+    },
+    {
+      "id": "protected_type_declarative_item#2",
+      "syntax": "subprogram_instantiation_declaration",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-declarative-kinds"
+      ]
+    },
+    {
+      "id": "protected_type_declarative_item#3",
+      "syntax": "attribute_specification",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-declarative-kinds"
+      ]
+    },
+    {
+      "id": "protected_type_declarative_item#4",
+      "syntax": "use_clause",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-declarative-kinds"
+      ]
+    },
+    {
+      "id": "protected_type_body#1",
+      "syntax": "KW_PROTECTED KW_BODY ( process_declarative_item ) * KW_END KW_PROTECTED KW_BODY ( identifier ) ?",
+      "clauses": [
+        "5.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-body"
+      ]
+    },
+    {
+      "id": "type_declaration#1",
+      "syntax": "full_type_declaration",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-enumeration",
+        "D06-physical-units"
+      ]
+    },
+    {
+      "id": "type_declaration#2",
+      "syntax": "incomplete_type_declaration",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-incomplete-access-file"
+      ]
+    },
+    {
+      "id": "full_type_declaration#1",
+      "syntax": "KW_TYPE identifier KW_IS type_definition SEMI",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-enumeration",
+        "D06-physical-units"
+      ]
+    },
+    {
+      "id": "type_definition#1",
+      "syntax": "scalar_type_definition",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-enumeration",
+        "D06-physical-units"
+      ]
+    },
+    {
+      "id": "type_definition#2",
+      "syntax": "composite_type_definition",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "type_definition#3",
+      "syntax": "access_type_definition",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-incomplete-access-file"
+      ]
+    },
+    {
+      "id": "type_definition#4",
+      "syntax": "file_type_definition",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-incomplete-access-file",
+        "D09-file-open"
+      ]
+    },
+    {
+      "id": "type_definition#5",
+      "syntax": "protected_type_definition",
+      "clauses": [
+        "6.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-empty-protected",
+        "D08-protected-body",
+        "D08-protected-declarative-kinds"
+      ]
+    },
+    {
+      "id": "subtype_declaration#1",
+      "syntax": "KW_SUBTYPE identifier KW_IS subtype_indication SEMI",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "D06-attribute-range",
+        "D06-ranges"
+      ]
+    },
+    {
+      "id": "subtype_indication#1",
+      "syntax": "( resolution_indication ) ? type_mark ( constraint ) ?",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "C04-guard",
+        "C04-header"
+      ]
+    },
+    {
+      "id": "resolution_indication#1",
+      "syntax": "name",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-resolution",
+        "D07-record-resolution"
+      ]
+    },
+    {
+      "id": "resolution_indication#2",
+      "syntax": "LPAREN element_resolution RPAREN",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-resolution",
+        "D07-record-resolution"
+      ]
+    },
+    {
+      "id": "element_resolution#1",
+      "syntax": "array_element_resolution",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-resolution"
+      ]
+    },
+    {
+      "id": "element_resolution#2",
+      "syntax": "record_resolution",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-record-resolution"
+      ]
+    },
+    {
+      "id": "array_element_resolution#1",
+      "syntax": "resolution_indication",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-resolution"
+      ]
+    },
+    {
+      "id": "record_resolution#1",
+      "syntax": "record_element_resolution ( COMMA record_element_resolution ) *",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-record-resolution"
+      ]
+    },
+    {
+      "id": "record_element_resolution#1",
+      "syntax": "identifier resolution_indication",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-record-resolution"
+      ]
+    },
+    {
+      "id": "type_mark#1",
+      "syntax": "selected_name",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-signature",
+        "C04-guard",
+        "C04-header"
+      ]
+    },
+    {
+      "id": "type_mark#2",
+      "syntax": "attribute_name",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix"
+      ]
+    },
+    {
+      "id": "constraint#1",
+      "syntax": "range_constraint",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-attribute-range",
+        "D06-ranges",
+        "D12-subtype-actual"
+      ]
+    },
+    {
+      "id": "constraint#2",
+      "syntax": "element_constraint",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "element_constraint#1",
+      "syntax": "array_constraint",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-composites",
+        "D07-multidimensional"
+      ]
+    },
+    {
+      "id": "element_constraint#2",
+      "syntax": "record_constraint",
+      "clauses": [
+        "6.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D07-array-of-record-constraint",
+        "D07-record-constraints"
+      ]
+    },
+    {
+      "id": "constant_declaration#1",
+      "syntax": "KW_CONSTANT identifier_list COLON subtype_indication ( VARASGN expression ) ? SEMI",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package",
+        "D09-objects",
+        "D11-package-generic"
+      ]
+    },
+    {
+      "id": "signal_declaration#1",
+      "syntax": "KW_SIGNAL identifier_list COLON subtype_indication ( signal_kind ) ? ( VARASGN expression ) ? SEMI",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-guard",
+        "C05-case-declaration",
+        "C05-complete-bodies"
+      ]
+    },
+    {
+      "id": "signal_kind#1",
+      "syntax": "KW_REGISTER",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D09-signal-initializers"
+      ]
+    },
+    {
+      "id": "signal_kind#2",
+      "syntax": "KW_BUS",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D09-signal-initializers"
+      ]
+    },
+    {
+      "id": "variable_declaration#1",
+      "syntax": "( KW_SHARED ) ? KW_VARIABLE identifier_list COLON subtype_indication ( VARASGN expression ) ? SEMI",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-subprogram-bodies",
+        "D08-protected-body",
+        "D09-objects"
+      ]
+    },
+    {
+      "id": "file_declaration#1",
+      "syntax": "KW_FILE identifier_list COLON subtype_indication ( file_open_information ) ? SEMI",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D09-file-open",
+        "D09-objects"
+      ]
+    },
+    {
+      "id": "file_open_information#1",
+      "syntax": "( KW_OPEN expression ) ? KW_IS ( KW_IN | KW_OUT ) ? file_logical_name",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D09-file-open"
+      ]
+    },
+    {
+      "id": "file_logical_name#1",
+      "syntax": "expression",
+      "clauses": [
+        "6.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D09-file-open"
+      ]
+    },
+    {
+      "id": "interface_declaration#1",
+      "syntax": "interface_object_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D05-function-flags",
+        "D05-generic-subprogram"
+      ]
+    },
+    {
+      "id": "interface_declaration#2",
+      "syntax": "interface_type_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-generic-subprogram",
+        "D11-generic-kinds",
+        "D11-package-generic"
+      ]
+    },
+    {
+      "id": "interface_declaration#3",
+      "syntax": "interface_subprogram_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-explicit-purity"
+      ]
+    },
+    {
+      "id": "interface_declaration#4",
+      "syntax": "interface_package_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-package-default",
+        "D11-interface-package-map"
+      ]
+    },
+    {
+      "id": "interface_object_declaration#1",
+      "syntax": "interface_constant_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters"
+      ]
+    },
+    {
+      "id": "interface_object_declaration#2",
+      "syntax": "interface_signal_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D05-function-flags",
+        "D05-generic-subprogram"
+      ]
+    },
+    {
+      "id": "interface_object_declaration#3",
+      "syntax": "interface_variable_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters"
+      ]
+    },
+    {
+      "id": "interface_object_declaration#4",
+      "syntax": "interface_file_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters"
+      ]
+    },
+    {
+      "id": "interface_constant_declaration#1",
+      "syntax": "KW_CONSTANT identifier_list COLON ( KW_IN ) ? subtype_indication ( VARASGN expression ) ?",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters"
+      ]
+    },
+    {
+      "id": "interface_signal_declaration#1",
+      "syntax": "( KW_SIGNAL ) ? identifier_list COLON ( signal_mode ) ? subtype_indication ( KW_BUS ) ? ( VARASGN expression ) ?",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D05-function-flags",
+        "D05-generic-subprogram"
+      ]
+    },
+    {
+      "id": "interface_variable_declaration#1",
+      "syntax": "KW_VARIABLE identifier_list COLON ( signal_mode ) ? subtype_indication ( VARASGN expression ) ?",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters"
+      ]
+    },
+    {
+      "id": "interface_file_declaration#1",
+      "syntax": "KW_FILE identifier_list COLON subtype_indication",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters"
+      ]
+    },
+    {
+      "id": "signal_mode#1",
+      "syntax": "KW_IN",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D10-default-mode",
+        "D10-interfaces"
+      ]
+    },
+    {
+      "id": "signal_mode#2",
+      "syntax": "KW_OUT",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters",
+        "D10-interfaces",
+        "D13-component"
+      ]
+    },
+    {
+      "id": "signal_mode#3",
+      "syntax": "KW_INOUT",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-procedure-parameters",
+        "D10-interfaces"
+      ]
+    },
+    {
+      "id": "signal_mode#4",
+      "syntax": "KW_BUFFER",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D10-interfaces"
+      ]
+    },
+    {
+      "id": "signal_mode#5",
+      "syntax": "KW_LINKAGE",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D10-interfaces"
+      ]
+    },
+    {
+      "id": "interface_type_declaration#1",
+      "syntax": "interface_incomplete_type_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-generic-subprogram",
+        "D11-generic-kinds",
+        "D11-package-generic"
+      ]
+    },
+    {
+      "id": "interface_incomplete_type_declaration#1",
+      "syntax": "KW_TYPE identifier",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-generic-subprogram",
+        "D11-generic-kinds",
+        "D11-package-generic"
+      ]
+    },
+    {
+      "id": "interface_subprogram_declaration#1",
+      "syntax": "interface_subprogram_specification ( KW_IS interface_subprogram_default ) ?",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-explicit-purity"
+      ]
+    },
+    {
+      "id": "interface_subprogram_specification#1",
+      "syntax": "interface_procedure_specification",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds"
+      ]
+    },
+    {
+      "id": "interface_subprogram_specification#2",
+      "syntax": "interface_function_specification",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-explicit-purity"
+      ]
+    },
+    {
+      "id": "interface_procedure_specification#1",
+      "syntax": "KW_PROCEDURE designator ( ( KW_PARAMETER ) ? LPAREN formal_parameter_list RPAREN ) ?",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds"
+      ]
+    },
+    {
+      "id": "interface_function_specification#1",
+      "syntax": "( KW_PURE | KW_IMPURE ) ? KW_FUNCTION designator ( ( KW_PARAMETER ) ? LPAREN formal_parameter_list RPAREN ) ? KW_RETURN type_mark",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-explicit-purity"
+      ]
+    },
+    {
+      "id": "interface_subprogram_default#1",
+      "syntax": "name",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-explicit-purity"
+      ]
+    },
+    {
+      "id": "interface_subprogram_default#2",
+      "syntax": "BOX",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds"
+      ]
+    },
+    {
+      "id": "interface_package_declaration#1",
+      "syntax": "KW_PACKAGE identifier KW_IS KW_NEW name interface_package_generic_map_aspect",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds",
+        "D11-interface-package-default",
+        "D11-interface-package-map"
+      ]
+    },
+    {
+      "id": "interface_package_generic_map_aspect#1",
+      "syntax": "generic_map_aspect",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-interface-package-map"
+      ]
+    },
+    {
+      "id": "interface_package_generic_map_aspect#2",
+      "syntax": "KW_GENERIC KW_MAP LPAREN BOX RPAREN",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-generic-kinds"
+      ]
+    },
+    {
+      "id": "interface_package_generic_map_aspect#3",
+      "syntax": "KW_GENERIC KW_MAP LPAREN KW_DEFAULT RPAREN",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-interface-package-default"
+      ]
+    },
+    {
+      "id": "interface_list#1",
+      "syntax": "interface_element ( SEMI interface_element ) *",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D05-function-flags",
+        "D05-generic-subprogram"
+      ]
+    },
+    {
+      "id": "interface_element#1",
+      "syntax": "interface_declaration",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D05-function-flags",
+        "D05-generic-subprogram"
+      ]
+    },
+    {
+      "id": "generic_clause#1",
+      "syntax": "KW_GENERIC LPAREN generic_list RPAREN SEMI",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D10-interfaces",
+        "D11-generic-kinds"
+      ]
+    },
+    {
+      "id": "generic_list#1",
+      "syntax": "interface_list",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D05-generic-subprogram",
+        "D05-mapped-header"
+      ]
+    },
+    {
+      "id": "port_clause#1",
+      "syntax": "KW_PORT LPAREN port_list RPAREN SEMI",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D10-default-mode",
+        "D10-interfaces"
+      ]
+    },
+    {
+      "id": "port_list#1",
+      "syntax": "interface_list",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D10-default-mode",
+        "D10-interfaces"
+      ]
+    },
+    {
+      "id": "association_list#1",
+      "syntax": "LPAREN association_element ( COMMA association_element ) * RPAREN",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "C02-call",
+        "C03-component"
+      ]
+    },
+    {
+      "id": "association_element#1",
+      "syntax": "( formal_part ARROW ) ? actual_part",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "C02-call",
+        "C03-component"
+      ]
+    },
+    {
+      "id": "formal_part#1",
+      "syntax": "name ( LPAREN name RPAREN ) ?",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-entity-binding",
+        "D03-map-only-binding",
+        "D11-function-instantiation"
+      ]
+    },
+    {
+      "id": "actual_part#1",
+      "syntax": "name LPAREN actual_designator RPAREN",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D12-conversion-actual"
+      ]
+    },
+    {
+      "id": "actual_part#2",
+      "syntax": "actual_designator",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "C02-call",
+        "C03-component"
+      ]
+    },
+    {
+      "id": "actual_designator#1",
+      "syntax": "( KW_INERTIAL ) ? expression",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "C02-call",
+        "C03-component"
+      ]
+    },
+    {
+      "id": "actual_designator#2",
+      "syntax": "subtype_indication",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D12-subtype-actual"
+      ]
+    },
+    {
+      "id": "actual_designator#3",
+      "syntax": "KW_OPEN",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D12-associations"
+      ]
+    },
+    {
+      "id": "generic_map_aspect#1",
+      "syntax": "KW_GENERIC KW_MAP association_list",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-header",
+        "D03-entity-binding",
+        "D03-map-only-binding"
+      ]
+    },
+    {
+      "id": "port_map_aspect#1",
+      "syntax": "KW_PORT KW_MAP association_list",
+      "clauses": [
+        "6.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C03-component",
+        "C04-header",
+        "D03-entity-binding"
+      ]
+    },
+    {
+      "id": "alias_declaration#1",
+      "syntax": "KW_ALIAS alias_designator ( COLON subtype_indication ) ? KW_IS name ( signature ) ? SEMI",
+      "clauses": [
+        "6.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-alias-signatures",
+        "D13-object-alias",
+        "D13-signature-return-only"
+      ]
+    },
+    {
+      "id": "alias_designator#1",
+      "syntax": "identifier",
+      "clauses": [
+        "6.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-alias-signatures",
+        "D13-object-alias",
+        "D13-signature-return-only"
+      ]
+    },
+    {
+      "id": "alias_designator#2",
+      "syntax": "CHARACTER_LITERAL",
+      "clauses": [
+        "6.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-alias-signatures"
+      ]
+    },
+    {
+      "id": "alias_designator#3",
+      "syntax": "operator_symbol",
+      "clauses": [
+        "6.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-alias-signatures"
+      ]
+    },
+    {
+      "id": "attribute_declaration#1",
+      "syntax": "KW_ATTRIBUTE identifier COLON type_mark SEMI",
+      "clauses": [
+        "6.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-specs"
+      ]
+    },
+    {
+      "id": "component_declaration#1",
+      "syntax": "KW_COMPONENT identifier ( KW_IS ) ? ( generic_clause ) ? ( port_clause ) ? KW_END KW_COMPONENT ( identifier ) ? SEMI",
+      "clauses": [
+        "6.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package-declaration-kinds",
+        "D13-component"
+      ]
+    },
+    {
+      "id": "group_template_declaration#1",
+      "syntax": "KW_GROUP identifier KW_IS LPAREN entity_class_entry_list RPAREN SEMI",
+      "clauses": [
+        "6.9"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "entity_class_entry_list#1",
+      "syntax": "entity_class_entry ( COMMA entity_class_entry ) *",
+      "clauses": [
+        "6.9"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "entity_class_entry#1",
+      "syntax": "entity_class ( BOX ) ?",
+      "clauses": [
+        "6.9"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "group_declaration#1",
+      "syntax": "KW_GROUP identifier COLON name LPAREN group_constituent_list RPAREN SEMI",
+      "clauses": [
+        "6.10"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "group_constituent_list#1",
+      "syntax": "group_constituent ( COMMA group_constituent ) *",
+      "clauses": [
+        "6.10"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "group_constituent#1",
+      "syntax": "name",
+      "clauses": [
+        "6.10"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "attribute_specification#1",
+      "syntax": "KW_ATTRIBUTE attribute_designator KW_OF entity_specification KW_IS expression SEMI",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D08-protected-declarative-kinds",
+        "D14-attribute-character-tag"
+      ]
+    },
+    {
+      "id": "entity_specification#1",
+      "syntax": "entity_name_list COLON entity_class",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D08-protected-declarative-kinds",
+        "D14-attribute-character-tag"
+      ]
+    },
+    {
+      "id": "entity_class#1",
+      "syntax": "KW_ENTITY",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D14-class-entity"
+      ]
+    },
+    {
+      "id": "entity_class#2",
+      "syntax": "KW_ARCHITECTURE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-architecture"
+      ]
+    },
+    {
+      "id": "entity_class#3",
+      "syntax": "KW_CONFIGURATION",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-configuration"
+      ]
+    },
+    {
+      "id": "entity_class#4",
+      "syntax": "KW_PROCEDURE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D08-protected-declarative-kinds",
+        "D14-class-procedure"
+      ]
+    },
+    {
+      "id": "entity_class#5",
+      "syntax": "KW_FUNCTION",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-operator-tag",
+        "D14-class-function"
+      ]
+    },
+    {
+      "id": "entity_class#6",
+      "syntax": "KW_PACKAGE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-package"
+      ]
+    },
+    {
+      "id": "entity_class#7",
+      "syntax": "KW_TYPE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-type"
+      ]
+    },
+    {
+      "id": "entity_class#8",
+      "syntax": "KW_SUBTYPE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-subtype"
+      ]
+    },
+    {
+      "id": "entity_class#9",
+      "syntax": "KW_CONSTANT",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-constant"
+      ]
+    },
+    {
+      "id": "entity_class#10",
+      "syntax": "KW_SIGNAL",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-groups",
+        "D14-attribute-specs",
+        "D14-class-signal"
+      ]
+    },
+    {
+      "id": "entity_class#11",
+      "syntax": "KW_VARIABLE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-variable"
+      ]
+    },
+    {
+      "id": "entity_class#12",
+      "syntax": "KW_COMPONENT",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-component"
+      ]
+    },
+    {
+      "id": "entity_class#13",
+      "syntax": "KW_LABEL",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-label"
+      ]
+    },
+    {
+      "id": "entity_class#14",
+      "syntax": "KW_LITERAL",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-character-tag",
+        "D14-class-literal"
+      ]
+    },
+    {
+      "id": "entity_class#15",
+      "syntax": "KW_UNITS",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-units"
+      ]
+    },
+    {
+      "id": "entity_class#16",
+      "syntax": "KW_GROUP",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-group"
+      ]
+    },
+    {
+      "id": "entity_class#17",
+      "syntax": "KW_FILE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-class-file"
+      ]
+    },
+    {
+      "id": "entity_class#18",
+      "syntax": "KW_PROPERTY",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "deferred-M3",
+      "cases": [],
+      "issue": "M2-COV-entity_class-18",
+      "reason": "PSL verification-unit binding is part of M3; syntax recognition alone would not establish preservation or PSL support."
+    },
+    {
+      "id": "entity_class#19",
+      "syntax": "KW_SEQUENCE",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "deferred-M3",
+      "cases": [],
+      "issue": "M2-COV-entity_class-19",
+      "reason": "PSL verification-unit binding is part of M3; syntax recognition alone would not establish preservation or PSL support."
+    },
+    {
+      "id": "entity_name_list#1",
+      "syntax": "entity_designator ( COMMA entity_designator ) *",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D08-protected-declarative-kinds",
+        "D14-attribute-character-tag"
+      ]
+    },
+    {
+      "id": "entity_name_list#2",
+      "syntax": "KW_OTHERS",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-specs"
+      ]
+    },
+    {
+      "id": "entity_name_list#3",
+      "syntax": "KW_ALL",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-specs"
+      ]
+    },
+    {
+      "id": "entity_designator#1",
+      "syntax": "entity_tag ( signature ) ?",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D08-protected-declarative-kinds",
+        "D14-attribute-character-tag"
+      ]
+    },
+    {
+      "id": "entity_tag#1",
+      "syntax": "identifier",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-declarative-items",
+        "D08-protected-declarative-kinds",
+        "D14-attribute-specs"
+      ]
+    },
+    {
+      "id": "entity_tag#2",
+      "syntax": "CHARACTER_LITERAL",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-character-tag"
+      ]
+    },
+    {
+      "id": "entity_tag#3",
+      "syntax": "operator_symbol",
+      "clauses": [
+        "7.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-operator-tag"
+      ]
+    },
+    {
+      "id": "configuration_specification#1",
+      "syntax": "simple_configuration_specification",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-configuration-spec"
+      ]
+    },
+    {
+      "id": "configuration_specification#2",
+      "syntax": "compound_configuration_specification",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "deferred-M3",
+      "cases": [],
+      "issue": "M2-COV-configuration_specification-2",
+      "reason": "PSL verification-unit binding is part of M3; syntax recognition alone would not establish preservation or PSL support."
+    },
+    {
+      "id": "simple_configuration_specification#1",
+      "syntax": "KW_FOR component_specification binding_indication SEMI ( KW_END KW_FOR SEMI ) ?",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-configuration-spec"
+      ]
+    },
+    {
+      "id": "compound_configuration_specification#1",
+      "syntax": "KW_FOR component_specification binding_indication SEMI ( verification_unit_binding_indication SEMI ) + KW_END KW_FOR SEMI",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "deferred-M3",
+      "cases": [],
+      "issue": "M2-COV-compound_configuration_specification-1",
+      "reason": "PSL verification-unit binding is part of M3; syntax recognition alone would not establish preservation or PSL support."
+    },
+    {
+      "id": "component_specification#1",
+      "syntax": "instantiation_list COLON name",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-entity-binding",
+        "D03-map-only-binding"
+      ]
+    },
+    {
+      "id": "instantiation_list#1",
+      "syntax": "label ( COMMA label ) *",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-entity-binding",
+        "D03-map-only-binding"
+      ]
+    },
+    {
+      "id": "instantiation_list#2",
+      "syntax": "KW_OTHERS",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-open-binding"
+      ]
+    },
+    {
+      "id": "instantiation_list#3",
+      "syntax": "KW_ALL",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D14-configuration-spec"
+      ]
+    },
+    {
+      "id": "binding_indication#1",
+      "syntax": "( KW_USE entity_aspect ) ? ( generic_map_aspect ) ? ( port_map_aspect ) ?",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-entity-binding",
+        "D03-map-only-binding"
+      ]
+    },
+    {
+      "id": "entity_aspect#1",
+      "syntax": "KW_ENTITY unit_ref ( LPAREN identifier RPAREN ) ?",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-entity-binding",
+        "D14-configuration-spec"
+      ]
+    },
+    {
+      "id": "entity_aspect#2",
+      "syntax": "KW_CONFIGURATION unit_ref",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding"
+      ]
+    },
+    {
+      "id": "entity_aspect#3",
+      "syntax": "KW_OPEN",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-open-binding"
+      ]
+    },
+    {
+      "id": "unit_ref#1",
+      "syntax": "identifier ( DOT identifier ) ?",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-entity-binding",
+        "D14-configuration-spec"
+      ]
+    },
+    {
+      "id": "verification_unit_binding_indication#1",
+      "syntax": "KW_USE KW_VUNIT verification_unit_list",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "deferred-M3",
+      "cases": [],
+      "issue": "M2-COV-verification_unit_binding_indication-1",
+      "reason": "PSL verification-unit binding is part of M3; syntax recognition alone would not establish preservation or PSL support."
+    },
+    {
+      "id": "verification_unit_list#1",
+      "syntax": "name ( COMMA name ) *",
+      "clauses": [
+        "7.3"
+      ],
+      "owner": "parser",
+      "status": "deferred-M3",
+      "cases": [],
+      "issue": "M2-COV-verification_unit_list-1",
+      "reason": "PSL verification-unit binding is part of M3; syntax recognition alone would not establish preservation or PSL support."
+    },
+    {
+      "id": "disconnection_specification#1",
+      "syntax": "KW_DISCONNECT guarded_signal_specification KW_AFTER expression SEMI",
+      "clauses": [
+        "7.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package-declaration-kinds",
+        "D14-disconnect-all",
+        "D14-disconnect-names"
+      ]
+    },
+    {
+      "id": "guarded_signal_specification#1",
+      "syntax": "signal_list COLON type_mark",
+      "clauses": [
+        "7.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package-declaration-kinds",
+        "D14-disconnect-all",
+        "D14-disconnect-names"
+      ]
+    },
+    {
+      "id": "signal_list#1",
+      "syntax": "name ( COMMA name ) *",
+      "clauses": [
+        "7.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-disconnect-names"
+      ]
+    },
+    {
+      "id": "signal_list#2",
+      "syntax": "KW_OTHERS",
+      "clauses": [
+        "7.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-disconnect-all"
+      ]
+    },
+    {
+      "id": "signal_list#3",
+      "syntax": "KW_ALL",
+      "clauses": [
+        "7.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package-declaration-kinds",
+        "D14-disconnect-all"
+      ]
+    },
+    {
+      "id": "attribute_designator#1",
+      "syntax": "identifier",
+      "clauses": [
+        "8.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "attribute_designator#2",
+      "syntax": "KW_RANGE",
+      "clauses": [
+        "8.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-range",
+        "D06-attribute-range"
+      ]
+    },
+    {
+      "id": "attribute_designator#3",
+      "syntax": "KW_SUBTYPE",
+      "clauses": [
+        "8.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype",
+        "B01-subtype-prefix"
+      ]
+    },
+    {
+      "id": "external_name#1",
+      "syntax": "SHIFT_LEFT ( KW_VARIABLE | KW_CONSTANT | KW_SIGNAL ) external_pathname COLON subtype_indication SHIFT_RIGHT",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-absolute",
+        "N02-constant-indexed",
+        "N02-constant-package"
+      ]
+    },
+    {
+      "id": "external_pathname#1",
+      "syntax": "package_pathname",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-package",
+        "N02-signal-package",
+        "N02-variable-package"
+      ]
+    },
+    {
+      "id": "external_pathname#2",
+      "syntax": "absolute_pathname",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-absolute",
+        "N02-constant-indexed",
+        "N02-signal-absolute"
+      ]
+    },
+    {
+      "id": "external_pathname#3",
+      "syntax": "relative_pathname",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-relative",
+        "N02-constant-upward",
+        "N02-signal-relative"
+      ]
+    },
+    {
+      "id": "package_pathname#1",
+      "syntax": "AT identifier DOT identifier DOT identifier ( DOT identifier ) *",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-package",
+        "N02-signal-package",
+        "N02-variable-package"
+      ]
+    },
+    {
+      "id": "absolute_pathname#1",
+      "syntax": "DOT partial_pathname",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-absolute",
+        "N02-constant-indexed",
+        "N02-signal-absolute"
+      ]
+    },
+    {
+      "id": "relative_pathname#1",
+      "syntax": "( UP DOT ) * partial_pathname",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-relative",
+        "N02-constant-upward",
+        "N02-signal-relative"
+      ]
+    },
+    {
+      "id": "partial_pathname#1",
+      "syntax": "( pathname_element DOT ) * identifier",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-absolute",
+        "N02-constant-indexed",
+        "N02-constant-relative"
+      ]
+    },
+    {
+      "id": "pathname_element#1",
+      "syntax": "label ( LPAREN expression RPAREN ) ?",
+      "clauses": [
+        "8.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "N02-constant-absolute",
+        "N02-constant-indexed",
+        "N02-constant-upward"
+      ]
+    },
+    {
+      "id": "expression#1",
+      "syntax": "COND_OP primary",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-condition"
+      ]
+    },
+    {
+      "id": "expression#2",
+      "syntax": "logical_operator primary",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-and",
+        "E03-nand",
+        "E03-nor"
+      ]
+    },
+    {
+      "id": "expression#3",
+      "syntax": "relation ( ( KW_AND relation ) + | ( KW_OR relation ) + | ( KW_XOR relation ) + | ( KW_XNOR relation ) + | KW_NAND relation | KW_NOR relation ) ?",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "relation#1",
+      "syntax": "shift_expression ( relational_operator shift_expression ) ?",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "shift_expression#1",
+      "syntax": "simple_expression ( shift_operator simple_expression ) ?",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "simple_expression#1",
+      "syntax": "sign ? term ( adding_operator term ) *",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "term#1",
+      "syntax": "factor ( multiplying_operator factor ) *",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "factor#1",
+      "syntax": "primary ( DOUBLESTAR primary ) ?",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "factor#2",
+      "syntax": "( KW_ABS | KW_NOT ) primary",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-abs",
+        "E03-not"
+      ]
+    },
+    {
+      "id": "primary#1",
+      "syntax": "numeric_literal",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "primary#2",
+      "syntax": "BIT_STRING_LITERAL",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "L07-decimal",
+        "L07-empty",
+        "L07-hex"
+      ]
+    },
+    {
+      "id": "primary#3",
+      "syntax": "KW_NULL",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-null"
+      ]
+    },
+    {
+      "id": "primary#4",
+      "syntax": "allocator",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E06-allocator-qualified",
+        "E06-allocator-subtype"
+      ]
+    },
+    {
+      "id": "primary#5",
+      "syntax": "aggregate",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-parentheses",
+        "E01-power-left",
+        "E01-power-right"
+      ]
+    },
+    {
+      "id": "primary#6",
+      "syntax": "qualified_expression",
+      "clauses": [
+        "9.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E06-qualified-record",
+        "N03-character-qualification",
+        "N03-qualified"
+      ]
+    },
+    {
+      "id": "logical_operator#1",
+      "syntax": "KW_AND",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-and",
+        "E03-reduction-nested-parentheses",
+        "E03-reduction-parenthesized"
+      ]
+    },
+    {
+      "id": "logical_operator#2",
+      "syntax": "KW_OR",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-or"
+      ]
+    },
+    {
+      "id": "logical_operator#3",
+      "syntax": "KW_NAND",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-nand"
+      ]
+    },
+    {
+      "id": "logical_operator#4",
+      "syntax": "KW_NOR",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-nor"
+      ]
+    },
+    {
+      "id": "logical_operator#5",
+      "syntax": "KW_XOR",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-xor"
+      ]
+    },
+    {
+      "id": "logical_operator#6",
+      "syntax": "KW_XNOR",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E03-xnor"
+      ]
+    },
+    {
+      "id": "relational_operator#1",
+      "syntax": "EQ",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-relation",
+        "E07-generate-expression"
+      ]
+    },
+    {
+      "id": "relational_operator#2",
+      "syntax": "NE",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-not-equal"
+      ]
+    },
+    {
+      "id": "relational_operator#3",
+      "syntax": "LT",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-less"
+      ]
+    },
+    {
+      "id": "relational_operator#4",
+      "syntax": "CONASGN",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "L04-delimiters"
+      ]
+    },
+    {
+      "id": "relational_operator#5",
+      "syntax": "GT",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-greater"
+      ]
+    },
+    {
+      "id": "relational_operator#6",
+      "syntax": "GE",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-greater-equal"
+      ]
+    },
+    {
+      "id": "relational_operator#7",
+      "syntax": "EQ_MATCH",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E04-match-0"
+      ]
+    },
+    {
+      "id": "relational_operator#8",
+      "syntax": "NE_MATCH",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E04-match-1",
+        "L04-delimiters"
+      ]
+    },
+    {
+      "id": "relational_operator#9",
+      "syntax": "LT_MATCH",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E04-match-2"
+      ]
+    },
+    {
+      "id": "relational_operator#10",
+      "syntax": "LE_MATCH",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E04-match-3"
+      ]
+    },
+    {
+      "id": "relational_operator#11",
+      "syntax": "GT_MATCH",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E04-match-4"
+      ]
+    },
+    {
+      "id": "relational_operator#12",
+      "syntax": "GE_MATCH",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E04-match-5"
+      ]
+    },
+    {
+      "id": "shift_operator#1",
+      "syntax": "KW_SLL",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-shift"
+      ]
+    },
+    {
+      "id": "shift_operator#2",
+      "syntax": "KW_SRL",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-shift-right"
+      ]
+    },
+    {
+      "id": "shift_operator#3",
+      "syntax": "KW_SLA",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-arith-left"
+      ]
+    },
+    {
+      "id": "shift_operator#4",
+      "syntax": "KW_SRA",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-arith-right"
+      ]
+    },
+    {
+      "id": "shift_operator#5",
+      "syntax": "KW_ROL",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-rotate-left"
+      ]
+    },
+    {
+      "id": "shift_operator#6",
+      "syntax": "KW_ROR",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-rotate-right"
+      ]
+    },
+    {
+      "id": "adding_operator#1",
+      "syntax": "PLUS",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-add-multiply",
+        "E01-parentheses",
+        "E01-relation"
+      ]
+    },
+    {
+      "id": "adding_operator#2",
+      "syntax": "MINUS",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-left-subtract"
+      ]
+    },
+    {
+      "id": "adding_operator#3",
+      "syntax": "AMPERSAND",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-concat"
+      ]
+    },
+    {
+      "id": "sign#1",
+      "syntax": "PLUS",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-m2-positive-sign"
+      ]
+    },
+    {
+      "id": "sign#2",
+      "syntax": "MINUS",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-ranges",
+        "E01-signed-primary",
+        "E01-signed-term"
+      ]
+    },
+    {
+      "id": "multiplying_operator#1",
+      "syntax": "MUL",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-add-multiply",
+        "E01-parentheses",
+        "E01-relation"
+      ]
+    },
+    {
+      "id": "multiplying_operator#2",
+      "syntax": "DIV",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-divide"
+      ]
+    },
+    {
+      "id": "multiplying_operator#3",
+      "syntax": "KW_MOD",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-divide"
+      ]
+    },
+    {
+      "id": "multiplying_operator#4",
+      "syntax": "KW_REM",
+      "clauses": [
+        "9.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-divide"
+      ]
+    },
+    {
+      "id": "numeric_literal#1",
+      "syntax": "DECIMAL_LITERAL ( name ) ?",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-delay",
+        "B01-image",
+        "B01-length"
+      ]
+    },
+    {
+      "id": "numeric_literal#2",
+      "syntax": "BASED_LITERAL ( name ) ?",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "L05-based",
+        "L05-based-real"
+      ]
+    },
+    {
+      "id": "numeric_literal#3",
+      "syntax": "name",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "physical_literal#1",
+      "syntax": "( DECIMAL_LITERAL | BASED_LITERAL ) ? name",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-physical-units",
+        "E06-physical-no-magnitude"
+      ]
+    },
+    {
+      "id": "aggregate#1",
+      "syntax": "LPAREN element_association ( COMMA element_association ) * RPAREN",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-parentheses",
+        "E01-power-left",
+        "E01-power-right"
+      ]
+    },
+    {
+      "id": "element_association#1",
+      "syntax": "( choices ARROW ) ? expression",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E01-parentheses",
+        "E01-power-left",
+        "E01-power-right"
+      ]
+    },
+    {
+      "id": "choices#1",
+      "syntax": "choice ( BAR choice ) *",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-matching",
+        "C02-selected",
+        "C05-case"
+      ]
+    },
+    {
+      "id": "choice#1",
+      "syntax": "discrete_range",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E05-range-choice",
+        "E06-qualified-record"
+      ]
+    },
+    {
+      "id": "choice#2",
+      "syntax": "simple_expression",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-matching",
+        "C02-selected",
+        "C05-case"
+      ]
+    },
+    {
+      "id": "choice#3",
+      "syntax": "KW_OTHERS",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-matching",
+        "C02-selected",
+        "C05-case"
+      ]
+    },
+    {
+      "id": "qualified_expression#1",
+      "syntax": "type_mark APOSTROPHE aggregate",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E06-allocator-qualified",
+        "E06-qualified-record",
+        "N03-character-qualification"
+      ]
+    },
+    {
+      "id": "allocator#1",
+      "syntax": "KW_NEW ( subtype_indication | qualified_expression )",
+      "clauses": [
+        "9.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "E06-allocator-qualified",
+        "E06-allocator-subtype"
+      ]
+    },
+    {
+      "id": "sequence_of_statements#1",
+      "syntax": "( sequential_statement ) *",
+      "clauses": [
+        "10.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-case",
+        "S05-for",
+        "S05-if"
+      ]
+    },
+    {
+      "id": "sequential_statement#1",
+      "syntax": "( label COLON ) ? ( wait_statement | assertion_statement | report_statement | signal_assignment_statement | variable_assignment_statement | procedure_call_statement | if_statement | case_statement | loop_statement | next_statement | exit_statement | return_statement | null_statement )",
+      "clauses": [
+        "10.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "wait_statement#1",
+      "syntax": "KW_WAIT ( sensitivity_clause ) ? ( condition_clause ) ? ( timeout_clause ) ? SEMI",
+      "clauses": [
+        "10.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D01-entity-statements",
+        "S01-legacy-wait",
+        "S01-wait-0"
+      ]
+    },
+    {
+      "id": "sensitivity_clause#1",
+      "syntax": "KW_ON sensitivity_list",
+      "clauses": [
+        "10.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S01-wait-1",
+        "S01-wait-3",
+        "S01-wait-5"
+      ]
+    },
+    {
+      "id": "sensitivity_list#1",
+      "syntax": "name ( COMMA name ) *",
+      "clauses": [
+        "10.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C01-list",
+        "S01-wait-1",
+        "S01-wait-3"
+      ]
+    },
+    {
+      "id": "condition_clause#1",
+      "syntax": "KW_UNTIL condition",
+      "clauses": [
+        "10.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S01-wait-2",
+        "S01-wait-3",
+        "S01-wait-6"
+      ]
+    },
+    {
+      "id": "condition#1",
+      "syntax": "expression",
+      "clauses": [
+        "10.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-assert",
+        "C02-conditional",
+        "C02-postponed"
+      ]
+    },
+    {
+      "id": "timeout_clause#1",
+      "syntax": "KW_FOR expression",
+      "clauses": [
+        "10.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S01-legacy-wait",
+        "S01-wait-4",
+        "S01-wait-5"
+      ]
+    },
+    {
+      "id": "assertion_statement#1",
+      "syntax": "assertion SEMI",
+      "clauses": [
+        "10.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-assert",
+        "C02-postponed",
+        "D01-entity-statements"
+      ]
+    },
+    {
+      "id": "assertion#1",
+      "syntax": "KW_ASSERT condition ( KW_REPORT expression ) ? ( KW_SEVERITY expression ) ?",
+      "clauses": [
+        "10.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-assert",
+        "C02-postponed",
+        "D01-entity-statements"
+      ]
+    },
+    {
+      "id": "report_statement#1",
+      "syntax": "KW_REPORT expression ( KW_SEVERITY expression ) ? SEMI",
+      "clauses": [
+        "10.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S01-report"
+      ]
+    },
+    {
+      "id": "signal_assignment_statement#1",
+      "syntax": "simple_signal_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-delayed",
+        "S02-null",
+        "S02-reject"
+      ]
+    },
+    {
+      "id": "signal_assignment_statement#2",
+      "syntax": "conditional_signal_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-conditional",
+        "S03-conditional"
+      ]
+    },
+    {
+      "id": "signal_assignment_statement#3",
+      "syntax": "selected_signal_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-selected",
+        "S03-selected"
+      ]
+    },
+    {
+      "id": "simple_signal_assignment#1",
+      "syntax": "simple_waveform_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-delayed",
+        "S02-null",
+        "S02-reject"
+      ]
+    },
+    {
+      "id": "simple_signal_assignment#2",
+      "syntax": "simple_force_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-force",
+        "S03-force-in",
+        "S03-force-out"
+      ]
+    },
+    {
+      "id": "simple_signal_assignment#3",
+      "syntax": "simple_release_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-release",
+        "S03-release-in",
+        "S03-release-out"
+      ]
+    },
+    {
+      "id": "simple_waveform_assignment#1",
+      "syntax": "target CONASGN ( delay_mechanism ) ? waveform SEMI",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-delayed",
+        "S02-null",
+        "S02-reject"
+      ]
+    },
+    {
+      "id": "simple_force_assignment#1",
+      "syntax": "target CONASGN KW_FORCE ( force_mode ) ? expression SEMI",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-force",
+        "S03-force-in",
+        "S03-force-out"
+      ]
+    },
+    {
+      "id": "simple_release_assignment#1",
+      "syntax": "target CONASGN KW_RELEASE ( force_mode ) ? SEMI",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-release",
+        "S03-release-in",
+        "S03-release-out"
+      ]
+    },
+    {
+      "id": "force_mode#1",
+      "syntax": "KW_IN",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-force-in",
+        "S03-release-in"
+      ]
+    },
+    {
+      "id": "force_mode#2",
+      "syntax": "KW_OUT",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-force-out",
+        "S03-release-out"
+      ]
+    },
+    {
+      "id": "delay_mechanism#1",
+      "syntax": "KW_TRANSPORT",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-transport"
+      ]
+    },
+    {
+      "id": "delay_mechanism#2",
+      "syntax": "( KW_REJECT expression ) ? KW_INERTIAL",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-reject"
+      ]
+    },
+    {
+      "id": "target#1",
+      "syntax": "name",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "target#2",
+      "syntax": "aggregate",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S04-aggregate"
+      ]
+    },
+    {
+      "id": "waveform#1",
+      "syntax": "waveform_element ( COMMA waveform_element ) *",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-conditional",
+        "C02-guarded",
+        "C02-matching"
+      ]
+    },
+    {
+      "id": "waveform#2",
+      "syntax": "KW_UNAFFECTED",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-unaffected"
+      ]
+    },
+    {
+      "id": "waveform_element#1",
+      "syntax": "expression ( KW_AFTER expression ) ?",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-conditional",
+        "C02-guarded",
+        "C02-matching"
+      ]
+    },
+    {
+      "id": "waveform_element#2",
+      "syntax": "KW_NULL ( KW_AFTER expression ) ?",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "gap",
+      "cases": [],
+      "issue": "M2-COV-waveform_element-2",
+      "reason": "The earlier expression alternative also accepts the null primary. Null waveforms (including delayed null) are tested through that path and preserved as literal nodes; this redundant path is not observed."
+    },
+    {
+      "id": "conditional_signal_assignment#1",
+      "syntax": "conditional_waveform_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-conditional"
+      ]
+    },
+    {
+      "id": "conditional_signal_assignment#2",
+      "syntax": "conditional_force_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-conditional"
+      ]
+    },
+    {
+      "id": "conditional_waveform_assignment#1",
+      "syntax": "target CONASGN ( delay_mechanism ) ? conditional_waveforms SEMI",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-conditional"
+      ]
+    },
+    {
+      "id": "conditional_waveforms#1",
+      "syntax": "waveform KW_WHEN condition ( KW_ELSE waveform KW_WHEN condition ) * ( KW_ELSE waveform | {predicate}? )",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-conditional",
+        "S02-conditional"
+      ]
+    },
+    {
+      "id": "conditional_force_assignment#1",
+      "syntax": "target CONASGN KW_FORCE ( force_mode ) ? conditional_expressions SEMI",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-conditional"
+      ]
+    },
+    {
+      "id": "conditional_expressions#1",
+      "syntax": "expression KW_WHEN condition ( KW_ELSE expression KW_WHEN condition ) * ( KW_ELSE expression | {predicate}? )",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-conditional",
+        "S04-conditional"
+      ]
+    },
+    {
+      "id": "selected_signal_assignment#1",
+      "syntax": "selected_waveform_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-selected"
+      ]
+    },
+    {
+      "id": "selected_signal_assignment#2",
+      "syntax": "selected_force_assignment",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-selected"
+      ]
+    },
+    {
+      "id": "selected_waveform_assignment#1",
+      "syntax": "KW_WITH expression KW_SELECT ( QUESTIONMARK ) ? target CONASGN ( delay_mechanism ) ? selected_waveforms SEMI",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S02-selected"
+      ]
+    },
+    {
+      "id": "selected_waveforms#1",
+      "syntax": "waveform KW_WHEN choices ( COMMA waveform KW_WHEN choices ) *",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-matching",
+        "C02-selected",
+        "S02-selected"
+      ]
+    },
+    {
+      "id": "selected_force_assignment#1",
+      "syntax": "KW_WITH expression KW_SELECT ( QUESTIONMARK ) ? target CONASGN KW_FORCE ( force_mode ) ? selected_expressions SEMI",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-selected"
+      ]
+    },
+    {
+      "id": "selected_expressions#1",
+      "syntax": "expression KW_WHEN choices ( COMMA expression KW_WHEN choices ) *",
+      "clauses": [
+        "10.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S03-selected",
+        "S04-matching",
+        "S04-selected"
+      ]
+    },
+    {
+      "id": "variable_assignment_statement#1",
+      "syntax": "simple_variable_assignment",
+      "clauses": [
+        "10.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "variable_assignment_statement#2",
+      "syntax": "conditional_variable_assignment",
+      "clauses": [
+        "10.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S04-conditional"
+      ]
+    },
+    {
+      "id": "variable_assignment_statement#3",
+      "syntax": "selected_variable_assignment",
+      "clauses": [
+        "10.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S04-matching",
+        "S04-selected"
+      ]
+    },
+    {
+      "id": "simple_variable_assignment#1",
+      "syntax": "target VARASGN expression SEMI",
+      "clauses": [
+        "10.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "conditional_variable_assignment#1",
+      "syntax": "target VARASGN conditional_expressions SEMI",
+      "clauses": [
+        "10.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S04-conditional"
+      ]
+    },
+    {
+      "id": "selected_variable_assignment#1",
+      "syntax": "KW_WITH expression KW_SELECT ( QUESTIONMARK ) ? target VARASGN selected_expressions SEMI",
+      "clauses": [
+        "10.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S04-matching",
+        "S04-selected"
+      ]
+    },
+    {
+      "id": "procedure_call_statement#1",
+      "syntax": "procedure_call SEMI",
+      "clauses": [
+        "10.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-call",
+        "D01-entity-statements",
+        "S06-control"
+      ]
+    },
+    {
+      "id": "procedure_call#1",
+      "syntax": "name",
+      "clauses": [
+        "10.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-call",
+        "D01-entity-statements",
+        "S06-control"
+      ]
+    },
+    {
+      "id": "if_statement#1",
+      "syntax": "KW_IF condition KW_THEN sequence_of_statements ( KW_ELSIF condition KW_THEN sequence_of_statements ) * ( KW_ELSE sequence_of_statements | | {predicate}? ) KW_END KW_IF ( label ) ? SEMI",
+      "clauses": [
+        "10.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-if"
+      ]
+    },
+    {
+      "id": "case_statement#1",
+      "syntax": "( KW_CASE expression KW_IS case_statement_alternative + KW_END KW_CASE | KW_CASE QUESTIONMARK expression KW_IS case_statement_alternative + KW_END KW_CASE QUESTIONMARK ) label ? SEMI",
+      "clauses": [
+        "10.9"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-case",
+        "S05-matching-case"
+      ]
+    },
+    {
+      "id": "case_statement_alternative#1",
+      "syntax": "KW_WHEN choices ARROW sequence_of_statements",
+      "clauses": [
+        "10.9"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-case",
+        "S05-matching-case"
+      ]
+    },
+    {
+      "id": "loop_statement#1",
+      "syntax": "( iteration_scheme ) ? KW_LOOP sequence_of_statements KW_END KW_LOOP ( label ) ? SEMI",
+      "clauses": [
+        "10.10"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-for",
+        "S05-infinite",
+        "S05-while"
+      ]
+    },
+    {
+      "id": "iteration_scheme#1",
+      "syntax": "KW_WHILE condition",
+      "clauses": [
+        "10.10"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-while"
+      ]
+    },
+    {
+      "id": "iteration_scheme#2",
+      "syntax": "KW_FOR parameter_specification",
+      "clauses": [
+        "10.10"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-for"
+      ]
+    },
+    {
+      "id": "parameter_specification#1",
+      "syntax": "identifier KW_IN discrete_range",
+      "clauses": [
+        "10.10"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-empty-terminated",
+        "C05-for",
+        "C05-for-inner-end"
+      ]
+    },
+    {
+      "id": "next_statement#1",
+      "syntax": "KW_NEXT ( label ) ? ( KW_WHEN condition ) ? SEMI",
+      "clauses": [
+        "10.11"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S06-control",
+        "S06-next-exit"
+      ]
+    },
+    {
+      "id": "exit_statement#1",
+      "syntax": "KW_EXIT ( label ) ? ( KW_WHEN condition ) ? SEMI",
+      "clauses": [
+        "10.12"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "S05-infinite",
+        "S06-control",
+        "S06-next-exit"
+      ]
+    },
+    {
+      "id": "return_statement#1",
+      "syntax": "KW_RETURN ( expression ) ? SEMI",
+      "clauses": [
+        "10.13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-subprogram-bodies",
+        "S06-function-return",
+        "S06-procedure-return"
+      ]
+    },
+    {
+      "id": "null_statement#1",
+      "syntax": "KW_NULL SEMI",
+      "clauses": [
+        "10.14"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C01-all",
+        "C01-bare",
+        "C01-list"
+      ]
+    },
+    {
+      "id": "concurrent_statement_with_optional_label#1",
+      "syntax": "process_statement",
+      "clauses": [
+        "11.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "concurrent_statement_with_optional_label#2",
+      "syntax": "concurrent_procedure_call_statement",
+      "clauses": [
+        "11.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-call"
+      ]
+    },
+    {
+      "id": "concurrent_statement_with_optional_label#3",
+      "syntax": "concurrent_assertion_statement",
+      "clauses": [
+        "11.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-assert",
+        "C02-postponed"
+      ]
+    },
+    {
+      "id": "concurrent_statement_with_optional_label#4",
+      "syntax": "concurrent_signal_assignment_statement",
+      "clauses": [
+        "11.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-conditional",
+        "C02-guarded",
+        "C02-matching"
+      ]
+    },
+    {
+      "id": "concurrent_statement#1",
+      "syntax": "label COLON ( block_statement | component_instantiation_statement | generate_statement | concurrent_statement_with_optional_label )",
+      "clauses": [
+        "11.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C03-component",
+        "C03-configuration",
+        "C03-implicit-component"
+      ]
+    },
+    {
+      "id": "concurrent_statement#2",
+      "syntax": "concurrent_statement_with_optional_label",
+      "clauses": [
+        "11.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "block_statement#1",
+      "syntax": "KW_BLOCK ( LPAREN condition RPAREN ) ? ( KW_IS ) ? block_header ( block_declarative_item ) * KW_BEGIN ( concurrent_statement ) * KW_END KW_BLOCK ( label ) ? SEMI",
+      "clauses": [
+        "11.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-guard",
+        "C04-header",
+        "C04-nested"
+      ]
+    },
+    {
+      "id": "block_header#1",
+      "syntax": "( generic_clause ( generic_map_aspect SEMI ) ? ) ? ( port_clause ( port_map_aspect SEMI ) ? ) ?",
+      "clauses": [
+        "11.2"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C04-guard",
+        "C04-header",
+        "C04-nested"
+      ]
+    },
+    {
+      "id": "process_statement#1",
+      "syntax": "( KW_POSTPONED ) ? KW_PROCESS ( LPAREN process_sensitivity_list RPAREN ) ? ( KW_IS ) ? ( process_declarative_item ) * KW_BEGIN ( sequential_statement ) * KW_END ( KW_POSTPONED ) ? KW_PROCESS ( label ) ? SEMI",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "process_sensitivity_list#1",
+      "syntax": "KW_ALL",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C01-all"
+      ]
+    },
+    {
+      "id": "process_sensitivity_list#2",
+      "syntax": "sensitivity_list",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C01-list"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#1",
+      "syntax": "subprogram_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-function-flags",
+        "D05-generic-subprogram",
+        "D05-mapped-header"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#2",
+      "syntax": "subprogram_instantiation_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-function-instantiation",
+        "D11-procedure-instantiation"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#3",
+      "syntax": "package_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-nested-package-body"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#4",
+      "syntax": "package_instantiation_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-nested-package-body"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#5",
+      "syntax": "type_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D06-based-unit",
+        "D06-enumeration",
+        "D06-physical-units"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#6",
+      "syntax": "subtype_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "D06-attribute-range",
+        "D06-ranges"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#7",
+      "syntax": "constant_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-package",
+        "D09-objects",
+        "D11-package-generic"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#8",
+      "syntax": "variable_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-subprogram-bodies",
+        "D08-protected-body",
+        "D09-objects"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#9",
+      "syntax": "file_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D09-file-open",
+        "D09-objects"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#10",
+      "syntax": "alias_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-alias-signatures",
+        "D13-object-alias",
+        "D13-signature-return-only"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#11",
+      "syntax": "attribute_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-specs"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#12",
+      "syntax": "attribute_specification",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D14-attribute-character-tag",
+        "D14-attribute-operator-tag",
+        "D14-attribute-specs"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#13",
+      "syntax": "use_clause",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-nested-package-body"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#14",
+      "syntax": "group_template_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "process_or_package_declarative_item#15",
+      "syntax": "group_declaration",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D13-groups"
+      ]
+    },
+    {
+      "id": "process_declarative_item#1",
+      "syntax": "process_or_package_declarative_item",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-subtype-prefix",
+        "D04-nested-package-body",
+        "D05-function-flags"
+      ]
+    },
+    {
+      "id": "process_declarative_item#2",
+      "syntax": "subprogram_body",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D05-subprogram-bodies",
+        "D08-protected-body",
+        "S06-function-return"
+      ]
+    },
+    {
+      "id": "process_declarative_item#3",
+      "syntax": "package_body",
+      "clauses": [
+        "11.3"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-nested-package-body"
+      ]
+    },
+    {
+      "id": "concurrent_procedure_call_statement#1",
+      "syntax": "( KW_POSTPONED ) ? procedure_call_statement",
+      "clauses": [
+        "11.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-call",
+        "D01-entity-statements"
+      ]
+    },
+    {
+      "id": "concurrent_assertion_statement#1",
+      "syntax": "( KW_POSTPONED ) ? assertion_statement",
+      "clauses": [
+        "11.5"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-assert",
+        "C02-postponed",
+        "D01-entity-statements"
+      ]
+    },
+    {
+      "id": "concurrent_signal_assignment_statement#1",
+      "syntax": "( KW_POSTPONED ) ? ( concurrent_signal_assignment_any | concurrent_selected_signal_assignment )",
+      "clauses": [
+        "11.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-conditional",
+        "C02-guarded",
+        "C02-matching"
+      ]
+    },
+    {
+      "id": "concurrent_signal_assignment_any#1",
+      "syntax": "target CONASGN ( KW_GUARDED ) ? ( delay_mechanism ) ? ( waveform | conditional_waveforms ) SEMI",
+      "clauses": [
+        "11.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-conditional",
+        "C02-guarded",
+        "C02-postponed-assignment"
+      ]
+    },
+    {
+      "id": "concurrent_selected_signal_assignment#1",
+      "syntax": "KW_WITH expression KW_SELECT ( QUESTIONMARK ) ? target CONASGN ( KW_GUARDED ) ? ( delay_mechanism ) ? selected_waveforms SEMI",
+      "clauses": [
+        "11.6"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C02-matching",
+        "C02-selected"
+      ]
+    },
+    {
+      "id": "component_instantiation_statement#1",
+      "syntax": "instantiated_unit ( generic_map_aspect ) ? ( port_map_aspect ) ? SEMI",
+      "clauses": [
+        "11.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C03-component",
+        "C03-configuration",
+        "C03-implicit-component"
+      ]
+    },
+    {
+      "id": "instantiated_unit#1",
+      "syntax": "( KW_COMPONENT ) ? name",
+      "clauses": [
+        "11.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C03-component",
+        "C03-implicit-component"
+      ]
+    },
+    {
+      "id": "instantiated_unit#2",
+      "syntax": "KW_ENTITY selected_name ( LPAREN identifier RPAREN ) ?",
+      "clauses": [
+        "11.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D12-associations",
+        "D12-conversion-actual",
+        "D12-subtype-actual"
+      ]
+    },
+    {
+      "id": "instantiated_unit#3",
+      "syntax": "KW_CONFIGURATION name",
+      "clauses": [
+        "11.7"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C03-configuration"
+      ]
+    },
+    {
+      "id": "generate_statement#1",
+      "syntax": "for_generate_statement",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-empty-terminated",
+        "C05-for",
+        "C05-for-inner-end"
+      ]
+    },
+    {
+      "id": "generate_statement#2",
+      "syntax": "if_generate_statement",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-branches",
+        "C05-complete-bodies",
+        "C05-declaration"
+      ]
+    },
+    {
+      "id": "generate_statement#3",
+      "syntax": "case_generate_statement",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-case",
+        "C05-case-declaration"
+      ]
+    },
+    {
+      "id": "for_generate_statement#1",
+      "syntax": "KW_FOR parameter_specification KW_GENERATE generate_statement_body KW_END KW_GENERATE ( label ) ? SEMI",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-empty-terminated",
+        "C05-for",
+        "C05-for-inner-end"
+      ]
+    },
+    {
+      "id": "if_generate_statement#1",
+      "syntax": "KW_IF ( label COLON ) ? condition KW_GENERATE generate_statement_body ( KW_ELSIF ( label COLON ) ? condition KW_GENERATE generate_statement_body ) * ( KW_ELSE ( label COLON ) ? KW_GENERATE generate_statement_body | {predicate}? ) KW_END KW_GENERATE ( label ) ? SEMI",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-branches",
+        "C05-complete-bodies",
+        "C05-declaration"
+      ]
+    },
+    {
+      "id": "case_generate_statement#1",
+      "syntax": "KW_CASE expression KW_GENERATE ( case_generate_alternative ) + KW_END KW_GENERATE ( label ) ? SEMI",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-case",
+        "C05-case-declaration"
+      ]
+    },
+    {
+      "id": "case_generate_alternative#1",
+      "syntax": "KW_WHEN ( label COLON ) ? choices ARROW generate_statement_body_with_begin_end",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-case",
+        "C05-case-declaration"
+      ]
+    },
+    {
+      "id": "generate_statement_body_with_begin_end#1",
+      "syntax": "( block_declarative_item * KW_BEGIN ) ? concurrent_statement * ( KW_END label ? SEMI ) ?",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-case",
+        "C05-case-declaration"
+      ]
+    },
+    {
+      "id": "generate_statement_body#1",
+      "syntax": "( block_declarative_item * KW_BEGIN ) ? concurrent_statement * ( KW_END label ? SEMI ) ?",
+      "clauses": [
+        "11.8"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C05-branches",
+        "C05-complete-bodies",
+        "C05-declaration"
+      ]
+    },
+    {
+      "id": "label#1",
+      "syntax": "identifier",
+      "clauses": [
+        "11.1"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "C03-component",
+        "C03-configuration",
+        "C03-implicit-component"
+      ]
+    },
+    {
+      "id": "use_clause#1",
+      "syntax": "KW_USE selected_name ( COMMA selected_name ) * SEMI",
+      "clauses": [
+        "12.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-context",
+        "D02-declaration",
+        "D03-declarative-items"
+      ]
+    },
+    {
+      "id": "design_file#1",
+      "syntax": "design_unit + EOF",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "design_unit#1",
+      "syntax": "context_clause library_unit",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "library_unit#1",
+      "syntax": "primary_unit",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "library_unit#2",
+      "syntax": "secondary_unit",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "primary_unit#1",
+      "syntax": "entity_declaration",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "primary_unit#2",
+      "syntax": "configuration_declaration",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D03-configuration-binding",
+        "D03-declarative-items",
+        "D03-empty-config"
+      ]
+    },
+    {
+      "id": "primary_unit#3",
+      "syntax": "package_declaration",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-empty",
+        "D04-package",
+        "D04-package-declaration-kinds"
+      ]
+    },
+    {
+      "id": "primary_unit#4",
+      "syntax": "package_instantiation_declaration",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D11-package-instantiation"
+      ]
+    },
+    {
+      "id": "primary_unit#5",
+      "syntax": "context_declaration",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "secondary_unit#1",
+      "syntax": "architecture_body",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "secondary_unit#2",
+      "syntax": "package_body",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D04-nested-package-body",
+        "D04-package"
+      ]
+    },
+    {
+      "id": "library_clause#1",
+      "syntax": "KW_LIBRARY logical_name_list SEMI",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-context",
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "logical_name_list#1",
+      "syntax": "identifier_list",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-context",
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "context_declaration#1",
+      "syntax": "KW_CONTEXT identifier KW_IS context_clause KW_END ( KW_CONTEXT ) ? ( identifier ) ? SEMI",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "context_clause#1",
+      "syntax": "( context_item ) *",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "context_item#1",
+      "syntax": "library_clause",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-context",
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "context_item#2",
+      "syntax": "use_clause",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-context",
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "context_item#3",
+      "syntax": "context_reference",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "context_reference#1",
+      "syntax": "KW_CONTEXT selected_name ( COMMA selected_name ) * SEMI",
+      "clauses": [
+        "13"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "D02-declaration"
+      ]
+    },
+    {
+      "id": "identifier#1",
+      "syntax": "BASIC_IDENTIFIER",
+      "clauses": [
+        "15.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "B01-chain",
+        "B01-delay",
+        "B01-image"
+      ]
+    },
+    {
+      "id": "identifier#2",
+      "syntax": "EXTENDED_IDENTIFIER",
+      "clauses": [
+        "15.4"
+      ],
+      "owner": "parser",
+      "status": "covered",
+      "cases": [
+        "L02-extended",
+        "L03-escaped"
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "issue": "M2-COV-NESTED",
+      "owner": "parser",
+      "reason": "Outer alternative coverage does not measure each nested EBNF choice or repetition boundary. The syntax field inventories those branches; family fixtures and AST assertions provide focused evidence, with full automatic nested-decision accounting still open."
+    },
+    {
+      "issue": "M2-COV-LRM",
+      "owner": "parser",
+      "reason": "This inventory checks every current grammar alternative. Exhaustive comparison to all LRM prose restrictions and omitted or merged productions remains a separate conformance audit; missing PSL/directive constructs are tracked under M3."
+    }
+  ]
+}

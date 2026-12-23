@@ -1,0 +1,1 @@
+configuration cfg of e is for rtl for u: child use entity work.impl(gates) generic map(2) port map(a => b); for gates end for; end for; end for; end;
