@@ -14,6 +14,10 @@ namespace parser {
 namespace context {
 using namespace vhdl_antlr;
 
+static std::vector<ast::interface_declaration_item> parse_function_parameter(vhdlParser::Interface_elementContext*, ast::ast_node_factory&);
+
+static std::vector<ast::interface_declaration_item> parse_generic_element(vhdlParser::Interface_elementContext*, ast::ast_node_factory&);
+
 namespace {
 std::string get_identifier(vhdlParser::IdentifierContext* ctx) {
     if(ctx->BASIC_IDENTIFIER())
@@ -190,6 +194,36 @@ ast::name_node* parse(vhdlParser::NameContext* ctx, ast::ast_node_factory& anf) 
     if(auto external = ctx->external_name()) {
         node->kind = ast::name_kind_e::EXTERNAL;
         node->value = get_text(external);
+        auto info = anf.create<ast::external_name_info>(external);
+        info->object_class = external->KW_CONSTANT()   ? ast::entity_class_e::CONSTANT
+                             : external->KW_VARIABLE() ? ast::entity_class_e::VARIABLE
+                                                       : ast::entity_class_e::SIGNAL;
+        info->subtype = parse(external->subtype_indication(), anf);
+        auto path = external->external_pathname();
+        if(auto package = path->package_pathname()) {
+            info->path_kind = ast::external_path_kind_e::PACKAGE;
+            for(auto* id : package->identifier())
+                info->path.push_back({get_identifier(id), {}});
+        } else {
+            vhdlParser::Partial_pathnameContext* partial;
+            if(auto absolute = path->absolute_pathname()) {
+                info->path_kind = ast::external_path_kind_e::ABSOLUTE;
+                partial = absolute->partial_pathname();
+            } else {
+                auto relative = path->relative_pathname();
+                info->upward_levels = relative->UP().size();
+                partial = relative->partial_pathname();
+            }
+            for(auto* part : partial->pathname_element()) {
+                ast::external_path_element element{};
+                element.identifier = get_identifier(part->label()->identifier());
+                if(part->expression())
+                    element.index = parse(part->expression(), anf);
+                info->path.push_back(element);
+            }
+            info->path.push_back({get_identifier(partial->identifier()), {}});
+        }
+        node->external = info;
         return node;
     }
 
@@ -211,6 +245,8 @@ ast::name_node* parse(vhdlParser::NameContext* ctx, ast::ast_node_factory& anf) 
             parse(signature, part->signatue->type_marks, part->signatue->return_type_mark, anf);
         }
         part->designator = attribute->attribute_designator()->getText();
+        if(attribute->expression())
+            part->argument = parse(attribute->expression(), anf);
         node->value = part->designator;
         node->attribute = part;
         return node;
@@ -233,12 +269,36 @@ ast::name_node* parse(vhdlParser::NameContext* ctx, ast::ast_node_factory& anf) 
 }
 
 ast::type_mark* parse(vhdlParser::Type_markContext* ctx, ast::ast_node_factory& anf) {
-    // type_mark: name;
     if(!ctx)
         return nullptr;
-
     auto node = anf.create<ast::type_mark>(ctx);
-    node->name = parse(ctx->name(), anf);
+    if(auto selected = ctx->selected_name()) {
+        node->name = anf.create<ast::name_node>(selected->identifier());
+        node->name->value = get_identifier(selected->identifier());
+        for(auto* suffix : selected->suffix()) {
+            auto part = anf.create<ast::name_node>(suffix);
+            part->kind = ast::name_kind_e::SELECTED;
+            part->prefix = node->name;
+            part->value = suffix->KW_ALL() ? "all" : get_literal(suffix->name_literal());
+            node->name = part;
+        }
+    } else {
+        auto attribute = ctx->attribute_name();
+        auto part = attribute->name_attribute_part();
+        node->name = anf.create<ast::name_node>(attribute);
+        node->name->kind = ast::name_kind_e::ATTRIBUTE;
+        node->name->prefix = parse(attribute->name(), anf);
+        node->name->attribute = anf.create<ast::name_attribute>(part);
+        node->name->attribute->designator = part->attribute_designator()->getText();
+        node->name->value = node->name->attribute->designator;
+        if(part->signature()) {
+            node->name->attribute->signatue = anf.create<ast::signature>(part->signature());
+            auto sig = node->name->attribute->signatue;
+            parse(part->signature(), sig->type_marks, sig->return_type_mark, anf);
+        }
+        if(part->expression())
+            node->name->attribute->argument = parse(part->expression(), anf);
+    }
     return node;
 }
 
@@ -260,6 +320,8 @@ ast::attribute_range* parse(vhdlParser::Attribute_nameContext* ctx, ast::ast_nod
     auto node = anf.create<ast::attribute_range>(ctx);
     node->name = ctx->name()->getText();
     node->attribute_designator = ctx->name_attribute_part()->attribute_designator()->getText();
+    if(ctx->name_attribute_part()->expression())
+        node->argument = parse(ctx->name_attribute_part()->expression(), anf);
     return node;
 }
 
@@ -290,7 +352,12 @@ ast::physical_unit_definition* parse(vhdlParser::Physical_type_definitionContext
     const auto& secondary_units = ctx->secondary_unit_declaration();
     for(auto secondary : secondary_units) {
         auto snode = anf.create<ast::secondary_unit>(secondary);
+        snode->identifier = get_identifier(secondary->identifier());
         auto literal = secondary->physical_literal();
+        if(literal->DECIMAL_LITERAL())
+            snode->magnitude = literal->DECIMAL_LITERAL()->getText();
+        else if(literal->BASED_LITERAL())
+            snode->magnitude = literal->BASED_LITERAL()->getText();
         if(literal->DECIMAL_LITERAL())
             snode->physical_literal_type = ast::physical_unit_lieral_e::DECIMAL;
         else if(literal->BASED_LITERAL())
@@ -357,6 +424,7 @@ ast::type_definition_item parse(vhdlParser::Type_definitionContext* ctx, ast::as
                 node->index_subtype_definitions.reserve(definitions.size());
                 for(auto definition : definitions)
                     node->index_subtype_definitions.emplace_back(parse(definition->type_mark(), anf));
+                node->subtype_indication_ = parse(unbounded->subtype_indication(), anf);
                 return node;
             } else if(auto constrained = atd->constrained_array_definition()) {
                 auto node = anf.create<ast::constrained_array_definition>(constrained);
@@ -420,16 +488,22 @@ ast::type_definition_item parse(vhdlParser::Type_definitionContext* ctx, ast::as
 }
 
 ast::discrete_range_item parse(vhdlParser::Discrete_rangeContext* ctx, ast::ast_node_factory& anf) {
-    // discrete_range: subtype_indication | range;
-    if(auto subtype = ctx->subtype_indication())
-        return parse(subtype, anf);
-
+    if(auto subtype = ctx->discrete_subtype_indication()) {
+        auto node = anf.create<ast::subtype_indication>(subtype);
+        node->type = parse(subtype->type_mark(), anf);
+        if(auto range = subtype->range()) {
+            if(range->explicit_range())
+                node->constr = parse(range->explicit_range(), anf);
+            else
+                node->constr = parse(range->attribute_name(), anf);
+        }
+        return node;
+    }
     auto range = ctx->range();
     if(auto attribute = range->attribute_name())
         return parse(attribute, anf);
     if(auto explicit_range = range->explicit_range())
         return parse(explicit_range, anf);
-
     throw std::runtime_error("Unsupported discrete_range");
 }
 
@@ -440,6 +514,8 @@ ast::array_constraint* parse(vhdlParser::Array_constraintContext* ctx, ast::ast_
     // ;
     auto node = anf.create<ast::array_constraint>(ctx);
     node->is_open = ctx->KW_OPEN();
+    if(ctx->array_element_constraint())
+        node->element_constraint = parse(ctx->array_element_constraint()->element_constraint(), anf);
     if(auto index = ctx->index_constraint()) {
         const auto& ranges = index->discrete_range();
         node->index_constraint.reserve(ranges.size());
@@ -693,6 +769,11 @@ ast::primary_item parse(vhdl_antlr::vhdlParser::PrimaryContext* ctx, ast::ast_no
             if(auto constraint = stic->constraint())
                 sti->constr = parse(constraint, anf);
             n->si = sti;
+        }
+        if(auto qe = alloc->qualified_expression()) {
+            n->qe = anf.create<ast::qualified_expression>(qe);
+            n->qe->type = parse(qe->type_mark(), anf);
+            n->qe->aggr = parse(qe->aggregate(), anf);
         }
         return n;
     }
@@ -1037,8 +1118,12 @@ ast::interface_function_specification* parse(vhdlParser::Interface_function_spec
     node->is_pure = ctx->KW_PURE() != nullptr;
     node->is_impure = ctx->KW_IMPURE() != nullptr;
     node->designator = get_designator(ctx->designator());
-    if(auto params = ctx->formal_parameter_list())
-        append_interface_declaration_items(node->formal_parameter_list, params->interface_list(), anf);
+    if(auto params = ctx->formal_parameter_list()) {
+        for(auto* elem : params->interface_list()->interface_element()) {
+            auto items = parse_function_parameter(elem, anf);
+            node->formal_parameter_list.insert(node->formal_parameter_list.end(), items.begin(), items.end());
+        }
+    }
     node->return_type_mark = parse(ctx->type_mark(), anf);
     return node;
 }
@@ -1171,6 +1256,7 @@ std::vector<ast::disconnection_specification*> parse(vhdlParser::Disconnection_s
             node->type = parse(spec->type_mark(), anf);
             node->after_expression = parse(ctx->expression(), anf);
             node->signal_name = name->getText();
+            res.push_back(node);
         }
         return res;
     }
@@ -1228,6 +1314,10 @@ void parse(vhdlParser::Generate_statement_bodyContext* ctx, ast::generate_statem
     //      )
     //      | ( concurrent_statement )*
     // ;
+    body.has_begin = ctx->KW_BEGIN() != nullptr;
+    body.has_end = ctx->KW_END() != nullptr;
+    if(ctx->label())
+        body.end_label = get_identifier(ctx->label()->identifier());
     for(auto b : ctx->block_declarative_item()) {
         auto items = parse(b, anf);
         body.block_declarative_items.insert(body.block_declarative_items.end(), items.begin(), items.end());
@@ -1246,6 +1336,10 @@ void parse(vhdlParser::Generate_statement_body_with_begin_endContext* ctx, ast::
     //      )
     //      | ( concurrent_statement )*
     // ;
+    body.has_begin = ctx->KW_BEGIN() != nullptr;
+    body.has_end = ctx->KW_END() != nullptr;
+    if(ctx->label())
+        body.end_label = get_identifier(ctx->label()->identifier());
     for(auto b : ctx->block_declarative_item()) {
         auto items = parse(b, anf);
         body.block_declarative_items.insert(body.block_declarative_items.end(), items.begin(), items.end());
@@ -1383,7 +1477,7 @@ ast::component_declaration* parse(vhdlParser::Component_declarationContext* ctx,
     node->identifier = get_identifier(ctx->identifier(0));
     if(auto generic_clause = ctx->generic_clause()) {
         for(auto elem : generic_clause->generic_list()->interface_list()->interface_element()) {
-            auto items = parse(elem, anf);
+            auto items = parse_generic_element(elem, anf);
             node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
         }
     }
@@ -1416,6 +1510,11 @@ static std::vector<ast::interface_declaration_item> parse_function_parameter(vhd
     return items;
 }
 
+static std::vector<ast::interface_declaration_item> parse_generic_element(vhdlParser::Interface_elementContext* ctx,
+                                                                          ast::ast_node_factory& anf) {
+    return parse_function_parameter(ctx, anf);
+}
+
 ast::subprogram_declaration* parse(vhdlParser::Subprogram_specificationContext* ctx, ast::ast_node_factory& anf) {
     // subprogram_specification:
     //     procedure_specification
@@ -1424,10 +1523,11 @@ ast::subprogram_declaration* parse(vhdlParser::Subprogram_specificationContext* 
     auto node = anf.create<ast::subprogram_declaration>(ctx);
     if(auto procedure = ctx->procedure_specification()) {
         node->is_function = false;
+        node->is_parameter = procedure->KW_PARAMETER() != nullptr;
         node->designator = get_designator(procedure->designator());
         if(auto header = procedure->subprogram_header()) {
             for(auto elem : header->generic_list()->interface_list()->interface_element()) {
-                auto items = parse(elem, anf);
+                auto items = parse_generic_element(elem, anf);
                 node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
             }
             if(auto generic_map = header->generic_map_aspect())
@@ -1441,11 +1541,14 @@ ast::subprogram_declaration* parse(vhdlParser::Subprogram_specificationContext* 
         }
     } else if(auto function = ctx->function_specification()) {
         node->is_function = true;
+        node->is_pure = function->KW_PURE() != nullptr;
+        node->is_impure = function->KW_IMPURE() != nullptr;
+        node->is_parameter = function->KW_PARAMETER() != nullptr;
         node->designator = get_designator(function->designator());
         node->return_type = parse(function->type_mark(), anf);
         if(auto header = function->subprogram_header()) {
             for(auto elem : header->generic_list()->interface_list()->interface_element()) {
-                auto items = parse(elem, anf);
+                auto items = parse_generic_element(elem, anf);
                 node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
             }
             if(auto generic_map = header->generic_map_aspect())
@@ -1462,49 +1565,7 @@ ast::subprogram_declaration* parse(vhdlParser::Subprogram_specificationContext* 
 }
 
 ast::subprogram_declaration* parse(vhdlParser::Subprogram_declarationContext* ctx, ast::ast_node_factory& anf) {
-    // subprogram_declaration:
-    //     subprogram_specification SEMI
-    // ;
-    auto node = anf.create<ast::subprogram_declaration>(ctx);
-    auto subprogram_ctx = ctx->subprogram_specification();
-    if(auto procedure = subprogram_ctx->procedure_specification()) {
-        node->is_function = false;
-        node->designator = get_designator(procedure->designator());
-        if(auto header = procedure->subprogram_header()) {
-            for(auto elem : header->generic_list()->interface_list()->interface_element()) {
-                auto items = parse(elem, anf);
-                node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
-            }
-            if(auto generic_map = header->generic_map_aspect())
-                node->generic_map = parse(generic_map->association_list(), anf);
-        }
-        if(auto params = procedure->formal_parameter_list()) {
-            for(auto elem : params->interface_list()->interface_element()) {
-                auto items = parse(elem, anf);
-                node->parameter_list.insert(node->parameter_list.end(), items.begin(), items.end());
-            }
-        }
-    }
-    if(auto function = subprogram_ctx->function_specification()) {
-        node->is_function = true;
-        node->designator = get_designator(function->designator());
-        node->return_type = parse(function->type_mark(), anf);
-        if(auto header = function->subprogram_header()) {
-            for(auto elem : header->generic_list()->interface_list()->interface_element()) {
-                auto items = parse(elem, anf);
-                node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
-            }
-            if(auto generic_map = header->generic_map_aspect())
-                node->generic_map = parse(generic_map->association_list(), anf);
-        }
-        if(auto params = function->formal_parameter_list()) {
-            for(auto elem : params->interface_list()->interface_element()) {
-                auto items = parse_function_parameter(elem, anf);
-                node->parameter_list.insert(node->parameter_list.end(), items.begin(), items.end());
-            }
-        }
-    }
-    return node;
+    return parse(ctx->subprogram_specification(), anf);
 }
 
 ast::subprogram_instantiation_declaration* parse(vhdlParser::Subprogram_instantiation_declarationContext* ctx, ast::ast_node_factory& anf) {
@@ -1515,6 +1576,13 @@ ast::subprogram_instantiation_declaration* parse(vhdlParser::Subprogram_instanti
     auto node = anf.create<ast::subprogram_instantiation_declaration>(ctx);
     node->designator = get_designator(ctx->designator());
     node->target_name = parse(ctx->name(), anf);
+    node->is_function = ctx->subprogram_kind()->KW_FUNCTION() != nullptr;
+    if(ctx->signature()) {
+        node->signatue = anf.create<ast::signature>(ctx->signature());
+        parse(ctx->signature(), node->signatue->type_marks, node->signatue->return_type_mark, anf);
+    }
+    if(ctx->generic_map_aspect())
+        node->generic_map = parse(ctx->generic_map_aspect()->association_list(), anf);
     return node;
 }
 
@@ -1529,6 +1597,7 @@ ast::type_declaration* parse(vhdlParser::Type_declarationContext* ctx, ast::ast_
         node->type = parse(full->type_definition(), anf);
     } else if(auto incomplete = ctx->incomplete_type_declaration()) {
         node->identifier = get_identifier(incomplete->identifier());
+        node->is_incomplete = true;
     }
     return node;
 }
@@ -1999,7 +2068,7 @@ ast::entity_declaration* parse(vhdlParser::Entity_declarationContext* ctx, ast::
     node->identifier = ctx->identifier(0)->getText();
     if(auto generic_clause = ctx->generic_clause()) {
         for(auto elem : generic_clause->generic_list()->interface_list()->interface_element()) {
-            auto items = parse(elem, anf);
+            auto items = parse_generic_element(elem, anf);
             node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
         }
     }
@@ -2013,6 +2082,18 @@ ast::entity_declaration* parse(vhdlParser::Entity_declarationContext* ctx, ast::
         auto elements = parse(e, anf);
         node->entity_declarative_items.insert(node->entity_declarative_items.end(), elements.begin(), elements.end());
     }
+    for(auto* statement : ctx->entity_statement()) {
+        auto body = anf.create<ast::entity_statement>(statement);
+        if(statement->label())
+            body->label = get_identifier(statement->label()->identifier());
+        if(statement->process_statement())
+            body->statement = parse(statement->process_statement(), anf);
+        else if(statement->concurrent_assertion_statement())
+            body->statement = parse(statement->concurrent_assertion_statement(), anf);
+        else
+            body->statement = parse(statement->concurrent_procedure_call_statement(), anf);
+        node->entity_statements.push_back(body);
+    }
     return node;
 }
 
@@ -2023,13 +2104,7 @@ ast::generate_specification_item parse(vhdlParser::Generate_specificationContext
     //     | label
     // ;
     if(auto discrete_range = ctx->discrete_range()) {
-        if(auto subtype = discrete_range->subtype_indication())
-            return parse(subtype, anf);
-        auto range = discrete_range->range();
-        if(auto attribute = range->attribute_name())
-            return parse(attribute, anf);
-        if(auto explicit_range = range->explicit_range())
-            return parse(explicit_range, anf);
+        return std::visit([](auto value) -> ast::generate_specification_item { return value; }, parse(discrete_range, anf));
     }
     if(auto expression = ctx->expression()) {
         auto parsed = parse(expression, anf);
@@ -2132,7 +2207,7 @@ ast::package_declaration* parse(vhdlParser::Package_declarationContext* ctx, ast
     node->identifier = get_identifier(ctx->identifier(0));
     if(auto generic_clause = ctx->generic_clause()) {
         for(auto elem : generic_clause->generic_list()->interface_list()->interface_element()) {
-            auto items = parse(elem, anf);
+            auto items = parse_generic_element(elem, anf);
             node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
         }
     }
@@ -2194,7 +2269,7 @@ ast::block_statement* parse(vhdlParser::Block_statementContext* ctx, ast::ast_no
     auto header = ctx->block_header();
     if(auto generic_clause = header->generic_clause()) {
         for(auto elem : generic_clause->generic_list()->interface_list()->interface_element()) {
-            auto items = parse(elem, anf);
+            auto items = parse_generic_element(elem, anf);
             node->generic_list.insert(node->generic_list.end(), items.begin(), items.end());
         }
     }
@@ -3082,7 +3157,6 @@ ast::subprogram_body* parse(vhdlParser::Subprogram_bodyContext* ctx, ast::ast_no
     // ;
     auto node = anf.create<ast::subprogram_body>(ctx);
     node->specification = parse(ctx->subprogram_specification(), anf);
-    auto x = parse(ctx->subprogram_specification(), anf);
     for(auto item : ctx->process_declarative_item()) {
         for(auto parsed : parse(item, anf))
             std::visit([node](auto value) { node->declarative_items.emplace_back(value); }, parsed);
@@ -3140,6 +3214,9 @@ std::vector<ast::signal_declaration*> parse(vhdl_antlr::vhdlParser::Signal_decla
         if(auto constraint = subtype->constraint())
             node->constraint = parse(constraint, anf);
         node->is_bus = ctx->signal_kind() && ctx->signal_kind()->KW_BUS();
+        node->is_register = ctx->signal_kind() && ctx->signal_kind()->KW_REGISTER();
+        if(ctx->expression())
+            node->expression = parse(ctx->expression(), anf);
         node->mode = ast::signal_mode_e::NONE;
         res.push_back(node);
     }

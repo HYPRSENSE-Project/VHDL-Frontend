@@ -624,6 +624,7 @@ struct reference_resolver {
                     node->type_ref = lookup(sc, type_mark_text(node->type));
                     resolve_resolution(sc, node->resolution);
                     resolve_constraint(sc, node->constraint);
+                    resolve_expression(sc, node->expression, base_type(sc, node->type));
                 } else if constexpr(std::is_same_v<T, ast::component_declaration>) {
                     resolve_interfaces(sc, node->generic_list);
                     resolve_interfaces(sc, node->port_list);
@@ -721,6 +722,7 @@ struct reference_resolver {
                 } else if constexpr(std::is_same_v<T, ast::unbounded_array_definition>) {
                     for(auto* mark : node->index_subtype_definitions)
                         resolve_type_mark(sc, mark);
+                    resolve_subtype_indication(sc, node->subtype_indication_);
                 } else if constexpr(std::is_same_v<T, ast::constrained_array_definition>) {
                     for(auto& constraint : node->index_constraints)
                         resolve_discrete_range(sc, constraint);
@@ -789,14 +791,17 @@ struct reference_resolver {
 
     void resolve_constraint_node(scope& sc, ast::explicit_range* range) { resolve_range(sc, range); }
     void resolve_constraint_node(scope& sc, ast::attribute_range* range) {
-        if(range)
+        if(range) {
             range->prefix_ref = lookup(sc, range->name);
+            resolve_expression(sc, range->argument);
+        }
     }
     void resolve_constraint_node(scope& sc, ast::array_constraint* constraint) {
         if(!constraint)
             return;
         for(auto& item : constraint->index_constraint)
             resolve_discrete_range(sc, item);
+        resolve_constraint(sc, constraint->element_constraint);
     }
     void resolve_constraint_node(scope& sc, ast::record_constraint* constraint) {
         if(!constraint)
@@ -1051,6 +1056,8 @@ struct reference_resolver {
             }
             return;
         }
+        if(node->attribute)
+            resolve_expression(sc, node->attribute->argument);
         if(node->slice)
             resolve_range(sc, node->slice->range);
         if(node->arguments)

@@ -49,6 +49,6 @@ add_library(vhdl_grammar STATIC
 )
 
 target_compile_definitions(vhdl_grammar PUBLIC ANTLR4CPP_STATIC)
-target_include_directories(vhdl_grammar PUBLIC "${ANTLR_GENERATED_ROOT}")
+target_include_directories(vhdl_grammar PUBLIC "${ANTLR_GENERATED_ROOT}" "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(vhdl_grammar PUBLIC antlr4_static)
 add_library(vhdl_fe::vhdl_grammar ALIAS vhdl_grammar)

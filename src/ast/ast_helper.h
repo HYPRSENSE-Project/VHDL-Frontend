@@ -9,6 +9,7 @@ namespace detail {
 inline std::string to_string(const ast::primary_item r);
 inline std::string to_string(const ast::expression_item r);
 inline std::string to_string(const ast::explicit_range* r);
+inline std::string to_string(const ast::subtype_indication*);
 inline std::string to_string(const ast::name_node* n);
 
 inline const char* to_string(direction_e direction) noexcept {
@@ -145,6 +146,58 @@ inline std::string to_string(const ast::explicit_range* r) {
     return join_binary(to_string(r->left), to_string(r->direction), to_string(r->right));
 }
 
+inline std::string attribute_range_text(const ast::attribute_range* range) {
+    if(!range)
+        return {};
+    auto result = range->name + "'" + range->attribute_designator;
+    if(std::visit([](auto* value) { return value != nullptr; }, range->argument))
+        result += "(" + ast::detail::to_string(range->argument) + ")";
+    return result;
+}
+
+inline std::string constraint_text(const ast::constraint_item& constraint) {
+    return std::visit(
+        [](auto* n) -> std::string {
+            if(!n)
+                return {};
+            using T = std::decay_t<decltype(*n)>;
+            if constexpr(std::is_same_v<T, ast::array_constraint>) {
+                std::string text = "(";
+                if(n->is_open)
+                    text += "open";
+                for(size_t i = 0; i < n->index_constraint.size(); ++i) {
+                    if(i)
+                        text += ", ";
+                    text += std::visit(
+                        [](auto* range) -> std::string {
+                            using R = std::decay_t<decltype(*range)>;
+                            if constexpr(std::is_same_v<R, ast::attribute_range>)
+                                return attribute_range_text(range);
+                            else
+                                return ast::detail::to_string(range);
+                        },
+                        n->index_constraint[i]);
+                }
+                return text + ")" + constraint_text(n->element_constraint);
+            } else if constexpr(std::is_same_v<T, ast::record_constraint>) {
+                std::string text = "(";
+                for(size_t i = 0; i < n->constraint.size(); ++i) {
+                    if(i)
+                        text += ", ";
+                    auto& element = n->constraint[i];
+                    text += element.identifier;
+                    if(element.indication)
+                        text += constraint_text(element.indication->constr);
+                }
+                return text + ")";
+            } else if constexpr(std::is_same_v<T, ast::attribute_range>)
+                return " range " + attribute_range_text(n);
+            else
+                return " range " + ast::detail::to_string(n);
+        },
+        constraint);
+}
+
 inline std::string to_string(const ast::subtype_indication* si) {
     if(!si)
         return {};
@@ -154,6 +207,7 @@ inline std::string to_string(const ast::subtype_indication* si) {
         ret.push_back(' ');
     }
     ret += to_string(si->type);
+    ret += constraint_text(si->constr);
     return ret;
 }
 
@@ -399,6 +453,8 @@ inline std::string to_string(const ast::name_node* n) {
             ret += to_string(n->attribute->signatue);
             ret.push_back('\'');
             ret += n->attribute->designator;
+            if(std::visit([](auto* value) { return value != nullptr; }, n->attribute->argument))
+                ret += "(" + ast::detail::to_string(n->attribute->argument) + ")";
         }
         return ret;
     }

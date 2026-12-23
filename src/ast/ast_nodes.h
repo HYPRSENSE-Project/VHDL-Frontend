@@ -4,6 +4,7 @@
 #pragma once
 
 #include "ast_nodes_fwd.h"
+#include <cstddef>
 #include <string>
 #include <variant>
 #include <vector>
@@ -422,6 +423,7 @@ struct name_slice : public source_loc {
 struct name_attribute : public source_loc {
     signature* signatue{nullptr};
     std::string designator;
+    expression_item argument;
 };
 
 struct name_arguments : public source_loc {
@@ -436,8 +438,22 @@ struct name_node : public source_loc {
     name_slice* slice{nullptr};
     name_attribute* attribute{nullptr};
     name_arguments* arguments{nullptr};
+    external_name_info* external{nullptr};
     // elaborated members
     declaration_ref resolved_ref;
+};
+
+enum class external_path_kind_e { PACKAGE, ABSOLUTE, RELATIVE };
+struct external_path_element {
+    std::string identifier;
+    expression_item index;
+};
+struct external_name_info : public source_loc {
+    entity_class_e object_class{entity_class_e::SIGNAL};
+    external_path_kind_e path_kind{external_path_kind_e::RELATIVE};
+    std::size_t upward_levels{0};
+    std::vector<external_path_element> path;
+    subtype_indication* subtype{nullptr};
 };
 
 struct type_mark : public source_loc {
@@ -473,7 +489,8 @@ struct context_reference : public source_loc {
 
 struct array_constraint : public source_loc {
     std::vector<discrete_range_item> index_constraint;
-    bool is_open;
+    bool is_open{false};
+    constraint_item element_constraint;
 };
 
 struct record_element_constraint : public source_loc {
@@ -492,6 +509,8 @@ struct signal_declaration : public source_loc {
     type_mark* type;
     constraint_item constraint;
     bool is_bus;
+    bool is_register{false};
+    expression_item expression;
     // elaborated members
     declaration_ref type_ref;
 };
@@ -593,6 +612,9 @@ struct component_declaration : public source_loc {
 
 struct subprogram_declaration : public source_loc {
     bool is_function{false};
+    bool is_pure{false};
+    bool is_impure{false};
+    bool is_parameter{false};
     std::string designator;
     std::vector<interface_declaration_item> generic_list;
     std::vector<association_element*> generic_map;
@@ -608,6 +630,9 @@ struct subprogram_declaration_overload : public source_loc {
 };
 
 struct subprogram_instantiation_declaration : public source_loc {
+    bool is_function{false};
+    signature* signatue{nullptr};
+    std::vector<association_element*> generic_map;
     std::string designator;
     name_node* target_name{nullptr};
     // elaborated members
@@ -626,6 +651,8 @@ struct enumeration_type_definition : public source_loc {
 };
 
 struct secondary_unit : public source_loc {
+    std::string identifier;
+    std::string magnitude;
     physical_unit_lieral_e physical_literal_type{physical_unit_lieral_e::NONE};
     name_node* physical_literal_name{nullptr};
 };
@@ -642,6 +669,7 @@ struct numeric_type_definition : public source_loc {
 
 struct unbounded_array_definition : public source_loc {
     std::vector<type_mark*> index_subtype_definitions;
+    subtype_indication* subtype_indication_{nullptr};
 };
 
 struct constrained_array_definition : public source_loc {
@@ -660,6 +688,7 @@ struct record_type_definition : public source_loc {
 };
 
 struct type_declaration : public source_loc {
+    bool is_incomplete{false};
     std::string identifier;
     type_definition_item type;
 };
@@ -683,7 +712,8 @@ struct explicit_range : public source_loc {
 
 struct attribute_range : public source_loc {
     std::string name;
-    std::string attribute_designator; // TODO: implement ast for attribute_designator
+    std::string attribute_designator;
+    expression_item argument;
     // elaborated members
     declaration_ref prefix_ref;
 };
@@ -979,6 +1009,9 @@ struct component_instantiation_statement : public source_loc {
 };
 
 struct generate_statement_body : public source_loc {
+    bool has_begin{false};
+    bool has_end{false};
+    std::string end_label;
     std::vector<block_declarative_item> block_declarative_items;
     std::vector<concurrent_statement*> concurrent_statements;
 };

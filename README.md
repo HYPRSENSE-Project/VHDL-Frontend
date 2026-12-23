@@ -49,8 +49,10 @@ defines clause coverage, prioritized test families, AST and diagnostic checks,
 and conformance criteria. It also records current test coverage and implementation
 risks.
 
-M0 and M1 are implemented in a phase-aware Catch2 suite. See
+M0, M1, and M2 are implemented in a phase-aware Catch2 suite. See
 [running and extending the parser tests](docs/vhdl-2008-parser-testing.md) for
 commands, fixture metadata, coverage accounting, and remaining milestones.
-The lexer recognizes all 115 VHDL-2008 reserved words; full embedded PSL syntax
+M2 adds configuration, generic contract, composite constraint, protected type,
+external name, generate body, and attribute coverage, plus an alternative-level
+grammar ledger. The lexer recognizes all 115 VHDL-2008 reserved words; full embedded PSL syntax
 and tool directives remain later-milestone work.

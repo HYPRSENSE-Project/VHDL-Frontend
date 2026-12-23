@@ -2,128 +2,14 @@
 parser grammar vhdlParser;
 options {
 	tokenVocab = vhdlLexer;
+	contextSuperClass = parser_rule_context;
 }
+@header {#include "parser_rule_context.h"}
 
 /*
  * Grammar extracted from the 2008 standard
  */
 
-any_keyword:
-	KW_ASSUME
-	| KW_ASSUME_GUARANTEE
-	| KW_COVER
-	| KW_FAIRNESS
-	| KW_RESTRICT
-	| KW_RESTRICT_GUARANTEE
-	| KW_STRONG
-	| KW_VMODE
-	| KW_VPROP
-	| KW_PROCESS
-	| KW_CONTEXT
-	| KW_POSTPONED
-	| KW_LINKAGE
-	| KW_COMPONENT
-	| KW_ABS
-	| KW_DEFAULT
-	| KW_THEN
-	| KW_BLOCK
-	| KW_REM
-	| KW_INERTIAL
-	| KW_NEXT
-	| KW_ENTITY
-	| KW_ON
-	| KW_GROUP
-	| KW_XNOR
-	| KW_FILE
-	| KW_PURE
-	| KW_GUARDED
-	| KW_GENERIC
-	| KW_RANGE
-	| KW_ELSE
-	| KW_USE
-	| KW_SHARED
-	| KW_MOD
-	| KW_LOOP
-	| KW_RECORD
-	| KW_SIGNAL
-	| KW_REJECT
-	| KW_BEGIN
-	| KW_SLA
-	| KW_DISCONNECT
-	| KW_OF
-	| KW_PROCEDURE
-	| KW_SRL
-	| KW_VUNIT
-	| KW_ATTRIBUTE
-	| KW_VARIABLE
-	| KW_PROPERTY
-	| KW_UNAFFECTED
-	| KW_XOR
-	| KW_REGISTER
-	| KW_SUBTYPE
-	| KW_TO
-	| KW_NEW
-	| KW_REPORT
-	| KW_CONSTANT
-	| KW_BUFFER
-	| KW_BODY
-	| KW_AFTER
-	| KW_TRANSPORT
-	| KW_FUNCTION
-	| KW_END
-	| KW_SELECT
-	| KW_OR
-	| KW_LIBRARY
-	| KW_ELSIF
-	| KW_SLL
-	| KW_MAP
-	| KW_SRA
-	| KW_PROTECTED
-	| KW_DOWNTO
-	| KW_LABEL
-	| KW_ALL
-	| KW_ALIAS
-	| KW_GENERATE
-	| KW_NOR
-	| KW_IN
-	| KW_RELEASE
-	| KW_EXIT
-	| KW_RETURN
-	| KW_WITH
-	| KW_UNTIL
-	| KW_AND
-	| KW_INOUT
-	| KW_WAIT
-	| KW_NAND
-	| KW_ARRAY
-	| KW_FORCE
-	| KW_WHILE
-	| KW_IMPURE
-	| KW_PACKAGE
-	| KW_UNITS
-	| KW_ASSERT
-	| KW_PARAMETER
-	| KW_SEVERITY
-	| KW_LITERAL
-	| KW_FOR
-	| KW_ROR
-	| KW_IF
-	| KW_OUT
-	| KW_ROL
-	| KW_IS
-	| KW_SEQUENCE
-	| KW_OTHERS
-	| KW_TYPE
-	| KW_CASE
-	| KW_NOT
-	| KW_CONFIGURATION
-	| KW_OPEN
-	| KW_ARCHITECTURE
-	| KW_BUS
-	| KW_ACCESS
-	| KW_WHEN
-	| KW_PORT
-	| KW_NULL;
 name_literal: identifier | operator_symbol | CHARACTER_LITERAL;
 name:
 	name_literal
@@ -136,7 +22,9 @@ name:
 	| external_name;
 name_slice_part: LPAREN explicit_range RPAREN;
 name_attribute_part:
-	(signature)? APOSTROPHE attribute_designator;
+	(signature)? APOSTROPHE attribute_designator (
+		LPAREN expression RPAREN
+	)?;
 attribute_name: name name_attribute_part;
 
 suffix: name_literal | KW_ALL;
@@ -279,7 +167,8 @@ array_constraint:
 array_element_constraint: element_constraint;
 index_constraint:
 	LPAREN discrete_range (COMMA discrete_range)* RPAREN;
-discrete_range: subtype_indication | range;
+discrete_range: discrete_subtype_indication | range;
+discrete_subtype_indication: type_mark (KW_RANGE range)?;
 record_type_definition:
 	KW_RECORD (element_declaration)+ KW_END KW_RECORD (
 		identifier
@@ -335,14 +224,11 @@ array_element_resolution: resolution_indication;
 record_resolution:
 	record_element_resolution (COMMA record_element_resolution)*;
 record_element_resolution: identifier resolution_indication;
-type_mark: name;
+type_mark: selected_name | attribute_name;
 constraint: range_constraint | element_constraint;
 element_constraint: array_constraint | record_constraint;
-object_declaration:
-	constant_declaration
-	| signal_declaration
-	| variable_declaration
-	| file_declaration;
+// object_declaration: constant_declaration | signal_declaration | variable_declaration |
+// file_declaration;
 constant_declaration:
 	KW_CONSTANT identifier_list COLON subtype_indication (
 		VARASGN expression
@@ -520,7 +406,7 @@ disconnection_specification:
 guarded_signal_specification: signal_list COLON type_mark;
 signal_list: name ( COMMA name)* | KW_OTHERS | KW_ALL;
 
-attribute_designator: pathname_element | any_keyword;
+attribute_designator: identifier | KW_RANGE | KW_SUBTYPE;
 external_name:
 	SHIFT_LEFT (KW_VARIABLE | KW_CONSTANT | KW_SIGNAL) external_pathname COLON subtype_indication
 		SHIFT_RIGHT;
@@ -594,7 +480,7 @@ shift_operator:
 adding_operator: PLUS | MINUS | AMPERSAND;
 sign: PLUS | MINUS;
 multiplying_operator: MUL | DIV | KW_MOD | KW_REM;
-miscellaneous_operator: DOUBLESTAR | KW_ABS | KW_NOT;
+// miscellaneous_operator: DOUBLESTAR | KW_ABS | KW_NOT;
 numeric_literal: // name there means name of unit, but there is ambiguity with any other name
 	DECIMAL_LITERAL (name)?
 	| BASED_LITERAL (name)?

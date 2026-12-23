@@ -222,6 +222,7 @@ private:
                     require_ref(node->type_ref, "unresolved signal type", type_mark_text(node->type));
                     validate_resolution(node->resolution);
                     validate_constraint(node->constraint);
+                    validate_expression(node->expression);
                 } else if constexpr(std::is_same_v<T, ast::component_declaration>) {
                     validate_interfaces(node->generic_list);
                     validate_interfaces(node->port_list);
@@ -337,6 +338,7 @@ private:
                 } else if constexpr(std::is_same_v<T, ast::unbounded_array_definition>) {
                     for(auto* mark : node->index_subtype_definitions)
                         validate_type_mark(mark);
+                    validate_subtype_indication(node->subtype_indication_);
                 } else if constexpr(std::is_same_v<T, ast::constrained_array_definition>) {
                     for(const auto& constraint : node->index_constraints)
                         validate_discrete_range(constraint);
@@ -395,8 +397,10 @@ private:
     void validate_constraint_node(ast::explicit_range* range) { validate_range(range); }
 
     void validate_constraint_node(ast::attribute_range* range) {
-        if(range && !range->name.empty())
+        if(range && !range->name.empty()) {
             require_ref(range->prefix_ref, "unresolved attribute range prefix", range->name);
+            validate_expression(range->argument);
+        }
     }
 
     void validate_constraint_node(ast::array_constraint* constraint) {
@@ -404,6 +408,7 @@ private:
             return;
         for(const auto& item : constraint->index_constraint)
             validate_discrete_range(item);
+        validate_constraint(constraint->element_constraint);
     }
 
     void validate_constraint_node(ast::record_constraint* constraint) {
@@ -459,6 +464,8 @@ private:
             return;
         if(node->value.front() != '"' && node->value.front() != '\'')
             require_ref(node->resolved_ref, "unresolved name", node->value);
+        if(node->attribute)
+            validate_expression(node->attribute->argument);
         if(node->slice)
             validate_range(node->slice->range);
         if(node->arguments)

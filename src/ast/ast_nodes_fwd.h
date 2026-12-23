@@ -78,6 +78,7 @@ struct loop_statement;
 struct name_arguments;
 struct name_attribute;
 struct name_node;
+struct external_name_info;
 struct name_slice;
 struct next_statement;
 struct null_statement;
