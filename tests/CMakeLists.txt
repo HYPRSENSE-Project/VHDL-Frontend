@@ -37,11 +37,11 @@ list(APPEND CMAKE_MODULE_PATH ${Catch2_SOURCE_DIR}/extras)
 include(Catch)
 catch_discover_tests(tests)
 catch_discover_tests(parser_2008_tests TEST_SPEC "~[coverage-driver]" PROPERTIES LABELS "parser2008" TIMEOUT 60)
-add_test(NAME parser_2008_manifest
+add_test(NAME "VHDL2008 manifest"
     COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/scripts/parser_2008_manifest.py")
-set_tests_properties(parser_2008_manifest PROPERTIES LABELS "parser2008;manifest;P0")
-add_test(NAME parser_2008_grammar_coverage
+set_tests_properties("VHDL2008 manifest" PROPERTIES LABELS "VHDL2008;manifest;P0")
+add_test(NAME "VHDL2008 grammar coverage"
     COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/scripts/parser_2008_grammar_coverage.py"
             --runner "$<TARGET_FILE:parser_2008_tests>"
             --report "${CMAKE_CURRENT_BINARY_DIR}/parser_2008_grammar_coverage.tsv")
-set_tests_properties(parser_2008_grammar_coverage PROPERTIES LABELS "parser2008;coverage;M2" TIMEOUT 60)
+set_tests_properties("VHDL2008 grammar coverage" PROPERTIES LABELS "VHDL2008;coverage;M2" TIMEOUT 60)

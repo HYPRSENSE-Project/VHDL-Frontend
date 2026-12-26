@@ -444,7 +444,7 @@ template <class T> T* block_declaration(ast::design_file* df, size_t index) {
     return p;
 }
 } // namespace
-TEST_CASE("2008 M2 preserves language breadth in the AST", "[parser2008][P1][M2][ast]") {
+TEST_CASE("VHDL2008 M2 preserves language breadth in the AST", "[VHDL2008][P1][M2][ast]") {
     parser::parser parser;
     SECTION("configuration binding maps and nested architecture survive") {
         auto df = fixture(parser, "D03-entity-binding");

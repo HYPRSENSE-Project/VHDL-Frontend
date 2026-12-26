@@ -107,7 +107,7 @@ template <class T> std::string node_kind(T* node) {
         return {};
     }
 #undef KIND
-// NOLINTEND(bugprone-branch-clone)
+    // NOLINTEND(bugprone-branch-clone)
 }
 template <class Range, class Fn> std::string joined(const Range& range, Fn fn) {
     std::string result;
@@ -332,7 +332,7 @@ void check_diagnostic(const collector& errors, const parser_2008_case& c) {
 }
 } // namespace
 
-TEST_CASE("2008 catalog: lexer and grammar phases", "[parser2008][catalog][lexer][grammar]") {
+TEST_CASE("VHDL2008 catalog: lexer and grammar phases", "[VHDL2008][catalog][lexer][grammar]") {
     for(const auto& c : parser_2008_cases) {
         DYNAMIC_SECTION(c.id << " / L,G") {
             auto source = read_source(fixture_root() / c.source);
@@ -376,7 +376,7 @@ TEST_CASE("2008 catalog: lexer and grammar phases", "[parser2008][catalog][lexer
     }
 }
 
-TEST_CASE("2008 catalog: public AST and diagnostic phases", "[parser2008][catalog][ast][diagnostics]") {
+TEST_CASE("VHDL2008 catalog: public AST and diagnostic phases", "[VHDL2008][catalog][ast][diagnostics]") {
     for(const auto& c : parser_2008_cases) {
         DYNAMIC_SECTION(c.id << " / A,file,string") {
             parser::parser from_string, from_file;
@@ -403,7 +403,7 @@ TEST_CASE("2008 catalog: public AST and diagnostic phases", "[parser2008][catalo
     }
 }
 
-TEST_CASE("2008 static boundary is distinct from grammar acceptance", "[parser2008][P0][semantic]") {
+TEST_CASE("VHDL2008 static boundary is distinct from grammar acceptance", "[VHDL2008][P0][semantic]") {
     for(const auto& c : parser_2008_cases)
         if(std::string(c.semantic) == "reject-unresolved") {
             DYNAMIC_SECTION(c.id << " / S") {
@@ -422,7 +422,7 @@ TEST_CASE("2008 static boundary is distinct from grammar acceptance", "[parser20
         }
 }
 
-TEST_CASE("2008 parser reuse isolates diagnostics and preserves successful ASTs", "[parser2008][P0][lifecycle]") {
+TEST_CASE("VHDL2008 parser reuse isolates diagnostics and preserves successful ASTs", "[VHDL2008][P0][lifecycle]") {
     parser::parser parser;
     auto first = parser.parse_str("entity first is end;", parser::encoding::UTF_8, "alpha", "first.vhd");
     REQUIRE(first);
@@ -446,7 +446,7 @@ TEST_CASE("2008 parser reuse isolates diagnostics and preserves successful ASTs"
     REQUIRE(independent.parse_str("entity e is end;", parser::encoding::UTF_8, "work"));
 }
 
-TEST_CASE("2008 every reserved word rejects basic names and permits escaped names", "[parser2008][P0][keywords]") {
+TEST_CASE("VHDL2008 every reserved word rejects basic names and permits escaped names", "[VHDL2008][P0][keywords]") {
     // Independent LRM 15.10 inventory: do not derive expected words from the lexer.
     std::istringstream words(
         "abs access after alias all and architecture array assert assume assume_guarantee attribute begin block body buffer bus "
@@ -489,7 +489,7 @@ TEST_CASE("2008 every reserved word rejects basic names and permits escaped name
     CHECK(count == 115);
 }
 
-TEST_CASE("2008 compound delimiters use longest match and require adjacency", "[parser2008][P0][lexer]") {
+TEST_CASE("VHDL2008 compound delimiters use longest match and require adjacency", "[VHDL2008][P0][lexer]") {
     const std::pair<const char*, const char*> delimiters[] = {
         {"&", "AMPERSAND"},    {"'", "APOSTROPHE"}, {"(", "LPAREN"},      {")", "RPAREN"},       {"*", "MUL"},        {"+", "PLUS"},
         {",", "COMMA"},        {"-", "MINUS"},      {".", "DOT"},         {"/", "DIV"},          {":", "COLON"},      {";", "SEMI"},
@@ -523,7 +523,7 @@ TEST_CASE("2008 compound delimiters use longest match and require adjacency", "[
     }
 }
 
-TEST_CASE("2008 AST retains choices, timing, assignment modes and matching flags", "[parser2008][P0][ast]") {
+TEST_CASE("VHDL2008 AST retains choices, timing, assignment modes and matching flags", "[VHDL2008][P0][ast]") {
     auto load = [](parser::parser& parser, const std::string& id) {
         for(const auto& c : parser_2008_cases)
             if(c.id == id)
@@ -696,7 +696,7 @@ TEST_CASE("2008 AST retains choices, timing, assignment modes and matching flags
     }
 }
 
-TEST_CASE("2008 preserved aggregates resolve record fields without hiding invalid fields", "[parser2008][P0][semantic]") {
+TEST_CASE("VHDL2008 preserved aggregates resolve record fields without hiding invalid fields", "[VHDL2008][P0][semantic]") {
     for(bool invalid : {false, true}) {
         DYNAMIC_SECTION((invalid ? "missing record field" : "declared record field")) {
             parser::parser parser;
