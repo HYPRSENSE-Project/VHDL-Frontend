@@ -42,6 +42,37 @@ are needed at runtime, and packages are parsed only when requested by the caller
 The embedded sources retain their copyright notices; see `contrib/LICENSE` for
 their license.
 
+## Configuration binding
+
+Register the design files before resolving references. Select a top-level
+configuration explicitly; loading its declaration alone does not activate it:
+
+```cpp
+vhdl_fe::elaborator elab(parser);
+elab.add_design_files(files);
+elab.resolve_references("top_config", "work"); // Also accepts "library.top_config".
+auto const& roots = elab.get_elaborated_top_modules();
+```
+
+Without a configuration argument, roots use the existing top-entity discovery
+and default architecture selection. `get_top_modules()` returns source entities;
+`get_elaborated_top_modules()` returns the effective instance hierarchy. Each
+node holds its label, source statement, binding, and children. The binding's
+`entity_ref`, `architecture_ref`, and `configuration_ref` describe that instance;
+`binding_ref` retains its binding indication and generic/port maps. An open
+binding has `is_open` set and no bound entity or children. Block and generate
+scopes also appear as hierarchy nodes, with no entity binding.
+
+Configuration declarations apply recursively to selected instances, including
+named, `all`, and `others` selectors. Effective bindings do not overwrite shared
+architecture ASTs, so two instances can use different configurations. Use
+`validate_elaborated_hierarchy(roots)` to check effective bindings;
+`validate_resolved_ast(files)` checks the source AST and its default/local
+bindings. The hierarchy remains structural: generate conditions, iteration
+indices and generic values are not evaluated or unrolled. Recursive architecture expansion is
+diagnosed rather than expanded indefinitely. Hierarchy references remain valid
+until the next `resolve_references()` call; source AST pointers are parser-owned.
+
 ## Parser test plan
 
 The [IEEE 1076-2008 parser test plan](docs/vhdl-2008-parser-test-plan.md)

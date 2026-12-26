@@ -101,6 +101,7 @@ const std::vector<ast::error_data>& elaborator::get_diagnostics() const { return
 
 void elaborator::add_design_files(std::vector<ast::design_file*> const& file_set) {
     std::unique_lock<std::mutex> lock(files_mtx);
+    diagnostics.resize(registration_diagnostic_count);
     auto register_design_unit = [this](auto* node, const std::string& key, const char* kind, auto& map) {
         auto [it, inserted] = map.emplace(key, node);
         if(!inserted && it->second != node) {
@@ -172,15 +173,22 @@ void elaborator::add_design_files(std::vector<ast::design_file*> const& file_set
                 unit);
         }
     }
+    registration_diagnostic_count = diagnostics.size();
 }
 
-void elaborator::resolve_references() {
+void elaborator::resolve_references(const std::string& configuration, const std::string& library) {
+    diagnostics.resize(registration_diagnostic_count);
+    elaborated_top_modules.clear();
+    selected_configuration = nullptr;
     instantiated_entities.clear();
     reference_resolver(*this).run();
-    linker(*this).run();
+    linker(*this).run(configuration, library);
 }
 
 std::vector<ast::entity_declaration*> elaborator::get_top_modules() const {
+    if(selected_configuration)
+        return selected_configuration->entity_ref ? std::vector<ast::entity_declaration*>{selected_configuration->entity_ref}
+                                                  : std::vector<ast::entity_declaration*>{};
     std::vector<ast::entity_declaration*> result;
     std::unordered_set<ast::entity_declaration*> seen;
 

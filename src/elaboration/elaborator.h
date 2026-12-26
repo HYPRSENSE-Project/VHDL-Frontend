@@ -21,11 +21,25 @@ struct elaboration_diagnostic {
     std::string message;
 };
 
+// Effective bindings belong to an instance, not to the shared architecture AST.
+// Block/generate scopes have source set and no entity binding. Generate bodies
+// are represented structurally; generic evaluation and loop unrolling are separate.
+struct elaborated_instance {
+    std::string label;
+    const ast::concurrent_statement* source{nullptr};
+    ast::component_instantiation_statement binding{};
+    bool is_open{false};
+    std::vector<elaborated_instance> children;
+};
+
 struct elaborator {
     elaborator(parser::parser& p);
 
     void add_design_files(std::vector<ast::design_file*> const&);
-    void resolve_references();
+    void resolve_references(const std::string& configuration = {}, const std::string& library = "work");
+    // Valid until the next resolve_references() call. AST pointers remain parser-owned.
+    const std::vector<elaborated_instance>& get_elaborated_top_modules() const { return elaborated_top_modules; }
+
     std::vector<ast::entity_declaration*> get_top_modules() const;
     const std::vector<ast::error_data>& get_diagnostics() const;
 
@@ -58,8 +72,11 @@ private:
     std::unordered_map<std::string, ast::package_body*> package_bodies_by_key;
     std::unordered_map<std::string, ast::context_declaration*> contexts_by_key;
 
+    std::vector<elaborated_instance> elaborated_top_modules;
+    ast::configuration_declaration* selected_configuration{nullptr};
     std::unordered_set<ast::entity_declaration*> instantiated_entities;
     std::vector<ast::error_data> diagnostics;
+    size_t registration_diagnostic_count{0};
     std::mutex files_mtx;
 };
 } // namespace vhdl_fe

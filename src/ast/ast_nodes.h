@@ -1001,6 +1001,9 @@ struct component_instantiation_statement : public source_loc {
     std::vector<association_element*> generic_map;
     std::vector<association_element*> port_map;
     // elaborated members
+    // Binding indication from a local specification, or the effective
+    // component configuration in an elaborated_instance binding copy.
+    binding_indication* binding_ref{nullptr};
     component_declaration* component_ref{nullptr};
     entity_declaration* entity_ref{nullptr};
     architecture_body* architecture_ref{nullptr};

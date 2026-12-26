@@ -457,12 +457,16 @@ TEST_CASE("binding.configuration.use_entity_single_architecture", "[multi-file][
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
-    elab.resolve_references();
+    elab.resolve_references("top_config_useentity_1i1a_conf");
     auto elab_diags = elab.get_diagnostics();
     REQUIRE(elab_diags.size() == 0);
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 1);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_useentity_1i1a");
@@ -487,7 +491,7 @@ TEST_CASE("binding.configuration.use_entity_single_architecture", "[multi-file][
     REQUIRE(concurrent_statement != nullptr);
     REQUIRE(concurrent_statement->label == "u_lu");
 
-    auto const* inst = std::get<ast::component_instantiation_statement*>(concurrent_statement->statement);
+    auto const* inst = &hierarchy[0].children[0].binding;
     REQUIRE(inst != nullptr);
     REQUIRE(inst->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst->unit_name == "lu_4bit_1a");
@@ -516,12 +520,16 @@ TEST_CASE("binding.configuration.use_entity_explicit_architecture", "[multi-file
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
-    elab.resolve_references();
+    elab.resolve_references("top_config_useentity_1i4a_conf");
     auto elab_diags = elab.get_diagnostics();
     REQUIRE(elab_diags.size() == 0);
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 1);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_useentity_1i4a");
@@ -544,7 +552,7 @@ TEST_CASE("binding.configuration.use_entity_explicit_architecture", "[multi-file
     REQUIRE(concurrent_statement != nullptr);
     REQUIRE(concurrent_statement->label == "u_lu");
 
-    auto const* inst = std::get<ast::component_instantiation_statement*>(concurrent_statement->statement);
+    auto const* inst = &hierarchy[0].children[0].binding;
     REQUIRE(inst != nullptr);
     REQUIRE(inst->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst->unit_name == "lu_4bit_4a");
@@ -573,12 +581,16 @@ TEST_CASE("binding.configuration.selector_all", "[multi-file][binding][configura
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
-    elab.resolve_references();
+    elab.resolve_references("top_config_useentity_2i4a_conf");
     auto elab_diags = elab.get_diagnostics();
     REQUIRE(elab_diags.size() == 0);
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 2);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_useentity_2i4a");
@@ -602,7 +614,7 @@ TEST_CASE("binding.configuration.selector_all", "[multi-file][binding][configura
     REQUIRE(concurrent_statement0 != nullptr);
     REQUIRE(concurrent_statement0->label == "u_lu0");
 
-    auto const* inst0 = std::get<ast::component_instantiation_statement*>(concurrent_statement0->statement);
+    auto const* inst0 = &hierarchy[0].children[0].binding;
     REQUIRE(inst0 != nullptr);
     REQUIRE(inst0->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst0->unit_name == "lu_4bit_4a");
@@ -623,7 +635,7 @@ TEST_CASE("binding.configuration.selector_all", "[multi-file][binding][configura
     REQUIRE(concurrent_statement1 != nullptr);
     REQUIRE(concurrent_statement1->label == "u_lu1");
 
-    auto const* inst1 = std::get<ast::component_instantiation_statement*>(concurrent_statement1->statement);
+    auto const* inst1 = &hierarchy[0].children[1].binding;
     REQUIRE(inst1 != nullptr);
     REQUIRE(inst1->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst1->unit_name == "lu_4bit_4a");
@@ -655,12 +667,16 @@ TEST_CASE("binding.configuration.selector_others", "[multi-file][binding][config
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
-    elab.resolve_references();
+    elab.resolve_references("top_config_useentity_3i4a_conf");
     auto elab_diags = elab.get_diagnostics();
     REQUIRE(elab_diags.size() == 0);
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 3);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_useentity_3i4a");
@@ -684,7 +700,7 @@ TEST_CASE("binding.configuration.selector_others", "[multi-file][binding][config
     REQUIRE(concurrent_statement0 != nullptr);
     REQUIRE(concurrent_statement0->label == "u_lu0");
 
-    auto const* inst0 = std::get<ast::component_instantiation_statement*>(concurrent_statement0->statement);
+    auto const* inst0 = &hierarchy[0].children[0].binding;
     REQUIRE(inst0 != nullptr);
     REQUIRE(inst0->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst0->unit_name == "lu_4bit_4a");
@@ -705,7 +721,7 @@ TEST_CASE("binding.configuration.selector_others", "[multi-file][binding][config
     REQUIRE(concurrent_statement1 != nullptr);
     REQUIRE(concurrent_statement1->label == "u_lu1");
 
-    auto const* inst1 = std::get<ast::component_instantiation_statement*>(concurrent_statement1->statement);
+    auto const* inst1 = &hierarchy[0].children[1].binding;
     REQUIRE(inst1 != nullptr);
     REQUIRE(inst1->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst1->unit_name == "lu_4bit_4a");
@@ -726,7 +742,7 @@ TEST_CASE("binding.configuration.selector_others", "[multi-file][binding][config
     REQUIRE(concurrent_statement2 != nullptr);
     REQUIRE(concurrent_statement2->label == "u_lu2");
 
-    auto const* inst2 = std::get<ast::component_instantiation_statement*>(concurrent_statement2->statement);
+    auto const* inst2 = &hierarchy[0].children[2].binding;
     REQUIRE(inst2 != nullptr);
     REQUIRE(inst2->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst2->unit_name == "lu_4bit_4a");
@@ -760,12 +776,16 @@ TEST_CASE("binding.configuration.use_configuration", "[multi-file][binding][conf
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
-    elab.resolve_references();
+    elab.resolve_references("top_config_useconfig_1i4a_conf");
     auto elab_diags = elab.get_diagnostics();
     REQUIRE(elab_diags.size() == 0);
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 3], files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 1);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_useconfig_1i4a");
@@ -788,7 +808,7 @@ TEST_CASE("binding.configuration.use_configuration", "[multi-file][binding][conf
     REQUIRE(concurrent_statement != nullptr);
     REQUIRE(concurrent_statement->label == "u_lu");
 
-    auto const* inst = std::get<ast::component_instantiation_statement*>(concurrent_statement->statement);
+    auto const* inst = &hierarchy[0].children[0].binding;
     REQUIRE(inst != nullptr);
     REQUIRE(inst->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(inst->unit_name == "lu_4bit_4a");
@@ -824,6 +844,10 @@ TEST_CASE("binding.configuration.direct_simple", "[multi-file][binding][configur
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 1);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_directconfig_1i4a");
@@ -841,7 +865,7 @@ TEST_CASE("binding.configuration.direct_simple", "[multi-file][binding][configur
     REQUIRE(concurrent_statement != nullptr);
     REQUIRE(concurrent_statement->label == "u_lu");
 
-    auto const* inst = std::get<ast::component_instantiation_statement*>(concurrent_statement->statement);
+    auto const* inst = &hierarchy[0].children[0].binding;
     REQUIRE(inst != nullptr);
     REQUIRE(inst->unit_kind == ast::instantiated_unit_kind_e::CONFIGURATION);
     REQUIRE(inst->unit_name == "work.lu_4bit_4a_conf");
@@ -876,6 +900,10 @@ TEST_CASE("binding.configuration.direct_nested", "[multi-file][binding][configur
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 1);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_directconfig_nested_1i4a");
@@ -888,7 +916,7 @@ TEST_CASE("binding.configuration.direct_nested", "[multi-file][binding][configur
     REQUIRE(top_statement != nullptr);
     REQUIRE(top_statement->label == "u_mid");
 
-    auto const* mid_inst = std::get<ast::component_instantiation_statement*>(top_statement->statement);
+    auto const* mid_inst = &hierarchy[0].children[0].binding;
     REQUIRE(mid_inst != nullptr);
     REQUIRE(mid_inst->unit_kind == ast::instantiated_unit_kind_e::CONFIGURATION);
     REQUIRE(mid_inst->configuration_ref != nullptr);
@@ -905,7 +933,8 @@ TEST_CASE("binding.configuration.direct_nested", "[multi-file][binding][configur
     REQUIRE(mid_statement != nullptr);
     REQUIRE(mid_statement->label == "u_lu");
 
-    auto const* lu_inst = std::get<ast::component_instantiation_statement*>(mid_statement->statement);
+    REQUIRE(hierarchy[0].children[0].children.size() == 1);
+    auto const* lu_inst = &hierarchy[0].children[0].children[0].binding;
     REQUIRE(lu_inst != nullptr);
     REQUIRE(lu_inst->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(lu_inst->entity_ref != nullptr);
@@ -927,12 +956,16 @@ TEST_CASE("binding.configuration.use_configuration_nested", "[multi-file][bindin
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
-    elab.resolve_references();
+    elab.resolve_references("top_config_useconfig_nested_1i4a_conf");
     auto elab_diags = elab.get_diagnostics();
     REQUIRE(elab_diags.size() == 0);
     auto validation_diags = vhdl_fe::validate_resolved_ast({files[files.size() - 3], files[files.size() - 2], files.back()});
     REQUIRE(validation_diags.size() == 0);
 
+    auto const& hierarchy = elab.get_elaborated_top_modules();
+    REQUIRE(hierarchy.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(hierarchy).empty());
+    REQUIRE(hierarchy[0].children.size() == 1);
     auto top_units = elab.get_top_modules();
     REQUIRE(top_units.size() == 1);
     REQUIRE(top_units[0]->identifier == "top_config_useconfig_nested_1i4a");
@@ -945,7 +978,7 @@ TEST_CASE("binding.configuration.use_configuration_nested", "[multi-file][bindin
     REQUIRE(top_statement != nullptr);
     REQUIRE(top_statement->label == "u_mid");
 
-    auto const* mid_inst = std::get<ast::component_instantiation_statement*>(top_statement->statement);
+    auto const* mid_inst = &hierarchy[0].children[0].binding;
     REQUIRE(mid_inst != nullptr);
     REQUIRE(mid_inst->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(mid_inst->configuration_ref != nullptr);
@@ -962,7 +995,8 @@ TEST_CASE("binding.configuration.use_configuration_nested", "[multi-file][bindin
     REQUIRE(mid_statement != nullptr);
     REQUIRE(mid_statement->label == "u_lu");
 
-    auto const* lu_inst = std::get<ast::component_instantiation_statement*>(mid_statement->statement);
+    REQUIRE(hierarchy[0].children[0].children.size() == 1);
+    auto const* lu_inst = &hierarchy[0].children[0].children[0].binding;
     REQUIRE(lu_inst != nullptr);
     REQUIRE(lu_inst->unit_kind == ast::instantiated_unit_kind_e::COMPONENT);
     REQUIRE(lu_inst->entity_ref != nullptr);
@@ -970,4 +1004,489 @@ TEST_CASE("binding.configuration.use_configuration_nested", "[multi-file][bindin
     REQUIRE(lu_inst->entity_ref->architectures.size() == 4);
     REQUIRE(lu_inst->architecture_ref != nullptr);
     REQUIRE(lu_inst->architecture_ref->identifier == "xor_arch");
+}
+
+TEST_CASE("binding.configuration.scope", "[binding][configuration][scope]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    // Register the configuration first to exercise independence from input order.
+    std::string block_name = "selected";
+    std::string nested_name = "b";
+    std::string component_name = "leaf";
+    bool inner_has_component = true;
+    SECTION("selected architecture, nested block, generate, and bound architecture") {}
+    SECTION("unknown architecture is diagnosed") { block_name = "missing_arch"; }
+    SECTION("unknown block is diagnosed") { nested_name = "missing_block"; }
+    SECTION("missing component remains unresolved") { component_name = "missing_component"; }
+    SECTION("bound architecture does not inherit enclosing component declarations") { inner_has_component = false; }
+    auto* config_file = parser.parse_str("configuration scoped of top is for " + block_name + R"(
+            for all : leaf use entity work.leaf(gates); end for;
+            for )" + nested_name + R"(
+                for all : )" + component_name +
+                                             R"( use entity work.leaf(gates); end for;
+            end for;
+            for g(0)
+                for all : leaf use entity work.leaf(gates); end for;
+            end for;
+            for u_mid : middle
+                use entity work.middle(inner);
+                for inner
+                    for all : leaf use entity work.leaf(gates); end for;
+                end for;
+            end for;
+        end for; end configuration;)",
+                                         parser::encoding::UTF_8, "work");
+    files.push_back(config_file);
+    auto* design = parser.parse_str(std::string(R"(
+        entity leaf is end entity;
+        architecture gates of leaf is begin end architecture;
+        entity middle is end entity;
+        architecture inner of middle is
+        )") + (inner_has_component ? "component leaf is end component;" : "") +
+                                        R"(
+        begin
+        end architecture;
+        entity top is end entity;
+        architecture selected of top is
+            component leaf is end component;
+            component middle is end component;
+        begin
+            u_leaf : leaf;
+            u_mid : middle;
+            b : block
+                component leaf is end component;
+            begin
+                u_leaf : leaf;
+            end block;
+            g : for i in 0 to 1 generate
+                component leaf is end component;
+            begin
+                u_leaf : leaf;
+            end generate;
+        end architecture;
+        architecture other of top is
+            component leaf is end component;
+        begin
+            u_leaf : leaf;
+        end architecture;
+    )",
+                                    parser::encoding::UTF_8, "work");
+    files.push_back(design);
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references();
+    auto const& diagnostics = elab.get_diagnostics();
+    if(block_name == "missing_arch" || nested_name == "missing_block") {
+        REQUIRE(diagnostics.size() == 1);
+        CHECK(diagnostics[0].message.find(block_name == "missing_arch" ? block_name : nested_name) != std::string::npos);
+        return;
+    }
+    REQUIRE(diagnostics.empty());
+    auto validation = vhdl_fe::validate_resolved_ast({config_file});
+    if(component_name == "missing_component" || !inner_has_component) {
+        REQUIRE(validation.size() == 1);
+        CHECK(validation[0].message == "unresolved component specification: " + (inner_has_component ? component_name : "leaf"));
+        return;
+    }
+    REQUIRE(validation.empty());
+
+    auto* config = std::get<ast::configuration_declaration*>(config_file->units.back());
+    REQUIRE(config != nullptr);
+    auto* outer_config = config->block_config;
+    REQUIRE(outer_config != nullptr);
+    REQUIRE(outer_config->configuration_items.size() == 4);
+    ast::architecture_body* selected = nullptr;
+    ast::architecture_body* inner = nullptr;
+    for(auto const& unit : design->units) {
+        if(auto arch = std::get_if<ast::architecture_body*>(&unit)) {
+            if((*arch)->identifier == "selected")
+                selected = *arch;
+            if((*arch)->identifier == "inner")
+                inner = *arch;
+        }
+    }
+    REQUIRE(selected != nullptr);
+    REQUIRE(inner != nullptr);
+    auto* outer_component = std::get<ast::component_configuration*>(outer_config->configuration_items[0]);
+    CHECK(outer_component->component_spec->component_ref == std::get<ast::component_declaration*>(selected->block_declarative_items[0]));
+    auto* block = std::get<ast::block_statement*>(selected->concurrent_statements[2]->statement);
+    auto* block_config = std::get<ast::block_configuration*>(outer_config->configuration_items[1]);
+    auto* block_component = std::get<ast::component_configuration*>(block_config->configuration_items[0]);
+    CHECK(block_component->component_spec->component_ref == std::get<ast::component_declaration*>(block->block_declarative_items[0]));
+    auto* generate = std::get<ast::for_generate_statement*>(selected->concurrent_statements[3]->statement);
+    auto* generate_config = std::get<ast::block_configuration*>(outer_config->configuration_items[2]);
+    auto* generate_component = std::get<ast::component_configuration*>(generate_config->configuration_items[0]);
+    CHECK(generate_component->component_spec->component_ref ==
+          std::get<ast::component_declaration*>(generate->body.block_declarative_items[0]));
+    auto* middle_config = std::get<ast::component_configuration*>(outer_config->configuration_items[3]);
+    REQUIRE(middle_config->block_config != nullptr);
+    auto* inner_component = std::get<ast::component_configuration*>(middle_config->block_config->configuration_items[0]);
+    CHECK(inner_component->component_spec->component_ref == std::get<ast::component_declaration*>(inner->block_declarative_items[0]));
+}
+
+TEST_CASE("binding.configuration.interface_scope", "[binding][configuration][scope]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    auto* design = parser.parse_str(R"(
+        entity impl is
+            generic (width : integer := 1);
+            port (a : in bit);
+        end entity;
+        architecture rtl of impl is begin end architecture;
+        entity top is end entity;
+        architecture rtl of top is
+            constant n : integer := 42;
+            signal p : bit;
+            component socket is
+                generic (n : integer := 1);
+                port (p : in bit);
+            end component;
+        begin
+        end architecture;
+        configuration scoped of top is
+            for rtl
+                for all : socket
+                    use entity work.impl(rtl)
+                        generic map (width => n)
+                        port map (a => p);
+                end for;
+            end for;
+        end configuration;
+    )",
+                                    parser::encoding::UTF_8, "work");
+    files.push_back(design);
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references();
+    REQUIRE(elab.get_diagnostics().empty());
+    auto validation = vhdl_fe::validate_resolved_ast({design});
+    for(auto const& diagnostic : validation)
+        UNSCOPED_INFO(diagnostic.message);
+    REQUIRE(validation.empty());
+    auto* config = std::get<ast::configuration_declaration*>(design->units.back());
+    auto* component = std::get<ast::component_configuration*>(config->block_config->configuration_items[0]);
+    auto* declaration = component->component_spec->component_ref;
+    REQUIRE(declaration != nullptr);
+    auto* generic = component->binding->generic_map[0];
+    auto* port = component->binding->port_map[0];
+    auto* generic_expr = std::get<ast::simple_expression*>(generic->act_designator->expr);
+    auto* port_expr = std::get<ast::simple_expression*>(port->act_designator->expr);
+    CHECK(std::get<ast::name_node*>(generic_expr->first_primary)->resolved_ref ==
+          std::visit([](auto* ref) -> ast::declaration_ref { return ref; }, declaration->generic_list[0]));
+    CHECK(std::get<ast::name_node*>(port_expr->first_primary)->resolved_ref ==
+          std::visit([](auto* ref) -> ast::declaration_ref { return ref; }, declaration->port_list[0]));
+}
+
+TEST_CASE("binding.configuration.instance_isolation", "[binding][configuration][hierarchy]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    auto* design = parser.parse_str(R"(
+        entity leaf is end entity;
+        architecture slow of leaf is begin end architecture;
+        architecture fast of leaf is begin end architecture;
+        entity middle is end entity;
+        architecture rtl of middle is
+            component leaf is end component;
+        begin
+            u_leaf : leaf;
+        end architecture;
+        configuration slow_mid of middle is
+            for rtl
+                for all : leaf use entity work.leaf(slow); end for;
+            end for;
+        end configuration;
+        configuration fast_mid of middle is
+            for rtl
+                for all : leaf use entity work.leaf(fast); end for;
+            end for;
+        end configuration;
+        entity top is end entity;
+        architecture rtl of top is
+            component middle is end component;
+        begin
+            u0 : middle;
+            u1 : middle;
+            direct : configuration work.fast_mid;
+        end architecture;
+        configuration selected of top is
+            for rtl
+                for u0 : middle use configuration work.slow_mid; end for;
+                for others : middle use configuration work.fast_mid; end for;
+            end for;
+        end configuration;
+        configuration alternative of top is
+            for rtl
+                for all : middle use configuration work.fast_mid; end for;
+            end for;
+        end configuration;
+    )",
+                                    parser::encoding::UTF_8, "devices");
+    REQUIRE(design != nullptr);
+    files.push_back(design);
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references("DEVICES.SELECTED");
+    for(auto const& diagnostic : elab.get_diagnostics())
+        UNSCOPED_INFO(diagnostic.message);
+    REQUIRE(elab.get_diagnostics().empty());
+    REQUIRE(vhdl_fe::validate_resolved_ast({design}).empty());
+    auto selected = elab.get_elaborated_top_modules();
+    REQUIRE(selected.size() == 1);
+    REQUIRE(selected[0].binding.configuration_ref != nullptr);
+    REQUIRE(selected[0].binding.configuration_ref->identifier == "selected");
+    auto const& instances = selected[0].children;
+    REQUIRE(instances.size() == 3);
+    REQUIRE(instances[0].binding.architecture_ref == instances[1].binding.architecture_ref);
+    for(auto const& instance : instances)
+        REQUIRE(instance.children.size() == 1);
+    CHECK(instances[0].children[0].binding.architecture_ref->identifier == "slow");
+    CHECK(instances[1].children[0].binding.architecture_ref->identifier == "fast");
+    CHECK(instances[2].children[0].binding.architecture_ref->identifier == "fast");
+    REQUIRE(instances[0].children[0].binding.binding_ref != nullptr);
+    CHECK(instances[0].children[0].binding.binding_ref->architecture_ref->identifier == "slow");
+    auto* shared_leaf =
+        std::get<ast::component_instantiation_statement*>(instances[0].binding.architecture_ref->concurrent_statements[0]->statement);
+    CHECK(shared_leaf->architecture_ref->identifier == "fast");
+    CHECK(shared_leaf->binding_ref == nullptr);
+
+    elab.resolve_references("alternative", "devices");
+    REQUIRE(elab.get_diagnostics().empty());
+    auto const& alternative = elab.get_elaborated_top_modules();
+    REQUIRE(alternative.size() == 1);
+    REQUIRE(alternative[0].children.size() == 3);
+    CHECK(alternative[0].children[0].children[0].binding.architecture_ref->identifier == "fast");
+    CHECK(instances[0].children[0].binding.architecture_ref->identifier == "slow");
+    CHECK(alternative[0].binding.entity_ref->architectures.size() == 1);
+
+    elab.resolve_references();
+    REQUIRE(elab.get_diagnostics().empty());
+    auto const& defaults = elab.get_elaborated_top_modules();
+    REQUIRE(defaults.size() == 1);
+    CHECK(defaults[0].binding.configuration_ref == nullptr);
+    CHECK(defaults[0].children[0].children[0].binding.architecture_ref->identifier == "fast");
+
+    elab.resolve_references("missing", "devices");
+    REQUIRE(elab.get_elaborated_top_modules().empty());
+    REQUIRE(elab.get_diagnostics().size() == 1);
+    CHECK(elab.get_diagnostics()[0].message == "cannot resolve configuration missing");
+    elab.resolve_references("selected", "devices");
+    REQUIRE(elab.get_diagnostics().empty());
+}
+
+TEST_CASE("binding.configuration.nested_blocks", "[binding][configuration][hierarchy]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    files.push_back(parser.parse_str(R"(
+        entity leaf is end entity;
+        architecture selected of leaf is begin end architecture;
+        architecture fallback of leaf is begin end architecture;
+        entity middle is end entity;
+        architecture rtl of middle is component leaf is end component;
+        begin u_leaf : leaf; end architecture;
+        entity top is end entity;
+        architecture rtl of top is component middle is end component;
+        begin
+            u_mid : middle;
+            b : block
+                component leaf is end component;
+            begin
+                u_leaf : leaf;
+                direct : entity work.leaf(fallback);
+            end block;
+            g : for i in 0 to 1 generate
+                component leaf is end component;
+            begin u_leaf : leaf; end generate;
+        end architecture;
+        configuration selected of top is
+            for rtl
+                for u_mid : middle
+                    use entity work.middle(rtl);
+                    for rtl
+                        for all : leaf use entity work.leaf(selected); end for;
+                    end for;
+                end for;
+                for b
+                    for all : leaf use entity work.leaf(selected); end for;
+                end for;
+                for g
+                    for all : leaf use entity work.leaf(selected); end for;
+                end for;
+            end for;
+        end configuration;
+    )",
+                                     parser::encoding::UTF_8, "work"));
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references("selected");
+    REQUIRE(elab.get_diagnostics().empty());
+    REQUIRE(vhdl_fe::validate_resolved_ast({files.back()}).empty());
+    auto const& roots = elab.get_elaborated_top_modules();
+    REQUIRE(roots.size() == 1);
+    auto const& scopes = roots[0].children;
+    REQUIRE(scopes.size() == 3);
+    for(auto const& scope : scopes) {
+        REQUIRE_FALSE(scope.children.empty());
+        REQUIRE(scope.children[0].binding.architecture_ref != nullptr);
+        CHECK(scope.children[0].binding.architecture_ref->identifier == "selected");
+    }
+    REQUIRE(scopes[1].children.size() == 2);
+    CHECK(scopes[1].children[1].binding.architecture_ref->identifier == "fallback");
+}
+
+TEST_CASE("binding.configuration.open_and_local_specifications", "[binding][configuration][hierarchy]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    auto* design = parser.parse_str(R"(
+        entity leaf is end entity;
+        architecture chosen of leaf is begin end architecture;
+        architecture fallback of leaf is begin end architecture;
+        entity top is end entity;
+        architecture rtl of top is
+            component leaf is end component;
+            for u0 : leaf use entity work.leaf(chosen);
+            for others : leaf use open;
+        begin
+            u0 : leaf;
+            u1 : leaf;
+        end architecture;
+        configuration selected of top is
+            for rtl
+                for u0 : leaf use open; end for;
+                for others : leaf use entity work.leaf(chosen); end for;
+            end for;
+        end configuration;
+    )",
+                                    parser::encoding::UTF_8, "work");
+    files.push_back(design);
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references();
+    REQUIRE(elab.get_diagnostics().empty());
+    REQUIRE(vhdl_fe::validate_resolved_ast({design}).empty());
+    auto const& defaults = elab.get_elaborated_top_modules();
+    REQUIRE(defaults.size() == 1);
+    REQUIRE(defaults[0].children.size() == 2);
+    CHECK(defaults[0].children[0].binding.architecture_ref->identifier == "chosen");
+    CHECK(defaults[0].children[1].is_open);
+    CHECK(defaults[0].children[1].binding.entity_ref == nullptr);
+
+    elab.resolve_references("selected");
+    REQUIRE(elab.get_diagnostics().empty());
+    auto const& selected = elab.get_elaborated_top_modules();
+    REQUIRE(selected.size() == 1);
+    REQUIRE(selected[0].children.size() == 2);
+    CHECK(selected[0].children[0].is_open);
+    CHECK(selected[0].children[0].binding.entity_ref == nullptr);
+    CHECK(selected[0].children[0].children.empty());
+    CHECK_FALSE(selected[0].children[1].is_open);
+    REQUIRE(selected[0].children[1].binding.architecture_ref != nullptr);
+    CHECK(selected[0].children[1].binding.architecture_ref->identifier == "chosen");
+}
+
+TEST_CASE("binding.configuration.invalid_selectors", "[binding][configuration][hierarchy]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    std::string configurations;
+    SECTION("unknown instance label") { configurations = "for missing : leaf use entity work.leaf(rtl); end for;"; }
+    SECTION("overlapping selectors") {
+        configurations = "for u0 : leaf use entity work.leaf(rtl); end for; "
+                         "for all : leaf use entity work.leaf(rtl); end for;";
+    }
+    files.push_back(parser.parse_str(R"(
+        entity leaf is end entity;
+        architecture rtl of leaf is begin end architecture;
+        entity top is end entity;
+        architecture rtl of top is component leaf is end component;
+        begin u0 : leaf; end architecture;
+        configuration selected of top is for rtl
+    )" + configurations + " end for; end configuration;",
+                                     parser::encoding::UTF_8, "work"));
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references("selected");
+    REQUIRE(elab.get_diagnostics().size() == 1);
+    CHECK(elab.get_diagnostics()[0].message == (configurations.find("missing") != std::string::npos
+                                                    ? "cannot resolve configured instance: missing"
+                                                    : "overlapping component configurations for instance: u0"));
+}
+
+TEST_CASE("binding.configuration.recursive_hierarchy", "[binding][configuration][hierarchy]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    files.push_back(parser.parse_str(R"(
+        entity top is end entity;
+        architecture rtl of top is component top is end component;
+        begin u_self : top; end architecture;
+        configuration selected of top is for rtl end for; end configuration;
+    )",
+                                     parser::encoding::UTF_8, "work"));
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references("selected");
+    REQUIRE(elab.get_diagnostics().size() == 1);
+    CHECK(elab.get_diagnostics()[0].message == "recursive instance hierarchy is not supported: u_self");
+    REQUIRE(elab.get_elaborated_top_modules().size() == 1);
+    REQUIRE(elab.get_elaborated_top_modules()[0].children.size() == 1);
+    CHECK(elab.get_elaborated_top_modules()[0].children[0].children.empty());
+}
+
+TEST_CASE("binding.configuration.mapped_component", "[binding][configuration][hierarchy]") {
+    parser::parser parser;
+    auto files = parser.create_std_packages();
+    files.push_back(parser.parse_str(R"(
+        entity impl is
+            generic (width : integer := 1);
+            port (a : in bit);
+        end entity;
+        architecture rtl of impl is begin end architecture;
+        entity top is end entity;
+        architecture rtl of top is
+            signal input : bit;
+            component socket is
+                generic (n : integer := 1);
+                port (p : in bit);
+            end component;
+        begin
+            u0 : socket generic map (n => 4) port map (p => input);
+        end architecture;
+        configuration selected of top is
+            for rtl
+                for all : socket
+                    use entity work.impl(rtl) generic map (width => n) port map (a => p);
+                end for;
+            end for;
+        end configuration;
+    )",
+                                     parser::encoding::UTF_8, "work"));
+    vhdl_fe::elaborator elab(parser);
+    elab.add_design_files(files);
+    elab.resolve_references("selected");
+    REQUIRE(elab.get_diagnostics().empty());
+    auto const& roots = elab.get_elaborated_top_modules();
+    REQUIRE(roots.size() == 1);
+    REQUIRE(roots[0].children.size() == 1);
+    REQUIRE(vhdl_fe::validate_elaborated_hierarchy(roots).empty());
+    auto const& inst = roots[0].children[0].binding;
+    REQUIRE(inst.entity_ref != nullptr);
+    CHECK(inst.entity_ref->identifier == "impl");
+    REQUIRE(inst.component_ref != nullptr);
+    CHECK(inst.component_ref->identifier == "socket");
+    REQUIRE(inst.binding_ref != nullptr);
+    REQUIRE(inst.binding_ref->generic_map.size() == 1);
+    REQUIRE(inst.binding_ref->port_map.size() == 1);
+    auto* generic = inst.binding_ref->generic_map[0];
+    auto* port = inst.binding_ref->port_map[0];
+    CHECK(generic->formal_name == "width");
+    CHECK(port->formal_name == "a");
+    auto* generic_expr = std::get<ast::simple_expression*>(generic->act_designator->expr);
+    auto* port_expr = std::get<ast::simple_expression*>(port->act_designator->expr);
+    CHECK(std::get<ast::name_node*>(generic_expr->first_primary)->resolved_ref ==
+          std::visit([](auto* ref) -> ast::declaration_ref { return ref; }, inst.component_ref->generic_list[0]));
+    CHECK(std::get<ast::name_node*>(port_expr->first_primary)->resolved_ref ==
+          std::visit([](auto* ref) -> ast::declaration_ref { return ref; }, inst.component_ref->port_list[0]));
+    auto invalid = roots;
+    invalid[0].children[0].binding.architecture_ref = nullptr;
+    auto validation = vhdl_fe::validate_elaborated_hierarchy(invalid);
+    REQUIRE(validation.size() == 1);
+    CHECK(validation[0].message == "unresolved component binding architecture: socket");
 }

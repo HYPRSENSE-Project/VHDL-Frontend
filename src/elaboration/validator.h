@@ -9,6 +9,11 @@
 
 namespace vhdl_fe {
 
+struct elaborated_instance;
+
 std::vector<ast::error_data> validate_resolved_ast(const std::vector<ast::design_file*>& design_files);
+// Validate effective instance bindings; source AST bindings may differ when a
+// configuration declaration is selected.
+std::vector<ast::error_data> validate_elaborated_hierarchy(const std::vector<elaborated_instance>& roots);
 
 } // namespace vhdl_fe

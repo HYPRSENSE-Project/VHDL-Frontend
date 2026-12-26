@@ -65,7 +65,7 @@ std::pair<std::string, std::string> library_and_design_name(const std::string& l
     if(parts.empty())
         return {canonicalize(lib_name), {}};
     if(parts.size() >= 2)
-        return {parts[0], parts[1]};
+        return {parts[0] == "work" ? canonicalize(lib_name) : parts[0], parts[1]};
     return {canonicalize(lib_name), parts[0]};
 }
 
@@ -191,7 +191,7 @@ struct reference_resolver {
                     else if constexpr(std::is_same_v<T, ast::package_instantiation_declaration>)
                         resolve_package_instantiation(node);
                     else if constexpr(std::is_same_v<T, ast::configuration_declaration>)
-                        resolve_configuration(node);
+                        node->entity_ref = elab.find_entity(file_lib(node->my_file), node->name);
                     else if constexpr(std::is_same_v<T, ast::context_reference>)
                         resolve_context_reference(node, "work");
                 },
@@ -209,6 +209,13 @@ struct reference_resolver {
                         resolve_package_body(node);
                 },
                 unit);
+        }
+        // Configuration scopes depend on declarations in the configured architectures.
+        // Register their entity references above so direct configuration instances can
+        // still resolve their interfaces while the architectures are being visited.
+        for(const auto& unit : elab.primary_units) {
+            if(auto config = std::get_if<ast::configuration_declaration*>(&unit); config && *config)
+                resolve_configuration(*config);
         }
     }
 
@@ -410,7 +417,7 @@ struct reference_resolver {
         arch->primary_ref = elab.find_entity(root_sc.lib, name_text(arch->primary));
         scope prim_sc(&root_sc);
         if(arch->primary_ref) {
-            arch->primary_ref->architectures.push_back(arch);
+            append_unique(arch->primary_ref->architectures, arch);
             insert_interfaces(prim_sc, arch->primary_ref->generic_list);
             insert_interfaces(prim_sc, arch->primary_ref->port_list);
             insert_declarations(prim_sc, arch->primary_ref->entity_declarative_items);
@@ -439,7 +446,7 @@ struct reference_resolver {
         scope sc(&root_scope);
         body->package_ref = elab.find_package(sc.lib, body->identifier);
         if(body->package_ref) {
-            body->package_ref->body.push_back(body);
+            append_unique(body->package_ref->body, body);
             insert_interfaces(sc, body->package_ref->generic_list);
             insert_declarations(sc, body->package_ref->declarations);
         }
@@ -463,10 +470,9 @@ struct reference_resolver {
         scope sc;
         sc.lib = file_lib(config->my_file);
         apply_unit_use_clauses(sc, config->packages_in_scope);
-        config->entity_ref = elab.find_entity(sc.lib, config->name);
         insert_declarations(sc, config->declarative_items);
         resolve_declarations(sc, config->declarative_items);
-        resolve_block_configuration(sc, config->block_config);
+        resolve_architecture_configuration(sc, config->block_config, config->entity_ref);
     }
 
     void resolve_context(ast::context_declaration* context) {
@@ -630,7 +636,7 @@ struct reference_resolver {
                     resolve_interfaces(sc, node->port_list);
                 } else if constexpr(std::is_same_v<T, ast::configuration_specification>) {
                     resolve_component_specification(sc, node->component_spec);
-                    resolve_binding(sc, node->binding);
+                    resolve_binding(sc, node->binding, node->component_spec ? node->component_spec->component_ref : nullptr);
                 } else if constexpr(std::is_same_v<T, ast::type_declaration>) {
                     resolve_type_definition(sc, node->type);
                 } else if constexpr(std::is_same_v<T, ast::subtype_declaration>) {
@@ -1165,38 +1171,51 @@ struct reference_resolver {
         spec->component_ref = ref_as<ast::component_declaration>(lookup(sc, spec->name));
     }
 
-    void resolve_binding(scope& sc, ast::binding_indication* binding) {
+    void resolve_binding(scope& sc, ast::binding_indication* binding, ast::component_declaration* component = nullptr) {
         if(!binding || binding->type == ast::entity_aspect_e::OPEN)
             return;
 
+        scope actual{&sc};
+        if(component) {
+            insert_interfaces(actual, component->generic_list);
+            insert_interfaces(actual, component->port_list);
+        }
         if(binding->type == ast::entity_aspect_e::ENTITY) {
             binding->entity_ref = elab.find_entity(sc.lib, binding->unit_ref);
             binding->architecture_ref = elab.find_architecture(sc.lib, binding->unit_ref, binding->identifier);
             scope formal = make_interface_scope(sc.lib, binding->entity_ref, nullptr);
-            resolve_associations(sc, binding->generic_map, sc, &formal);
-            resolve_associations(sc, binding->port_map, sc, &formal);
+            resolve_associations(actual, binding->generic_map, actual, &formal);
+            resolve_associations(actual, binding->port_map, actual, &formal);
         } else if(binding->type == ast::entity_aspect_e::CONFIGURATION) {
             binding->configuration_ref = elab.find_configuration(sc.lib, binding->unit_ref);
             if(binding->configuration_ref)
                 binding->entity_ref = binding->configuration_ref->entity_ref;
+            scope formal = make_interface_scope(sc.lib, binding->entity_ref, nullptr);
+            resolve_associations(actual, binding->generic_map, actual, &formal);
+            resolve_associations(actual, binding->port_map, actual, &formal);
         }
     }
 
     ast::configuration_specification* find_matching_configuration(scope& sc, const std::string& label, const std::string& component_name) {
         const auto label_key = canonicalize(label);
-        const auto comp_key = canonicalize(component_name);
+        auto* component = ref_as<ast::component_declaration>(lookup(sc, component_name));
         for(scope* current = &sc; current; current = current->parent) {
+            ast::configuration_specification* others = nullptr;
             for(auto* config : current->configuration_specs) {
                 if(!config || !config->component_spec)
                     continue;
-                if(canonicalize(config->component_spec->name) != comp_key)
+                if(!component || config->component_spec->component_ref != component)
                     continue;
                 for(const auto& instantiation : config->component_spec->instantiations) {
                     const auto inst_key = canonicalize(instantiation);
-                    if(inst_key == label_key || is_all_name(inst_key) || is_others_name(inst_key))
+                    if(inst_key == label_key || is_all_name(inst_key))
                         return config;
+                    if(is_others_name(inst_key))
+                        others = config;
                 }
             }
+            if(others)
+                return others;
         }
         return nullptr;
     }
@@ -1205,6 +1224,11 @@ struct reference_resolver {
         if(!inst)
             return;
 
+        inst->binding_ref = nullptr;
+        inst->component_ref = nullptr;
+        inst->entity_ref = nullptr;
+        inst->architecture_ref = nullptr;
+        inst->configuration_ref = nullptr;
         if(inst->unit_kind == ast::instantiated_unit_kind_e::ENTITY) {
             inst->entity_ref = elab.find_entity(sc.lib, inst->unit_name);
             inst->architecture_ref = elab.find_architecture(sc.lib, inst->unit_name, inst->architecture_id);
@@ -1215,18 +1239,15 @@ struct reference_resolver {
         } else {
             inst->component_ref = ref_as<ast::component_declaration>(lookup(sc, inst->unit_name));
             if(auto* config = find_matching_configuration(sc, label, inst->unit_name)) {
-                resolve_binding(sc, config->binding);
+                inst->binding_ref = config->binding;
+                resolve_binding(sc, config->binding, inst->component_ref);
                 if(config->binding) {
                     inst->entity_ref = config->binding->entity_ref;
                     inst->architecture_ref = config->binding->architecture_ref;
                     inst->configuration_ref = config->binding->configuration_ref;
                 }
             }
-            // TODO: this needs to be done in a separate linking step
-            // if(!inst->entity_ref && inst->component_ref) {
-            //     inst->entity_ref = elab.find_entity(sc.lib, inst->component_ref->identifier);
-            //     inst->architecture_ref = elab.find_architecture(sc.lib, inst->component_ref->identifier, {});
-            // }
+            // Default bindings are supplied by the linker after reference resolution.
         }
 
         if(inst->configuration_ref && !inst->entity_ref)
@@ -1239,7 +1260,62 @@ struct reference_resolver {
         resolve_associations(sc, inst->port_map, sc, &formal);
     }
 
-    void resolve_block_configuration(scope& sc, ast::block_configuration* block) {
+    void resolve_architecture_configuration(scope& config_scope, ast::block_configuration* block, ast::entity_declaration* entity) {
+        if(!block || !block->block_spec || !entity)
+            return;
+        auto* arch = elab.find_architecture(file_lib(entity->my_file), entity->identifier, block->block_spec->label);
+        if(!arch)
+            return;
+
+        scope entity_scope{&config_scope};
+        entity_scope.lib = file_lib(entity->my_file);
+        apply_unit_use_clauses(entity_scope, entity->packages_in_scope);
+        insert_interfaces(entity_scope, entity->generic_list);
+        insert_interfaces(entity_scope, entity->port_list);
+        insert_declarations(entity_scope, entity->entity_declarative_items);
+        scope arch_scope{&entity_scope};
+        apply_unit_use_clauses(arch_scope, arch->packages_in_scope);
+        insert_declarations(arch_scope, arch->block_declarative_items);
+        resolve_block_configuration(arch_scope, block, arch->concurrent_statements, config_scope);
+    }
+
+    void resolve_nested_block_configuration(scope& sc, ast::block_configuration* block,
+                                            const std::vector<ast::concurrent_statement*>& statements, scope& config_scope) {
+        if(!block || !block->block_spec)
+            return;
+        const auto label = canonicalize(block->block_spec->label);
+        for(auto* stmt : statements) {
+            if(!stmt || canonicalize(stmt->label) != label)
+                continue;
+            bool found = false;
+            std::visit(
+                [this, &sc, block, &config_scope, &found](auto* node) {
+                    if(!node)
+                        return;
+                    using T = std::decay_t<decltype(*node)>;
+                    scope child{&sc};
+                    if constexpr(std::is_same_v<T, ast::block_statement>) {
+                        insert_interfaces(child, node->generic_list);
+                        insert_interfaces(child, node->port_list);
+                        insert_declarations(child, node->block_declarative_items);
+                        resolve_block_configuration(child, block, node->concurrent_statements, config_scope);
+                        found = true;
+                    } else if constexpr(std::is_same_v<T, ast::for_generate_statement>) {
+                        insert_declarations(child, node->body.block_declarative_items);
+                        resolve_block_configuration(child, block, node->body.concurrent_statements, config_scope);
+                        found = true;
+                    }
+                },
+                stmt->statement);
+            if(found)
+                return;
+        }
+        elab.add_diagnostic(ast::error_data::error_kind_t::ELABORATIONERROR,
+                            "cannot resolve configuration block: " + block->block_spec->label);
+    }
+
+    void resolve_block_configuration(scope& sc, ast::block_configuration* block, const std::vector<ast::concurrent_statement*>& statements,
+                                     scope& config_scope) {
         if(!block)
             return;
         scope child{&sc};
@@ -1250,16 +1326,23 @@ struct reference_resolver {
             resolve_use_clause(use, child.lib);
         for(auto& item : block->configuration_items) {
             std::visit(
-                [this, &child](auto* node) {
+                [this, &child, &statements, &config_scope](auto* node) {
                     if(!node)
                         return;
                     using T = std::decay_t<decltype(*node)>;
                     if constexpr(std::is_same_v<T, ast::block_configuration>) {
-                        resolve_block_configuration(child, node);
+                        resolve_nested_block_configuration(child, node, statements, config_scope);
                     } else if constexpr(std::is_same_v<T, ast::component_configuration>) {
                         resolve_component_specification(child, node->component_spec);
-                        resolve_binding(child, node->binding);
-                        resolve_block_configuration(child, node->block_config);
+                        resolve_binding(child, node->binding, node->component_spec ? node->component_spec->component_ref : nullptr);
+                        if(node->block_config) {
+                            // A component's nested block configures the bound entity,
+                            // not a block in the enclosing architecture.
+                            auto* entity = node->binding ? node->binding->entity_ref : nullptr;
+                            if(!node->binding && node->component_spec && node->component_spec->component_ref)
+                                entity = elab.find_entity(child.lib, node->component_spec->component_ref->identifier);
+                            resolve_architecture_configuration(config_scope, node->block_config, entity);
+                        }
                     }
                 },
                 item);

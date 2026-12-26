@@ -2,6 +2,7 @@
 // Copyright (c) 2026 MINRES Technologies GmbH
 
 #include "validator.h"
+#include "elaborator.h"
 #include <cctype>
 #include <string_view>
 #include <syntax_error_logger.h>
@@ -77,8 +78,31 @@ public:
         return diagnostics;
     }
 
+    std::vector<ast::error_data> run_hierarchy(const std::vector<elaborated_instance>& roots) {
+        for(auto const& root : roots)
+            validate_instance(root);
+        return diagnostics;
+    }
+
 private:
     std::vector<ast::error_data> diagnostics;
+
+    void validate_instance(const elaborated_instance& instance) {
+        if(!instance.source) {
+            require_ptr(instance.binding.entity_ref, "unresolved hierarchy root entity", instance.label);
+            require_ptr(instance.binding.architecture_ref, "unresolved hierarchy root architecture", instance.label);
+        } else if(std::holds_alternative<ast::component_instantiation_statement*>(instance.source->statement)) {
+            auto binding = instance.binding;
+            ast::concurrent_statement statement{};
+            statement.statement = &binding;
+            validate_concurrent_statement(&statement);
+            if(!instance.is_open && binding.unit_kind == ast::instantiated_unit_kind_e::CONFIGURATION)
+                require_ptr(binding.architecture_ref, "unresolved configuration architecture", instance.label);
+            validate_binding(binding.binding_ref);
+        }
+        for(auto const& child : instance.children)
+            validate_instance(child);
+    }
 
     void add_unresolved(std::string what, const std::string& name, ast::source_loc* src = nullptr) {
         ast::source_loc loc;
@@ -667,8 +691,10 @@ private:
                             require_ptr(node->entity_ref, "unresolved configuration entity", node->unit_name);
                     } else {
                         require_ptr(node->component_ref, "unresolved component instantiation", node->unit_name);
-                        require_ptr(node->entity_ref, "unresolved component binding entity", node->unit_name);
-                        require_ptr(node->architecture_ref, "unresolved component binding architecture", node->unit_name);
+                        if(!node->binding_ref || node->binding_ref->type != ast::entity_aspect_e::OPEN) {
+                            require_ptr(node->entity_ref, "unresolved component binding entity", node->unit_name);
+                            require_ptr(node->architecture_ref, "unresolved component binding architecture", node->unit_name);
+                        }
                     }
                     const auto has_formal_scope = node->component_ref != nullptr || node->entity_ref != nullptr;
                     validate_associations(node->generic_map, has_formal_scope);
@@ -999,6 +1025,10 @@ private:
 
 std::vector<ast::error_data> validate_resolved_ast(const std::vector<ast::design_file*>& design_files) {
     return resolved_ast_validator{}.run(design_files);
+}
+
+std::vector<ast::error_data> validate_elaborated_hierarchy(const std::vector<elaborated_instance>& roots) {
+    return resolved_ast_validator{}.run_hierarchy(roots);
 }
 
 } // namespace vhdl_fe
