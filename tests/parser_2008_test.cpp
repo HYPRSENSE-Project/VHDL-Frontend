@@ -16,7 +16,10 @@
 
 namespace {
 using namespace vhdl_antlr;
-const auto fixture_root = std::filesystem::path(__FILE__).parent_path() / "inputs/parser_2008";
+const std::filesystem::path& fixture_root() {
+    static const auto path = std::filesystem::path(__FILE__).parent_path() / "inputs/parser_2008";
+    return path;
+}
 
 std::string read_source(const std::filesystem::path& path) {
     std::ifstream input(path, std::ios::binary);
@@ -38,6 +41,8 @@ struct collector : antlr4::BaseErrorListener {
 
 template <class T> std::string node_kind(T* node) {
     REQUIRE(node != nullptr);
+// Multiple AST types intentionally share the same display name.
+// NOLINTBEGIN(bugprone-branch-clone)
 #define KIND(Type, Name)                                                                                                                   \
     if constexpr(std::is_same_v<T, ast::Type>)                                                                                             \
         return Name;                                                                                                                       \
@@ -102,6 +107,7 @@ template <class T> std::string node_kind(T* node) {
         return {};
     }
 #undef KIND
+// NOLINTEND(bugprone-branch-clone)
 }
 template <class Range, class Fn> std::string joined(const Range& range, Fn fn) {
     std::string result;
@@ -329,7 +335,7 @@ void check_diagnostic(const collector& errors, const parser_2008_case& c) {
 TEST_CASE("2008 catalog: lexer and grammar phases", "[parser2008][catalog][lexer][grammar]") {
     for(const auto& c : parser_2008_cases) {
         DYNAMIC_SECTION(c.id << " / L,G") {
-            auto source = read_source(fixture_root / c.source);
+            auto source = read_source(fixture_root() / c.source);
             antlr4::ANTLRInputStream input(source);
             input.name = c.source;
             vhdlLexer lexer(&input);
@@ -374,7 +380,7 @@ TEST_CASE("2008 catalog: public AST and diagnostic phases", "[parser2008][catalo
     for(const auto& c : parser_2008_cases) {
         DYNAMIC_SECTION(c.id << " / A,file,string") {
             parser::parser from_string, from_file;
-            const auto path = fixture_root / c.source;
+            const auto path = fixture_root() / c.source;
             const auto source = read_source(path);
             if(std::string(c.grammar) == "accept") {
                 auto df = from_string.parse_str(source, parser::encoding::UTF_8, "work", c.source);
@@ -403,7 +409,7 @@ TEST_CASE("2008 static boundary is distinct from grammar acceptance", "[parser20
             DYNAMIC_SECTION(c.id << " / S") {
                 parser::parser parser;
                 auto files = parser.create_std_packages();
-                auto df = parser.parse_str(read_source(fixture_root / c.source), parser::encoding::UTF_8, "work", c.source);
+                auto df = parser.parse_str(read_source(fixture_root() / c.source), parser::encoding::UTF_8, "work", c.source);
                 REQUIRE(df);
                 files.push_back(df);
                 vhdl_fe::elaborator elab(parser);
@@ -521,7 +527,7 @@ TEST_CASE("2008 AST retains choices, timing, assignment modes and matching flags
     auto load = [](parser::parser& parser, const std::string& id) {
         for(const auto& c : parser_2008_cases)
             if(c.id == id)
-                return parser.parse_str(read_source(fixture_root / c.source), parser::encoding::UTF_8, "work", c.source);
+                return parser.parse_str(read_source(fixture_root() / c.source), parser::encoding::UTF_8, "work", c.source);
         throw std::runtime_error("Missing catalog ID: " + id);
     };
     SECTION("named and range aggregate choices") {

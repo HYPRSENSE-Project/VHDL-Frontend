@@ -78,6 +78,7 @@ struct parser {
      * @param source_name Source name used for diagnostics; defaults to `<string>`.
      * @return Pointer to the parsed design file.
      */
+    // NOLINTNEXTLINE(bugprone-easily-swappable-parameters): preserve the documented public API.
     ast::design_file* parse_str(const std::string& input_str, encoding enc, std::string lib_name, std::string source_name = "<string>") {
         antlr4::ANTLRInputStream input_stream(_to_utf8(input_str, enc));
         input_stream.name = source_name;

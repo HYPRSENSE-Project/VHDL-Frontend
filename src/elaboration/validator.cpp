@@ -104,6 +104,7 @@ private:
             validate_instance(child);
     }
 
+    // NOLINTNEXTLINE(bugprone-easily-swappable-parameters): diagnostic helpers take a message followed by the referenced name.
     void add_unresolved(std::string what, const std::string& name, ast::source_loc* src = nullptr) {
         ast::source_loc loc;
         if(src)
@@ -257,10 +258,7 @@ private:
                     validate_type_definition(node->type);
                 } else if constexpr(std::is_same_v<T, ast::subtype_declaration>) {
                     validate_subtype_indication(node->indication);
-                } else if constexpr(std::is_same_v<T, ast::constant_declaration>) {
-                    validate_subtype_indication(node->indication);
-                    validate_expression(node->expr);
-                } else if constexpr(std::is_same_v<T, ast::variable_declaration>) {
+                } else if constexpr(std::is_same_v<T, ast::constant_declaration> || std::is_same_v<T, ast::variable_declaration>) {
                     validate_subtype_indication(node->indication);
                     validate_expression(node->expr);
                 } else if constexpr(std::is_same_v<T, ast::file_declaration>) {
@@ -550,9 +548,7 @@ private:
                 if(!node)
                     return;
                 using T = std::decay_t<decltype(*node)>;
-                if constexpr(std::is_same_v<T, ast::aggregate>)
-                    validate_expression_node(node);
-                else if constexpr(std::is_same_v<T, ast::name_node>)
+                if constexpr(std::is_same_v<T, ast::aggregate> || std::is_same_v<T, ast::name_node>)
                     validate_expression_node(node);
             },
             target);
@@ -913,9 +909,7 @@ private:
                         node->iteration_scheme);
                     for(const auto& nested : node->statements)
                         validate_sequential_item(nested);
-                } else if constexpr(std::is_same_v<T, ast::next_statement>) {
-                    validate_expression(node->exit_expression);
-                } else if constexpr(std::is_same_v<T, ast::exit_statement>) {
+                } else if constexpr(std::is_same_v<T, ast::next_statement> || std::is_same_v<T, ast::exit_statement>) {
                     validate_expression(node->exit_expression);
                 } else if constexpr(std::is_same_v<T, ast::return_statement>) {
                     validate_expression(node->return_expression);

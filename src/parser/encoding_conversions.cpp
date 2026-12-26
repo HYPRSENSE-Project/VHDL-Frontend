@@ -13,12 +13,12 @@ std::string iso_8859_1_to_utf8(const std::string& str) {
     std::string strOut;
     strOut.reserve(str.size());
     for(auto it = str.begin(); it != str.end(); ++it) {
-        uint8_t ch = *it;
-        if(ch < 0x80) {
-            strOut.push_back(ch);
+        const auto ch = static_cast<unsigned int>(static_cast<unsigned char>(*it));
+        if(ch < 0x80u) {
+            strOut.push_back(static_cast<char>(ch));
         } else {
-            strOut.push_back(0xc0 | ch >> 6);
-            strOut.push_back(0x80 | (ch & 0x3f));
+            strOut.push_back(static_cast<char>(0xc0u | (ch >> 6u)));
+            strOut.push_back(static_cast<char>(0x80u | (ch & 0x3fu)));
         }
     }
     return strOut;

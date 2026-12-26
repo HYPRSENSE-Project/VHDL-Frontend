@@ -371,11 +371,8 @@ inline std::string to_string(ast::primary_item r) {
                 return node->text;
             } else if constexpr(std::is_same_v<T, ast::name_node>) {
                 return to_string(static_cast<ast::name_node*>(node));
-            } else if constexpr(std::is_same_v<T, ast::allocator>) {
-                return to_string(node);
-            } else if constexpr(std::is_same_v<T, ast::aggregate>) {
-                return to_string(node);
-            } else if constexpr(std::is_same_v<T, ast::qualified_expression>) {
+            } else if constexpr(std::is_same_v<T, ast::allocator> || std::is_same_v<T, ast::aggregate> ||
+                                std::is_same_v<T, ast::qualified_expression>) {
                 return to_string(node);
             }
             return {};
@@ -389,7 +386,9 @@ inline std::string to_string(const ast::expression_item r) {
             using T = std::remove_pointer_t<decltype(node)>;
             if(!node)
                 return {};
-            if constexpr(std::is_same_v<T, ast::simple_expression>) {
+            if constexpr(std::is_same_v<T, ast::simple_expression> || std::is_same_v<T, ast::allocator> ||
+                         std::is_same_v<T, ast::aggregate> || std::is_same_v<T, ast::qualified_expression> ||
+                         std::is_same_v<T, ast::binary_expression>) {
                 return to_string(node);
             } else if constexpr(std::is_same_v<T, ast::conditional_primary>) {
                 auto value = detail::to_string(node->prim);
@@ -402,14 +401,6 @@ inline std::string to_string(const ast::expression_item r) {
                 return ret;
             } else if constexpr(std::is_same_v<T, ast::literal_node>) {
                 return node->text;
-            } else if constexpr(std::is_same_v<T, ast::allocator>) {
-                return to_string(node);
-            } else if constexpr(std::is_same_v<T, ast::aggregate>) {
-                return to_string(node);
-            } else if constexpr(std::is_same_v<T, ast::qualified_expression>) {
-                return to_string(node);
-            } else if constexpr(std::is_same_v<T, ast::binary_expression>) {
-                return to_string(node);
             }
             return {};
         },

@@ -58,7 +58,8 @@ std::string parse_actual_part(vhdlParser::Actual_partContext* ctx) {
     return parse_actual_designator(ctx->actual_designator());
 }
 
-std::string find_label_between(const std::vector<vhdlParser::LabelContext*>& labels, long long after_token, long long before_token) {
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters): bounds follow token order.
+std::string find_label_between(const std::vector<vhdlParser::LabelContext*>& labels, size_t after_token, size_t before_token) {
     for(auto label : labels) {
         auto start = label->getStart()->getTokenIndex();
         auto stop = label->getStop()->getTokenIndex();
@@ -68,7 +69,7 @@ std::string find_label_between(const std::vector<vhdlParser::LabelContext*>& lab
     return "";
 }
 
-std::string find_label_after(const std::vector<vhdlParser::LabelContext*>& labels, long long after_token) {
+std::string find_label_after(const std::vector<vhdlParser::LabelContext*>& labels, size_t after_token) {
     for(auto label : labels) {
         if(label->getStart()->getTokenIndex() > after_token)
             return get_identifier(label->identifier());
@@ -1292,7 +1293,6 @@ std::vector<ast::block_declarative_item> parse(vhdlParser::Block_declarative_ite
     std::vector<ast::block_declarative_item> res;
     if(auto e = b->entity_declarative_item()) {
         auto decl = parse(e, anf);
-        auto token = b->getToken(0, 0);
 
         res.reserve(res.size() + decl.size());
         for(const auto& elem : decl) {
@@ -2061,10 +2061,6 @@ ast::entity_declaration* parse(vhdlParser::Entity_declarationContext* ctx, ast::
     //       KW_END ( KW_ENTITY )? ( identifier )? SEMI
     // ;
     auto node = anf.create<ast::entity_declaration>(ctx);
-    auto token = ctx->getStart();
-    auto line = token->getLine();
-    auto line_pos = token->getCharPositionInLine();
-    auto file = token->getTokenSource()->getSourceName();
     node->identifier = ctx->identifier(0)->getText();
     if(auto generic_clause = ctx->generic_clause()) {
         for(auto elem : generic_clause->generic_list()->interface_list()->interface_element()) {
@@ -2350,7 +2346,7 @@ ast::if_generate_statement* parse(vhdlParser::If_generate_statementContext* ctx,
     auto labels = ctx->label();
     auto conditions = ctx->condition();
     auto bodies = ctx->generate_statement_body();
-    auto previous_token = static_cast<long long>(ctx->KW_IF()->getSymbol()->getTokenIndex());
+    auto previous_token = ctx->KW_IF()->getSymbol()->getTokenIndex();
     for(size_t i = 0; i < conditions.size(); ++i) {
         auto clause = anf.create<ast::if_generate_clause>(ctx);
         clause->condition = parse(conditions[i], anf);

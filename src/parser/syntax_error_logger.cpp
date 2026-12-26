@@ -31,6 +31,8 @@ void syntax_error_logger::check_errors() {
     }
 }
 
+// ANTLR fixes the parameter order of these overrides.
+// NOLINTBEGIN(bugprone-easily-swappable-parameters)
 void syntax_error_logger::syntaxError(antlr4::Recognizer* recognizer, antlr4::Token* UNUSED(offendingSymbol), size_t line,
                                       size_t charPositionInLine, const string& msg, exception_ptr UNUSED(e)) {
 
@@ -64,5 +66,7 @@ void syntax_error_logger::reportAttemptingFullContext(antlr4::Parser* UNUSED(rec
                                                       antlr4::atn::ATNConfigSet* UNUSED(configs)) {
     // cerr << ":AttemptingFullContext:" << "\n";
 }
+
+// NOLINTEND(bugprone-easily-swappable-parameters)
 
 } // namespace parser

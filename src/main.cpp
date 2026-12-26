@@ -5,6 +5,7 @@
 #include "elaborator.h"
 #include <array>
 #include <ast_nodes.h>
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <parser.h>
@@ -13,7 +14,7 @@
 #include <vhdlParser/vhdlLexer.h>
 #include <vhdlParser/vhdlParser.h>
 
-int main(int argc, char** argv) {
+int main(int argc, char** argv) try {
     if(argc < 2) {
         std::cerr << "Usage: vhdl_fe <file.vhd> [<file.vhd>]*\n";
         return 1;
@@ -40,7 +41,7 @@ int main(int argc, char** argv) {
                 results.push_back(parser.parse_file(path, parser::encoding::UTF_8, actual_libname));
             } catch(const std::exception& e) {
                 std::cerr << "error: " << e.what() << "\n";
-                std::cerr << "file will be exlecuded from elaboration";
+                std::cerr << "file will be excluded from elaboration\n";
                 syntax_error_count++;
             }
         }
@@ -58,5 +59,11 @@ int main(int argc, char** argv) {
             print_ast(std::cout, df);
         std::cout << std::endl;
     }
-    return syntax_error_count;
+    return syntax_error_count ? EXIT_FAILURE : EXIT_SUCCESS;
+} catch(const std::exception& e) {
+    std::cerr << "error: " << e.what() << '\n';
+    return EXIT_FAILURE;
+} catch(...) {
+    std::cerr << "error: unknown exception\n";
+    return EXIT_FAILURE;
 }

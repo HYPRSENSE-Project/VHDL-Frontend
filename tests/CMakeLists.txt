@@ -29,7 +29,7 @@ target_include_directories(parser_2008_tests PRIVATE "${CMAKE_CURRENT_BINARY_DIR
 target_compile_definitions(parser_2008_tests PRIVATE $<$<CONFIG:DEBUG>:_GLIBCXX_DEBUG>)
 target_link_libraries(parser_2008_tests PRIVATE vhdl_fe::parser vhdl_fe::elaboration Catch2::Catch2WithMain)
 
-add_executable(tests test.cpp embedded_vhdl_test.cpp binding_test.cpp)
+add_executable(tests smoke_test.cpp embedded_vhdl_test.cpp binding_test.cpp encoding_conversions_test.cpp)
 target_compile_definitions(tests PRIVATE $<$<CONFIG:DEBUG>:_GLIBCXX_DEBUG>)
 target_link_libraries(tests PRIVATE vhdl_fe::parser vhdl_fe::elaboration Catch2::Catch2WithMain)
 

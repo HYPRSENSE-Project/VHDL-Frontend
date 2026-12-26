@@ -500,10 +500,8 @@ struct reference_resolver {
                 using T = std::decay_t<decltype(*node)>;
                 if constexpr(std::is_same_v<T, ast::interface_constant_declaration> ||
                              std::is_same_v<T, ast::interface_signal_declaration> ||
-                             std::is_same_v<T, ast::interface_variable_declaration> || std::is_same_v<T, ast::interface_file_declaration>) {
-                    insert(sc, node->identifier, node);
-                } else if constexpr(std::is_same_v<T, ast::interface_type_declaration> ||
-                                    std::is_same_v<T, ast::interface_package_declaration>) {
+                             std::is_same_v<T, ast::interface_variable_declaration> || std::is_same_v<T, ast::interface_file_declaration> ||
+                             std::is_same_v<T, ast::interface_type_declaration> || std::is_same_v<T, ast::interface_package_declaration>) {
                     insert(sc, node->identifier, node);
                 } else if constexpr(std::is_same_v<T, ast::interface_subprogram_declaration>) {
                     std::visit(
@@ -528,9 +526,12 @@ struct reference_resolver {
                 if(!node)
                     return;
                 using T = std::decay_t<decltype(*node)>;
-                if constexpr(std::is_same_v<T, ast::signal_declaration>) {
-                    insert(sc, node->identifier, node);
-                } else if constexpr(std::is_same_v<T, ast::component_declaration>) {
+                if constexpr(std::is_same_v<T, ast::signal_declaration> || std::is_same_v<T, ast::component_declaration> ||
+                             std::is_same_v<T, ast::package_declaration> || std::is_same_v<T, ast::package_instantiation_declaration> ||
+                             std::is_same_v<T, ast::type_declaration> || std::is_same_v<T, ast::subtype_declaration> ||
+                             std::is_same_v<T, ast::attribute_declaration> || std::is_same_v<T, ast::group_template_declaration> ||
+                             std::is_same_v<T, ast::group_declaration> || std::is_same_v<T, ast::constant_declaration> ||
+                             std::is_same_v<T, ast::variable_declaration> || std::is_same_v<T, ast::file_declaration>) {
                     insert(sc, node->identifier, node);
                 } else if constexpr(std::is_same_v<T, ast::subprogram_declaration>) {
                     auto it = sc.symbols.find(canonicalize(node->designator));
@@ -558,14 +559,6 @@ struct reference_resolver {
                         auto specification = std::variant<ast::subprogram_declaration*>{node->specification};
                         insert_declaration(sc, specification);
                     }
-                } else if constexpr(std::is_same_v<T, ast::package_declaration> ||
-                                    std::is_same_v<T, ast::package_instantiation_declaration> || std::is_same_v<T, ast::type_declaration> ||
-                                    std::is_same_v<T, ast::subtype_declaration> || std::is_same_v<T, ast::attribute_declaration> ||
-                                    std::is_same_v<T, ast::group_template_declaration> || std::is_same_v<T, ast::group_declaration>) {
-                    insert(sc, node->identifier, node);
-                } else if constexpr(std::is_same_v<T, ast::constant_declaration> || std::is_same_v<T, ast::variable_declaration> ||
-                                    std::is_same_v<T, ast::file_declaration>) {
-                    insert(sc, node->identifier, node);
                 } else if constexpr(std::is_same_v<T, ast::alias_declaration>) {
                     insert(sc, node->alias_designator, node);
                 } else if constexpr(std::is_same_v<T, ast::configuration_specification>) {
@@ -641,10 +634,7 @@ struct reference_resolver {
                     resolve_type_definition(sc, node->type);
                 } else if constexpr(std::is_same_v<T, ast::subtype_declaration>) {
                     resolve_subtype_indication(sc, node->indication);
-                } else if constexpr(std::is_same_v<T, ast::constant_declaration>) {
-                    resolve_subtype_indication(sc, node->indication);
-                    resolve_expression(sc, node->expr, node->indication ? base_type(sc, node->indication->type) : std::string{});
-                } else if constexpr(std::is_same_v<T, ast::variable_declaration>) {
+                } else if constexpr(std::is_same_v<T, ast::constant_declaration> || std::is_same_v<T, ast::variable_declaration>) {
                     resolve_subtype_indication(sc, node->indication);
                     resolve_expression(sc, node->expr, node->indication ? base_type(sc, node->indication->type) : std::string{});
                 } else if constexpr(std::is_same_v<T, ast::file_declaration>) {
@@ -1127,9 +1117,7 @@ struct reference_resolver {
                 if(!node)
                     return;
                 using T = std::decay_t<decltype(*node)>;
-                if constexpr(std::is_same_v<T, ast::aggregate>)
-                    resolve_expression_node(sc, node);
-                else if constexpr(std::is_same_v<T, ast::name_node>)
+                if constexpr(std::is_same_v<T, ast::aggregate> || std::is_same_v<T, ast::name_node>)
                     resolve_expression_node(sc, node);
             },
             target);
@@ -1196,6 +1184,7 @@ struct reference_resolver {
         }
     }
 
+    // NOLINTNEXTLINE(bugprone-easily-swappable-parameters): lookup takes an instance label followed by its component name.
     ast::configuration_specification* find_matching_configuration(scope& sc, const std::string& label, const std::string& component_name) {
         const auto label_key = canonicalize(label);
         auto* component = ref_as<ast::component_declaration>(lookup(sc, component_name));
@@ -1492,9 +1481,7 @@ struct reference_resolver {
                     resolve_subtype_indication(sc, node);
                 else if constexpr(std::is_same_v<T, ast::attribute_range> || std::is_same_v<T, ast::explicit_range>)
                     resolve_constraint_node(sc, node);
-                else if constexpr(std::is_same_v<T, ast::simple_expression>)
-                    resolve_expression_node(sc, node);
-                else if constexpr(std::is_same_v<T, ast::literal_node>)
+                else if constexpr(std::is_same_v<T, ast::simple_expression> || std::is_same_v<T, ast::literal_node>)
                     resolve_expression_node(sc, node);
             },
             choice);
@@ -1608,9 +1595,7 @@ struct reference_resolver {
                         node->iteration_scheme);
                     for(auto& nested : node->statements)
                         resolve_sequential_item(sc, nested);
-                } else if constexpr(std::is_same_v<T, ast::next_statement>) {
-                    resolve_expression(sc, node->exit_expression);
-                } else if constexpr(std::is_same_v<T, ast::exit_statement>) {
+                } else if constexpr(std::is_same_v<T, ast::next_statement> || std::is_same_v<T, ast::exit_statement>) {
                     resolve_expression(sc, node->exit_expression);
                 } else if constexpr(std::is_same_v<T, ast::return_statement>) {
                     resolve_expression(sc, node->return_expression, base_type(sc, sc.return_type));

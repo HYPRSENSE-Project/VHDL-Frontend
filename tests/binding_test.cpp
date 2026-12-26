@@ -11,8 +11,12 @@
 #include <validator.h>
 #include <variant>
 
-auto const my_path = std::filesystem::path(__FILE__).parent_path();
-auto const root_path = my_path.parent_path();
+namespace {
+const std::filesystem::path& test_directory() {
+    static const auto path = std::filesystem::path(__FILE__).parent_path();
+    return path;
+}
+} // namespace
 
 namespace {
 void require_std_logic_vector(const ast::subtype_indication* subtype, std::string const& left, std::string const& right) {
@@ -40,7 +44,7 @@ TEST_CASE("binding.direct_instantiation.implicit_architecture", "[multi-file][bi
     std::vector<ast::design_file*> files = parser.create_std_packages();
     files.push_back(parser.parse_file("ieee/std_logic_1164.vhdl", parser::encoding::UTF_8, "ieee"));
     for(auto i : std::array<std::string, 2>{"inputs/binding/common/lu_4bit_1a.vhd", "inputs/binding/directinst/top_directinst_1i1a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -172,7 +176,7 @@ TEST_CASE("binding.direct_instantiation.explicit_architecture", "[multi-file][bi
     std::vector<ast::design_file*> files = parser.create_std_packages();
     files.push_back(parser.parse_file("ieee/std_logic_1164.vhdl", parser::encoding::UTF_8, "ieee"));
     for(auto i : std::array<std::string, 2>{"inputs/binding/common/lu_4bit_4a.vhd", "inputs/binding/directinst/top_directinst_1i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -308,7 +312,7 @@ TEST_CASE("binding.default.single_architecture", "[multi-file][binding][defaultb
     std::vector<ast::design_file*> files = parser.create_std_packages();
     files.push_back(parser.parse_file("ieee/std_logic_1164.vhdl", parser::encoding::UTF_8, "ieee"));
     for(auto i : std::array<std::string, 2>{"inputs/binding/common/lu_4bit_1a.vhd", "inputs/binding/defbind/top_defbind_1i1a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -389,7 +393,7 @@ TEST_CASE("binding.default.multiple_architectures", "[multi-file][binding][defau
     std::vector<ast::design_file*> files = parser.create_std_packages();
     files.push_back(parser.parse_file("ieee/std_logic_1164.vhdl", parser::encoding::UTF_8, "ieee"));
     for(auto i : std::array<std::string, 2>{"inputs/binding/common/lu_4bit_4a.vhd", "inputs/binding/defbind/top_defbind_1i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -453,7 +457,7 @@ TEST_CASE("binding.configuration.use_entity_single_architecture", "[multi-file][
     for(auto i : std::array<std::string, 3>{"inputs/binding/common/lu_4bit_1a.vhd",
                                             "inputs/binding/configuration/top_config_useentity_1i1a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useentity_1i1a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -516,7 +520,7 @@ TEST_CASE("binding.configuration.use_entity_explicit_architecture", "[multi-file
     for(auto i : std::array<std::string, 3>{"inputs/binding/common/lu_4bit_4a.vhd",
                                             "inputs/binding/configuration/top_config_useentity_1i4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useentity_1i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -577,7 +581,7 @@ TEST_CASE("binding.configuration.selector_all", "[multi-file][binding][configura
     for(auto i : std::array<std::string, 3>{"inputs/binding/common/lu_4bit_4a.vhd",
                                             "inputs/binding/configuration/top_config_useentity_2i4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useentity_2i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -663,7 +667,7 @@ TEST_CASE("binding.configuration.selector_others", "[multi-file][binding][config
     for(auto i : std::array<std::string, 3>{"inputs/binding/common/lu_4bit_4a.vhd",
                                             "inputs/binding/configuration/top_config_useentity_3i4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useentity_3i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -772,7 +776,7 @@ TEST_CASE("binding.configuration.use_configuration", "[multi-file][binding][conf
     for(auto i : std::array<std::string, 4>{"inputs/binding/common/lu_4bit_4a.vhd", "inputs/binding/configuration/lu_4bit_4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useconfig_1i4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useconfig_1i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -834,7 +838,7 @@ TEST_CASE("binding.configuration.direct_simple", "[multi-file][binding][configur
     files.push_back(parser.parse_file("ieee/std_logic_1164.vhdl", parser::encoding::UTF_8, "ieee"));
     for(auto i : std::array<std::string, 3>{"inputs/binding/common/lu_4bit_4a.vhd", "inputs/binding/configuration/lu_4bit_4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_directconfig_1i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -890,7 +894,7 @@ TEST_CASE("binding.configuration.direct_nested", "[multi-file][binding][configur
     for(auto i : std::array<std::string, 4>{"inputs/binding/common/lu_4bit_4a.vhd", "inputs/binding/configuration/mid_config_1i4a.vhd",
                                             "inputs/binding/configuration/mid_config_1i4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_directconfig_nested_1i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
@@ -952,7 +956,7 @@ TEST_CASE("binding.configuration.use_configuration_nested", "[multi-file][bindin
                                             "inputs/binding/configuration/mid_config_1i4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useconfig_nested_1i4a_conf.vhd",
                                             "inputs/binding/configuration/top_config_useconfig_nested_1i4a.vhd"}) {
-        files.push_back(parser.parse_file(my_path / i, parser::encoding::UTF_8, "work"));
+        files.push_back(parser.parse_file(test_directory() / i, parser::encoding::UTF_8, "work"));
     }
     vhdl_fe::elaborator elab(parser);
     elab.add_design_files({files});
