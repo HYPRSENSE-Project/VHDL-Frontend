@@ -27,6 +27,16 @@
       }
     },
     {
+      "name": "DebugDraconian",
+      "inherits": "Base",
+      "displayName": "Draconian Debug build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_CLANG_TIDY": "ON",
+        "ENABLE_SANITIZERS": "ON"
+      }
+    },
+    {
       "name": "DebugExt",
       "inherits": "Base",
       "displayName": "Debug build with external parser",

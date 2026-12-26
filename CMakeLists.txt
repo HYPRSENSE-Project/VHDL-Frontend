@@ -13,6 +13,53 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Debug containers change the libstdc++ ABI, so every C++ target (including
 # FetchContent dependencies) must use the same setting.
 string(APPEND CMAKE_CXX_FLAGS_DEBUG " -D_GLIBCXX_DEBUG")
+option(ENABLE_CLANG_TIDY "Run clang-tidy when compiling C++ sources" OFF)
+option(ENABLE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
+
+if(ENABLE_CLANG_TIDY)
+    find_program(CLANG_TIDY_EXECUTABLE NAMES clang-tidy REQUIRED)
+    set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+endif()
+
+if(ENABLE_SANITIZERS)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$" AND NOT MSVC)
+        add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
+        add_link_options(-fsanitize=address,undefined)
+    else()
+        message(FATAL_ERROR "ENABLE_SANITIZERS requires a GCC or Clang compiler with sanitizer support")
+    endif()
+endif()
 
 add_subdirectory(src)
 add_subdirectory(tests)
+
+if(ENABLE_CLANG_TIDY)
+    set(PROJECT_CLANG_TIDY_TARGETS ast parser elaboration vhdl_fe tests parser_2008_tests)
+    set(PROJECT_CLANG_TIDY_CHECKS "--checks=clang-analyzer-*,bugprone-*")
+    set(PROJECT_CLANG_TIDY_SOURCES)
+    # Check maintained project sources, excluding dependencies and generated code.
+    foreach(target IN LISTS PROJECT_CLANG_TIDY_TARGETS)
+        set_property(TARGET ${target} PROPERTY CXX_CLANG_TIDY
+            "${CLANG_TIDY_EXECUTABLE};${PROJECT_CLANG_TIDY_CHECKS}")
+        get_target_property(target_sources ${target} SOURCES)
+        get_target_property(target_source_dir ${target} SOURCE_DIR)
+        foreach(source IN LISTS target_sources)
+            if(source MATCHES "\\.(cpp|cxx|cc)$")
+                get_filename_component(source_path "${source}" ABSOLUTE BASE_DIR "${target_source_dir}")
+                list(APPEND PROJECT_CLANG_TIDY_SOURCES "${source_path}")
+            endif()
+        endforeach()
+    endforeach()
+    list(REMOVE_DUPLICATES PROJECT_CLANG_TIDY_SOURCES)
+
+    add_custom_target(clang-tidy-fix
+        COMMAND "${CLANG_TIDY_EXECUTABLE}" --fix
+            "${PROJECT_CLANG_TIDY_CHECKS}"
+            "--header-filter=^${PROJECT_SOURCE_DIR}/(src|tests)/"
+            -p "${CMAKE_BINARY_DIR}" ${PROJECT_CLANG_TIDY_SOURCES}
+        DEPENDS ${PROJECT_CLANG_TIDY_TARGETS}
+        COMMENT "Applying clang-tidy fixes to project sources"
+        USES_TERMINAL
+        VERBATIM
+    )
+endif()
